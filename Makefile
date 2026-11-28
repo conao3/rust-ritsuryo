@@ -25,6 +25,10 @@ lint:
 	cargo clippy --workspace --all-targets -- -D warnings
 	cargo clippy -p ritsuryo-wasm --target wasm32-unknown-unknown -- -D warnings
 
+.PHONY: prove
+prove:
+	lake -d lean build --wfail
+
 .PHONY: test
 test:
 	cargo test --workspace
@@ -50,4 +54,4 @@ audit:
 	lake -d audit build --wfail
 
 .PHONY: check
-check: fmt-check audit lint test test-wasm
+check: fmt-check prove lint test test-wasm

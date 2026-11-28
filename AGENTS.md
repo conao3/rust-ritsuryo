@@ -51,14 +51,15 @@ layout. `#assay RitsuryoRs.Api.describe` reports `no theorem mentions` and stops
 producing mutants. `web/test.mjs` parses its JSON and checks the command table through the
 built WebAssembly module.
 
-Run `lake -d audit build --wfail` in the dev shell to check the proofs and their audit.
-A missing theorem, a function whose mutants all survive, a hole or vacuous hypotheses fails
+`make audit` (`lake -d audit build --wfail`) runs on the developer's machine after a change to
+an API function or a theorem, in the dev shell. A missing theorem, a function whose mutants all survive, a hole or vacuous hypotheses fails
 this check. Add a useful theorem and an audit entry with each computational API function.
 
 ## Verification
 
-- `nix develop --command make check`: treefmt check, Lean proofs and their leanassay audit,
+- `nix develop --command make check`: treefmt check, Lean proofs (`lake -d lean build --wfail`),
   clippy for the host and for `wasm32-unknown-unknown`, `cargo test`, and the wasm module under node.
+- `nix develop --command make audit`: the leanassay audit of the theorems.
 - `nix develop --command make check-generated`: the Lean build (proofs included) and the
   generated Rust match the committed files.
 - `nix build` (the web page) and `nix build .#web`.
