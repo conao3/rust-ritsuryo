@@ -31,6 +31,9 @@ proves that its functions compute what the provisions say.
 to WebAssembly. You run the same proved code as a Rust crate or in a web page, without Lean or a
 server.
 
+The name comes from *ritsuryo* (律令), Japan's first codified legal system (*ritsu* for penal
+law, *ryo* for administrative and civil rules), carried over from `lean-ritsuryo`.
+
 ## Use
 
 ### In the browser
