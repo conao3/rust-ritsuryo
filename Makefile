@@ -1,4 +1,4 @@
-LEAN_RUST ?= leanfran --lang rust
+LEANFRAN ?= leanfran
 WASM_TARGET := target/wasm32-unknown-unknown/release/ritsuryo_wasm.wasm
 WEB_DIST ?= dist
 
@@ -9,7 +9,7 @@ all: check
 .PHONY: generate
 generate:
 	cd lean && lake build
-	$(LEAN_RUST) project generate --lake-dir lean --output-dir crates/ritsuryo/src/generated --modules RitsuryoRs.Api --output text
+	$(LEANFRAN) generate --output text
 	rustfmt --edition 2024 crates/ritsuryo/src/generated/mod.rs
 
 .PHONY: check-generated
