@@ -196,3 +196,72 @@ pub mod income_tax {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn holidays_2026_contains_national_and_rest() {
+        let hs = holiday::holidays(2026);
+        assert!(!hs.is_empty());
+        assert!(hs.contains(&holiday::Holiday {
+            month: 11,
+            day: 23,
+            name: "勤労感謝の日".to_string(),
+            kind: holiday::Kind::National,
+        }));
+        assert!(hs.iter().any(|h| h.kind == holiday::Kind::Rest));
+    }
+
+    #[test]
+    fn holidays_out_of_range_is_empty() {
+        assert!(holiday::holidays(1954).is_empty());
+        assert!(holiday::holidays(2028).is_empty());
+    }
+
+    #[test]
+    fn holidays_all_in_range_years_decode_all_kinds() {
+        let mut saw_national = false;
+        let mut saw_treated = false;
+        let mut saw_special = false;
+        let mut saw_rest = false;
+        for year in 1955..=2027 {
+            let hs = holiday::holidays(year);
+            assert!(!hs.is_empty(), "expected holidays in {year}");
+            for h in hs {
+                match h.kind {
+                    holiday::Kind::National => saw_national = true,
+                    holiday::Kind::TreatedAsNational => saw_treated = true,
+                    holiday::Kind::SpecialLaw => saw_special = true,
+                    holiday::Kind::Rest => saw_rest = true,
+                }
+            }
+        }
+        assert!(saw_national);
+        assert!(saw_treated);
+        assert!(saw_special);
+        assert!(saw_rest);
+    }
+
+    #[test]
+    fn holiday_year_in_range_boundaries() {
+        assert!(holiday::year_in_range(1955));
+        assert!(holiday::year_in_range(2027));
+        assert!(!holiday::year_in_range(1954));
+        assert!(!holiday::year_in_range(2028));
+    }
+
+    #[test]
+    fn invoke_rendered_text_and_table() {
+        let params = r#"{"TaxYear":2025,"TaxableIncome":5000000}"#;
+
+        let text = invoke_rendered("income-tax", "compute-tax", params, Output::Text).unwrap();
+        assert!(text.contains("RESULT\t572500\t"));
+
+        let table = invoke_rendered("income-tax", "compute-tax", params, Output::Table).unwrap();
+        assert!(table.contains("IncomeTax"));
+        assert!(table.contains("572500"));
+        assert!(table.contains('|'));
+    }
+}
