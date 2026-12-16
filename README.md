@@ -39,7 +39,9 @@ law, *ryo* for administrative and civil rules), carried over from `lean-ritsuryo
 ### In the browser
 
 Open https://conao3.github.io/rust-ritsuryo/. The page builds a form for each subcommand and
-computes in WebAssembly on your machine.
+computes in WebAssembly on your machine. The form accepts whole yen without rounding them to
+JavaScript's number range. Use the copy button to copy the successful result in the selected
+format. The CLI preview includes the selected output format and explicit on/off flags.
 
 To serve the page yourself:
 
@@ -79,7 +81,9 @@ assert_eq!(out["Result"]["Payable"], 584_500);
 
 `invoke` takes the CLI's parameters, with names in PascalCase (`--taxable-income` is
 `TaxableIncome`). A failure carries the CLI's exit code: 252 for a wrong command or parameter, 254
-for an input outside the range the computation handles, 255 otherwise.
+for an input outside the range the computation handles, 255 otherwise. JSON results preserve
+integers even above the range of a Rust `u64`; use the JSON number's string representation
+when the value does not fit in a primitive type.
 
 The crate's [README](crates/ritsuryo/README.md) covers the typed modules `holiday` and
 `income_tax`.
@@ -111,6 +115,14 @@ make web-dist         # the web page in dist/ (nix build .#web builds the same)
 to check that their theorems reject broken implementations; audit warnings fail the build. Run it
 after changing an API function or a theorem.
 The audited properties and the serialization-only exception are listed in [AGENTS.md](AGENTS.md).
+
+To also compare the WebAssembly results against a native Lean CLI from the pinned dependency, run
+these commands in the dev shell after `make prove`:
+
+```sh
+lake -d lean/.lake/packages/ritsuryo build ritsuryo
+RITSURYO_CLI=lean/.lake/packages/ritsuryo/.lake/build/bin/ritsuryo make test-wasm
+```
 
 To follow a new lean-ritsuryo, change `rev` in `lean/lakefile.toml`, run `lake update` in `lean/`,
 and `make generate`.

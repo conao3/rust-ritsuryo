@@ -44,7 +44,7 @@ impl std::error::Error for Error {}
 
 /// Runs the subcommand `subcommand` of the command `command` of the `ritsuryo` CLI on `params`,
 /// a JSON object with the CLI's parameter names in PascalCase, and returns the JSON the CLI
-/// prints.
+/// prints, preserving integers even when they exceed the range of a Rust `u64`.
 ///
 /// ```
 /// let out = ritsuryo::invoke(
@@ -60,12 +60,30 @@ pub fn invoke(
     subcommand: &str,
     params: &serde_json::Value,
 ) -> Result<serde_json::Value, Error> {
-    let out = invoke_rendered(command, subcommand, &params.to_string(), Output::Json)?;
-    Ok(serde_json::from_str(&out).expect("the CLI's JSON output parses"))
+    let out = invoke_json_text(command, subcommand, &params.to_string(), Output::Json)?;
+    serde_json::from_str(&out).map_err(|error| Error {
+        code: 255,
+        message: format!("Could not decode the CLI's JSON output: {error}"),
+    })
 }
 
 /// Like [`invoke`], with the parameters as JSON text and the result rendered as `output`.
 pub fn invoke_rendered(
+    command: &str,
+    subcommand: &str,
+    params_json: &str,
+    output: Output,
+) -> Result<String, Error> {
+    // Check JSON syntax without reserializing. Lean validates the values and keeps their
+    // original precision, order and integer-only syntax.
+    serde_json::from_str::<serde_json::Value>(params_json).map_err(|error| Error {
+        code: 252,
+        message: format!("パラメータの JSON を解析できない: {error}"),
+    })?;
+    invoke_json_text(command, subcommand, params_json, output)
+}
+
+fn invoke_json_text(
     command: &str,
     subcommand: &str,
     params_json: &str,
@@ -174,26 +192,49 @@ pub mod income_tax {
     }
 
     /// The income tax of the year `year` on the taxable ordinary, retirement and timber incomes.
+    ///
+    /// # Panics
+    ///
+    /// Panics if a calculated amount is greater than `u64::MAX`. Use [`try_compute`]
+    /// with untrusted amounts.
     pub fn compute(year: u32, ordinary: u64, retirement: u64, timber: u64) -> IncomeTax {
+        try_compute(year, ordinary, retirement, timber).expect("income tax amounts fit in u64")
+    }
+
+    /// Like [`compute`], returning code 254 if a calculated amount cannot be represented in
+    /// `u64`. To obtain an exact result even then, use [`invoke`] with the
+    /// `income-tax compute-tax` command and a supported tax year.
+    pub fn try_compute(
+        year: u32,
+        ordinary: u64,
+        retirement: u64,
+        timber: u64,
+    ) -> Result<IncomeTax, Error> {
         let r = api::income_tax(
             Nat::from(year),
             Nat::from(ordinary),
             Nat::from(retirement),
             Nat::from(timber),
         );
-        IncomeTax {
-            ordinary_base: to_u64(r.ordinary_base),
-            retirement_base: to_u64(r.retirement_base),
-            timber_base: to_u64(r.timber_base),
-            ordinary_tax: to_u64(r.ordinary_tax),
-            retirement_tax: to_u64(r.retirement_tax),
-            timber_tax: to_u64(r.timber_tax),
-            income_tax: to_u64(r.income_tax),
-            reconstruction_tax: to_u64(r.reconstruction_tax),
-            defense_tax: to_u64(r.defense_tax),
-            total: to_u64(r.total),
-            payable: to_u64(r.payable),
-        }
+        let amount = |n: Nat| {
+            u64::try_from(n).map_err(|_| Error {
+                code: 254,
+                message: "A calculated income tax amount exceeds u64::MAX".into(),
+            })
+        };
+        Ok(IncomeTax {
+            ordinary_base: amount(r.ordinary_base)?,
+            retirement_base: amount(r.retirement_base)?,
+            timber_base: amount(r.timber_base)?,
+            ordinary_tax: amount(r.ordinary_tax)?,
+            retirement_tax: amount(r.retirement_tax)?,
+            timber_tax: amount(r.timber_tax)?,
+            income_tax: amount(r.income_tax)?,
+            reconstruction_tax: amount(r.reconstruction_tax)?,
+            defense_tax: amount(r.defense_tax)?,
+            total: amount(r.total)?,
+            payable: amount(r.payable)?,
+        })
     }
 }
 

@@ -34,11 +34,11 @@
         <div class="pickers">
           <label>
             <span>コマンド</span>
-            <select id="command"></select>
+            <select id="command" disabled></select>
           </label>
           <label>
             <span>サブコマンド</span>
-            <select id="subcommand"></select>
+            <select id="subcommand" disabled></select>
           </label>
         </div>
         <p id="help" class="help"></p>
@@ -57,11 +57,14 @@
 
       <section class="panel" aria-labelledby="result-title">
         <div class="result-head">
-          <h2 id="result-title">結果</h2>
+          <div class="result-actions">
+            <h2 id="result-title">結果</h2>
+            <button type="button" id="copy-result" class="ghost" disabled>結果をコピー</button>
+          </div>
           <code id="cli" class="cli"></code>
         </div>
         <p id="status" class="status" role="status">WebAssembly を読み込んでいます…</p>
-        <pre id="result" class="result" hidden></pre>
+        <pre id="result" class="result" tabindex="0" aria-labelledby="result-title" hidden></pre>
       </section>
     </main>
 

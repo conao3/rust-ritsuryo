@@ -136,6 +136,16 @@ main {
   min-width: 0;
 }
 
+fieldset.param {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+fieldset.param legend {
+  padding: 0;
+}
+
 .param-name {
   display: inline-flex;
   gap: 8px;
@@ -192,12 +202,14 @@ input[type="date"]::-webkit-date-and-time-value {
 
 input:focus-visible,
 select:focus-visible,
-button:focus-visible {
+button:focus-visible,
+.result:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
 
-input:invalid {
+input:user-invalid,
+select:user-invalid {
   border-color: var(--error);
 }
 
@@ -279,6 +291,14 @@ button.ghost {
 
 .result-head {
   display: grid;
+  gap: 8px;
+}
+
+.result-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
