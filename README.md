@@ -104,16 +104,22 @@ commits that output, so you build the crates with cargo alone.
 
 ```
 nix develop
-make check            # format, Lean proofs, clippy, tests, the wasm module under node
+make check            # format, Lean proofs, leankeel, clippy, tests, the wasm module under node
 make audit            # leanassay on the theorems
 make generate         # build the Lean package (proofs included) and regenerate the Rust
 make check-generated  # generate, then fail if the committed Rust differs
 make web-dist         # the web page in dist/ (nix build .#web builds the same)
 ```
 
+`make check` runs `make prove` in CI and the dev shell. It builds the Lean API with
+`--wfail` and runs [leankeel](https://github.com/conao3/rust-leankeel) on
+`lean/RitsuryoRs.lean` and `lean/RitsuryoRs/`. The six rules in `leankeel.toml`
+forbid proof holes, custom or nonstandard axioms, unsafe declarations, external
+declarations and `implemented_by` overrides.
+
 `make audit` runs [leanassay](https://github.com/conao3/lean-leanassay) on the public Lean APIs
-to check that their theorems reject broken implementations; audit warnings fail the build. Run it
-after changing an API function or a theorem.
+to check that their theorems reject broken implementations. CI runs this target with
+`--wfail` and checks the audit module under `audit/Audit/` with the same leankeel policy.
 The audited properties and the serialization-only exception are listed in [AGENTS.md](AGENTS.md).
 
 To also compare the WebAssembly results against a native Lean CLI from the pinned dependency, run

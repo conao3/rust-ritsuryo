@@ -38,6 +38,10 @@ and 0 stillborn (failed elaboration or execution). Per function:
 | `holidays` | 2 | 2 | 0 | 0 |
 | `incomeTax` | 1 | 1 | 0 | 0 |
 
+The income tax audit projects the three upper bounds from `incomeTax_bases` and checks
+both tax specifications. The default result has zero bases, so the other six clauses
+(non-excess and divisibility) hold for it. The library proves all nine base clauses.
+
 The year generator samples 1951–2031, covering every supported year and both boundaries;
 the natural-number generator mixes 0–32, amounts up to 50 million yen and rounding, tax-rate
 and surtax-year boundaries. The theorems quantify over all inputs; these generators control
@@ -51,14 +55,17 @@ layout. `#assay RitsuryoRs.Api.describe` reports `no theorem mentions` and stops
 producing mutants. `web/test.mjs` parses its JSON and checks the command table through the
 built WebAssembly module.
 
-`make audit` (`lake -d audit build --wfail`) runs on the developer's machine after a change to
-an API function or a theorem, in the dev shell. A missing theorem, a function whose mutants all survive, a hole or vacuous hypotheses fails
-this check. Add a useful theorem and an audit entry with each computational API function.
+`make audit` runs `lake -d audit build --wfail` and checks `audit/Audit/` with the same
+leankeel policy in CI and the dev shell. Missing theorems, mutants that expose holes,
+vacuous hypotheses and audit warnings fail the check. Add a useful theorem and an audit
+entry with each computational API function.
 
 ## Verification
 
 - `nix develop --command make check`: treefmt check, Lean proofs (`lake -d lean build --wfail`),
-  clippy for the host and for `wasm32-unknown-unknown`, `cargo test`, and the wasm module under node.
+  leankeel on `lean/RitsuryoRs.lean` and `lean/RitsuryoRs/` with all six rules set to
+  `deny` in `leankeel.toml`, clippy for the host and for `wasm32-unknown-unknown`,
+  `cargo test`, and the wasm module under node.
 - `nix develop --command make audit`: the leanassay audit of the theorems.
 - `nix develop --command make check-generated`: the Lean build (proofs included) and the
   generated Rust match the committed files.

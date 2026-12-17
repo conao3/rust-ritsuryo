@@ -28,6 +28,7 @@ lint:
 .PHONY: prove
 prove:
 	lake -d lean build --wfail
+	leankeel --output text source check-source --config leankeel.toml --paths lean/RitsuryoRs lean/RitsuryoRs.lean
 
 .PHONY: test
 test:
@@ -52,6 +53,7 @@ web-dist: wasm
 .PHONY: audit
 audit:
 	lake -d audit build --wfail
+	leankeel --output text source check-source --config leankeel.toml --paths audit/Audit
 
 .PHONY: check
 check: fmt-check prove lint test test-wasm

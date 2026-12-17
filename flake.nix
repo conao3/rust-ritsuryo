@@ -13,6 +13,11 @@
       url = "github:conao3/lean-leanfran/a59b4f483e1bf7053f8391d978d5236a841c6939";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    leankeel = {
+      url = "github:conao3/rust-leankeel/a5815bf6a1432902444e14514e26b9421ea0a1f0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.leanfran.follows = "leanfran";
+    };
   };
 
   outputs =
@@ -82,6 +87,7 @@
               rust
               pkgs.lean4
               inputs.leanfran.packages.${system}.leanfran
+              inputs.leankeel.packages.${system}.default
               pkgs.wasm-bindgen-cli
               pkgs.binaryen
               pkgs.nodejs
