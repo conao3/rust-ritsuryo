@@ -67,7 +67,7 @@ The deadline for an appeal, rolled over past national holidays, as JSON:
 
 ```toml
 [dependencies]
-ritsuryo = "0.1.1"
+ritsuryo = "0.1.2"
 ```
 
 ```rust

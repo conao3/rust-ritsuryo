@@ -7,7 +7,7 @@ Rust, so this crate builds with cargo alone: it needs neither Lean nor a C compi
 
 ```toml
 [dependencies]
-ritsuryo = "0.1.1"
+ritsuryo = "0.1.2"
 ```
 
 ```rust
