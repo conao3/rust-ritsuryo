@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.png" alt="rust-ritsuryo: Japanese statutory periods and taxes for Rust and the browser, compiled from proved Lean 4 code" width="880">
+  <img src="docs/assets/banner.png" alt="ritsuryo: Japanese statutory periods and taxes for Rust and the browser, compiled from proved Lean 4 code" width="880">
 </p>
 
 <p align="center"><strong>Proved Japanese statutory computation, in Rust and the browser</strong></p>
@@ -22,7 +22,7 @@
   <a href="https://github.com/conao3/lean-ritsuryo">lean-ritsuryo</a>
 </p>
 
-# rust-ritsuryo
+# ritsuryo
 
 rust-ritsuryo computes Japanese statutory periods and taxes in Rust and in the browser. The code
 comes from the Lean 4 library [lean-ritsuryo](https://github.com/conao3/lean-ritsuryo), which
