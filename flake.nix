@@ -10,7 +10,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     leanfran = {
-      url = "github:conao3/lean-leanfran/a59b4f483e1bf7053f8391d978d5236a841c6939";
+      url = "github:conao3/lean-leanfran/57d1890c9285fd1924eabde8dc172dc13a59661a";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     leankeel = {
