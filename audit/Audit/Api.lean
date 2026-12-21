@@ -1,4 +1,4 @@
-import Assay
+import Leanassay
 import RitsuryoRs.Api
 
 deriving instance Inhabited, DecidableEq for Ritsuryo.Tax.Income.Result
