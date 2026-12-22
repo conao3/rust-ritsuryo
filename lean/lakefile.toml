@@ -7,7 +7,7 @@ autoImplicit = false
 [[require]]
 name = "ritsuryo"
 git = "https://github.com/conao3/lean-ritsuryo"
-rev = "90a17bbe34a5eab654c81dbbd885e10e6ad189eb"
+rev = "3d3261050ffec4bc308fe83fbd2a981628e04b33"
 
 [[lean_lib]]
 name = "RitsuryoRs"

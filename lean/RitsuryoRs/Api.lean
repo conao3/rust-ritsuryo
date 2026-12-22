@@ -23,13 +23,19 @@ structure Failure where
   code : UInt32
   message : String
 
-/-- A row of the holiday table of a year. `kind` is `national`, `treated-as-national`,
-`special-law` or `rest`. -/
+/-- The kind of a row of the holiday table. -/
+inductive HolidayKind where
+  | national
+  | treatedAsNational
+  | specialLaw
+  | rest
+
+/-- A row of the holiday table of a year. -/
 structure HolidayEntry where
   month : Nat
   day : Nat
   name : String
-  kind : String
+  kind : HolidayKind
 
 private def failureOf (e : CliError) : Failure := ⟨e.code, e.message⟩
 
@@ -54,20 +60,20 @@ private def bindJson (sub : Subcommand) (params : Json) : Except CliError Args :
     | _ => throw (usageError "パラメータには JSON のオブジェクトを渡す")
   let mut values : Array (String × Json) := #[]
   for (key, v) in fields do
-    match sub.params.find? (·.key == key) with
+    match sub.params.find? (fun p => p.key == key) with
     | none => throw (usageError s!"{key} は {sub.name} のパラメータではない")
-    | some p => values := (values.filter (·.1 != key)).push (key, ← checkValue p v)
+    | some p => values := (values.filter (fun kv => kv.1 != key)).push (key, ← checkValue p v)
   for p in sub.params do
-    if p.required && !(values.any (·.1 == p.key)) then
+    if p.required && !(values.any (fun kv => kv.1 == p.key)) then
       throw (usageError s!"{p.key} は必須")
   return ⟨values⟩
 
 private def invokeCore (command subcommand paramsJson output : String) : Except CliError String := do
   let fmt ← outputFormatOf output
-  let cmd ← match commands.find? (·.name == command) with
+  let cmd ← match commands.find? (fun c => c.name == command) with
     | some c => pure c
     | none => throw (usageError s!"コマンド {command} はない")
-  let sub ← match cmd.subcommands.find? (·.name == subcommand) with
+  let sub ← match cmd.subcommands.find? (fun s => s.name == subcommand) with
     | some s => pure s
     | none => throw (usageError s!"サブコマンド {subcommand} はない")
   let params ← match Json.parse paramsJson with
@@ -120,27 +126,57 @@ def isHoliday (year : Int) (month day : Nat) : Bool :=
 def holidayYearInRange (year : Int) : Bool :=
   Holiday.inRange ⟨year, 1, 1⟩
 
-private def kindText : Holiday.EntryKind → String
-  | .national => "national"
-  | .treatedAsNational => "treated-as-national"
-  | .specialLaw => "special-law"
-  | .rest => "rest"
+private def kindOf : Holiday.EntryKind → HolidayKind
+  | .national => .national
+  | .treatedAsNational => .treatedAsNational
+  | .specialLaw => .specialLaw
+  | .rest => .rest
+
+private theorem kindOf_injective {a b : Holiday.EntryKind} (h : kindOf a = kindOf b) : a = b := by
+  cases a <;> cases b <;> cases h <;> rfl
 
 /-- The rows of the holiday table of the year (empty outside the range of the table). -/
 def holidays (year : Int) : List HolidayEntry :=
-  (Holiday.entriesOf year).map fun e => ⟨e.month, e.day, e.name, kindText e.kind⟩
+  (Holiday.entriesOf year).map fun e => ⟨e.month, e.day, e.name, kindOf e.kind⟩
 
 /-- 所得税法 第89条 with 復興特別所得税 and 防衛特別所得税, on the taxable incomes in yen. -/
 def incomeTax (year ordinary retirement timber : Nat) : Tax.Income.Result :=
   Tax.Income.compute year ordinary retirement timber
 
+theorem invoke_invalid_output (command subcommand paramsJson output : String)
+    (h : output ≠ "json" ∧ output ≠ "text" ∧ output ≠ "table") :
+    match invoke command subcommand paramsJson output with
+    | .error e => e.code = 252
+    | .ok _ => False := by
+  rcases h with ⟨hj, ht, htb⟩
+  have ho :
+      outputFormatOf output =
+        .error (usageError s!"--output には json | text | table を渡す（{output} は使えない）") := by
+    unfold outputFormatOf
+    split <;> first | (simp_all; done) | rfl
+  simp only [invoke, invokeCore, ho, bind, Except.bind, Except.mapError, failureOf, usageError]
+
 theorem invoke_unknown_command (command subcommand paramsJson : String)
-    (h : commands.find? (·.name == command) = none) :
+    (h : commands.find? (fun c => c.name == command) = none) :
     match invoke command subcommand paramsJson "json" with
     | .error e => e.code = 252
     | .ok _ => False := by
   simp only [invoke, invokeCore, outputFormatOf, bind, pure, Except.pure, Except.bind, h]
   rfl
+
+theorem invoke_unknown_subcommand (command subcommand paramsJson : String)
+    (h : ((commands.find? (fun c => c.name == command)).map
+      fun c => (c.subcommands.find? (fun s => s.name == subcommand)).isNone) = some true) :
+    match invoke command subcommand paramsJson "json" with
+    | .error e => e.code = 252
+    | .ok _ => False := by
+  simp only [invoke, invokeCore, outputFormatOf, bind, pure, Except.pure, Except.bind]
+  cases hc : commands.find? (fun c => c.name == command) with
+  | none => simp [hc] at h
+  | some c =>
+    simp only [hc, Option.map_some, Option.some.injEq, Option.isNone_iff_eq_none] at h
+    simp [h]
+    rfl
 
 theorem isHoliday_iff_mem_holidays (year : Int) (month day : Nat) :
     isHoliday year month day = true ↔
@@ -148,9 +184,11 @@ theorem isHoliday_iff_mem_holidays (year : Int) (month day : Nat) :
   simp only [isHoliday, Holiday.isHoliday, Holiday.entry?, List.find?_isSome,
     Bool.and_eq_true, beq_iff_eq, holidays, List.mem_map]
   constructor
-  · rintro ⟨e, he, hm, hd⟩
-    exact ⟨⟨e.month, e.day, e.name, kindText e.kind⟩, ⟨e, he, rfl⟩, hm, hd⟩
-  · rintro ⟨_, ⟨e, he, rfl⟩, hm, hd⟩
+  case mp =>
+    rintro ⟨e, he, hm, hd⟩
+    exact ⟨⟨e.month, e.day, e.name, kindOf e.kind⟩, ⟨e, he, rfl⟩, hm, hd⟩
+  case mpr =>
+    rintro ⟨_, ⟨e, he, rfl⟩, hm, hd⟩
     exact ⟨e, he, hm, hd⟩
 
 theorem holidayYearInRange_iff (year : Int) :
@@ -158,14 +196,28 @@ theorem holidayYearInRange_iff (year : Int) :
   simp only [holidayYearInRange, Holiday.inRange, Holiday.Data.firstYear,
     Holiday.Data.lastYear, Bool.and_eq_true]
   constructor
-  · rintro ⟨h₁, h₂⟩
+  case mp =>
+    rintro ⟨h₁, h₂⟩
     exact ⟨of_decide_eq_true h₁, of_decide_eq_true h₂⟩
-  · rintro ⟨h₁, h₂⟩
+  case mpr =>
+    rintro ⟨h₁, h₂⟩
     exact ⟨decide_eq_true h₁, decide_eq_true h₂⟩
 
 theorem holidays_length (year : Int) :
     (holidays year).length = (Holiday.entriesOf year).length := by
   simp [holidays]
+
+theorem holidays_entries (year : Int) :
+    holidays year = (Holiday.entriesOf year).map fun e =>
+      { month := e.month
+        day := e.day
+        name := e.name
+        kind := match e.kind with
+          | .national => .national
+          | .treatedAsNational => .treatedAsNational
+          | .specialLaw => .specialLaw
+          | .rest => .rest } := by
+  rfl
 
 theorem incomeTax_bases (year ordinary retirement timber : Nat) :
     let r := incomeTax year ordinary retirement timber
@@ -183,9 +235,33 @@ theorem incomeTax_ordinary_spec (year ordinary retirement timber : Nat) :
       Tax.Income.incomeTaxCentsSpec (Tax.taxBase ordinary) := by
   exact (Tax.Income.tax1_quick_eq_spec ordinary).2
 
+theorem incomeTax_retirement_spec (year ordinary retirement timber : Nat) :
+    100 * (incomeTax year ordinary retirement timber).retirementTax =
+      Tax.Income.incomeTaxCentsSpec (Tax.taxBase retirement) := by
+  exact (Tax.Income.tax1_quick_eq_spec retirement).2
+
 theorem incomeTax_timber_spec (year ordinary retirement timber : Nat) :
     100 * (incomeTax year ordinary retirement timber).timberTax =
       Tax.Income.timberTaxCentsSpec (Tax.taxBase timber) := by
   exact (Tax.Income.tax5_timber timber).1
+
+theorem incomeTax_surtax_and_totals (year ordinary retirement timber : Nat) :
+    let r := incomeTax year ordinary retirement timber
+    r.incomeTax = r.ordinaryTax + r.retirementTax + r.timberTax ∧
+    r.reconstructionTax =
+      (if year ≤ 2012 then 0
+       else if year ≤ 2026 then r.incomeTax * 21 / 1000
+       else if year ≤ 2047 then r.incomeTax * 11 / 1000
+       else 0) ∧
+    r.defenseTax =
+      (if year ≤ 2026 then 0 else r.incomeTax * 10 / 1000) ∧
+    r.total = r.incomeTax + r.reconstructionTax + r.defenseTax ∧
+    r.payable ≤ r.total ∧
+    r.total < r.payable + 100 ∧
+    r.payable % 100 = 0 := by
+  dsimp only [incomeTax, Tax.Income.compute, Tax.Income.incomeTax, Tax.Income.surtax,
+    Tax.Income.reconstructionPermille, Tax.Income.defensePermille, Tax.finalAmount, Tax.floorTo]
+  repeat' split
+  all_goals omega
 
 end RitsuryoRs.Api

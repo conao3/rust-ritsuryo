@@ -14541,14 +14541,14 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_computeInterestTax(mut x_1: Obj) -> Obj {
     let mut x_27: Obj = rt::lean_box(0);
     let mut x_28: u8 = 0;
     let mut x_29: Obj = rt::lean_box(0);
-    let mut x_30: Obj = rt::lean_box(0);
+    let mut x_30: u8 = 0;
     let mut x_31: Obj = rt::lean_box(0);
-    let mut x_33: Obj = rt::lean_box(0);
-    let mut x_34: u8 = 0;
-    let mut x_36: Obj = rt::lean_box(0);
+    let mut x_32: Obj = rt::lean_box(0);
+    let mut x_34: Obj = rt::lean_box(0);
+    let mut x_35: u8 = 0;
     let mut x_37: Obj = rt::lean_box(0);
-    let mut x_38: u8 = 0;
-    let mut x_39: Obj = rt::lean_box(0);
+    let mut x_38: Obj = rt::lean_box(0);
+    let mut x_39: u8 = 0;
     let mut x_40: Obj = rt::lean_box(0);
     let mut x_41: Obj = rt::lean_box(0);
     let mut x_42: Obj = rt::lean_box(0);
@@ -14558,22 +14558,22 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_computeInterestTax(mut x_1: Obj) -> Obj {
     let mut x_46: Obj = rt::lean_box(0);
     let mut x_47: Obj = rt::lean_box(0);
     let mut x_48: Obj = rt::lean_box(0);
-    let mut x_50: Obj = rt::lean_box(0);
-    let mut x_51: u8 = 0;
-    let mut x_53: Obj = rt::lean_box(0);
+    let mut x_49: Obj = rt::lean_box(0);
+    let mut x_51: Obj = rt::lean_box(0);
+    let mut x_52: u8 = 0;
     let mut x_54: Obj = rt::lean_box(0);
-    let mut x_55: u8 = 0;
-    let mut x_56: Obj = rt::lean_box(0);
-    let mut x_58: Obj = rt::lean_box(0);
-    let mut x_59: u8 = 0;
-    let mut x_60: Obj = rt::lean_box(0);
+    let mut x_55: Obj = rt::lean_box(0);
+    let mut x_56: u8 = 0;
+    let mut x_57: Obj = rt::lean_box(0);
+    let mut x_59: Obj = rt::lean_box(0);
+    let mut x_60: u8 = 0;
     let mut x_61: Obj = rt::lean_box(0);
     let mut x_62: Obj = rt::lean_box(0);
     let mut x_63: Obj = rt::lean_box(0);
     let mut x_64: Obj = rt::lean_box(0);
     let mut x_65: Obj = rt::lean_box(0);
     let mut x_66: Obj = rt::lean_box(0);
-    let mut x_68: Obj = rt::lean_box(0);
+    let mut x_67: Obj = rt::lean_box(0);
     let mut x_69: Obj = rt::lean_box(0);
     let mut x_70: Obj = rt::lean_box(0);
     let mut x_71: Obj = rt::lean_box(0);
@@ -14614,12 +14614,14 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_computeInterestTax(mut x_1: Obj) -> Obj {
     let mut x_106: Obj = rt::lean_box(0);
     let mut x_107: Obj = rt::lean_box(0);
     let mut x_108: Obj = rt::lean_box(0);
-    let mut x_110: Obj = rt::lean_box(0);
+    let mut x_109: Obj = rt::lean_box(0);
     let mut x_111: Obj = rt::lean_box(0);
     let mut x_112: Obj = rt::lean_box(0);
-    let mut x_113: u8 = 0;
+    let mut x_113: Obj = rt::lean_box(0);
     let mut x_114: u8 = 0;
     let mut x_115: Obj = rt::lean_box(0);
+    let mut x_116: u8 = 0;
+    let mut x_117: Obj = rt::lean_box(0);
     let mut __blk: u32 = 0;
     'body: loop {
         match __blk {
@@ -14632,12 +14634,12 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_computeInterestTax(mut x_1: Obj) -> Obj {
                 match rt::lean_obj_tag(x_3) {
                     1 => {
                         x_4 = rt::lean_ctor_get(x_3, 0);
-                        x_114 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_3)) as u8;
-                        match x_114 as u32 {
+                        x_116 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_3)) as u8;
+                        match x_116 as u32 {
                             0 => {
                                 {
                                     let t_0 = x_3;
-                                    let t_1 = x_114;
+                                    let t_1 = x_116;
                                     x_6 = t_0;
                                     x_7 = t_1;
                                 }
@@ -14651,7 +14653,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_computeInterestTax(mut x_1: Obj) -> Obj {
                                 rt::lean_dec(x_3);
                                 {
                                     let t_0 = rt::lean_box(0);
-                                    let t_1 = x_114;
+                                    let t_1 = x_116;
                                     x_6 = t_0;
                                     x_7 = t_1;
                                 }
@@ -14664,10 +14666,10 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_computeInterestTax(mut x_1: Obj) -> Obj {
                     _ => {
                         __frame.transfer(x_3);
                         rt::lean_dec(x_3);
-                        x_115 = l_Ritsuryo_Cli_computeDelinquencyTax___closed__42();
+                        x_117 = l_Ritsuryo_Cli_computeDelinquencyTax___closed__42();
                         rt::check_pending_panic();
-                        __frame.transfer(x_115);
-                        return x_115;
+                        __frame.transfer(x_117);
+                        return x_117;
                     }
                 }
             }
@@ -14771,99 +14773,15 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_computeInterestTax(mut x_1: Obj) -> Obj {
                                 __frame.own(x_29, 1);
                                 __frame.transfer(x_20);
                                 rt::lean_dec_ref(x_20);
-                                x_30 = l_Ritsuryo_Cli_ratesTable(x_1);
-                                __frame.own(x_30, 1);
+                                x_30 = l_Ritsuryo_Date_instDecidableLt(x_29, x_18);
                                 rt::check_pending_panic();
-                                match rt::lean_obj_tag(x_30) {
+                                match x_30 as u32 {
                                     0 => {
-                                        __frame.transfer(x_29);
-                                        rt::lean_dec(x_29);
-                                        __frame.transfer(x_18);
-                                        rt::lean_dec(x_18);
-                                        __frame.transfer(x_6);
-                                        rt::lean_del_object(x_6);
-                                        __frame.transfer(x_4);
-                                        rt::lean_dec(x_4);
-                                        x_31 = rt::lean_ctor_get(x_30, 0);
-                                        x_38 = (rt::spec_panics_enabled()
-                                            || !rt::lean_is_exclusive(x_30))
-                                            as u8;
-                                        match x_38 as u32 {
+                                        x_31 = l_Ritsuryo_Cli_ratesTable(x_1);
+                                        __frame.own(x_31, 1);
+                                        rt::check_pending_panic();
+                                        match rt::lean_obj_tag(x_31) {
                                             0 => {
-                                                {
-                                                    let t_0 = x_30;
-                                                    let t_1 = x_38;
-                                                    x_33 = t_0;
-                                                    x_34 = t_1;
-                                                }
-                                                __blk = 6;
-                                                continue 'body;
-                                            }
-                                            1 => {
-                                                rt::lean_inc(x_31);
-                                                __frame.own(x_31, 1);
-                                                __frame.transfer(x_30);
-                                                rt::lean_dec(x_30);
-                                                {
-                                                    let t_0 = rt::lean_box(0);
-                                                    let t_1 = x_38;
-                                                    x_33 = t_0;
-                                                    x_34 = t_1;
-                                                }
-                                                __blk = 6;
-                                                continue 'body;
-                                            }
-                                            _ => rt::lean_internal_panic_unreachable(),
-                                        }
-                                    }
-                                    1 => {
-                                        x_39 = rt::lean_ctor_get(x_30, 0);
-                                        rt::lean_inc_n(x_39, 2);
-                                        __frame.own(x_39, 2);
-                                        __frame.transfer(x_30);
-                                        rt::lean_dec_ref(x_30);
-                                        rt::lean_inc(x_18);
-                                        __frame.own(x_18, 1);
-                                        __frame.transfer(x_18);
-                                        x_40 = l_Ritsuryo_Date_toDays(x_18);
-                                        __frame.own(x_40, 1);
-                                        rt::check_pending_panic();
-                                        x_41 = rt::lean_unsigned_to_nat(1u32);
-                                        __frame.own(x_41, 1);
-                                        x_42 = l_Ritsuryo_Cli_ratesFor___closed__0();
-                                        rt::check_pending_panic();
-                                        x_43 = rt::lean_int_add(x_40, x_42);
-                                        __frame.own(x_43, 1);
-                                        rt::check_pending_panic();
-                                        rt::lean_inc(x_29);
-                                        __frame.own(x_29, 1);
-                                        __frame.transfer(x_29);
-                                        x_44 = l_Ritsuryo_Date_toDays(x_29);
-                                        __frame.own(x_44, 1);
-                                        rt::check_pending_panic();
-                                        x_45 = rt::lean_int_sub(x_44, x_40);
-                                        __frame.own(x_45, 1);
-                                        rt::check_pending_panic();
-                                        __frame.transfer(x_40);
-                                        rt::lean_dec(x_40);
-                                        __frame.transfer(x_44);
-                                        rt::lean_dec(x_44);
-                                        x_46 = l_Int_toNat(x_45);
-                                        __frame.own(x_46, 1);
-                                        rt::check_pending_panic();
-                                        __frame.transfer(x_45);
-                                        rt::lean_dec(x_45);
-                                        __frame.transfer(x_39);
-                                        __frame.transfer(x_46);
-                                        x_47 = l_Ritsuryo_Cli_ratesFor(x_39, x_43, x_46);
-                                        __frame.own(x_47, 1);
-                                        rt::check_pending_panic();
-                                        __frame.transfer(x_43);
-                                        rt::lean_dec(x_43);
-                                        match rt::lean_obj_tag(x_47) {
-                                            0 => {
-                                                __frame.transfer(x_39);
-                                                rt::lean_dec(x_39);
                                                 __frame.transfer(x_29);
                                                 rt::lean_dec(x_29);
                                                 __frame.transfer(x_18);
@@ -14872,73 +14790,184 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_computeInterestTax(mut x_1: Obj) -> Obj {
                                                 rt::lean_del_object(x_6);
                                                 __frame.transfer(x_4);
                                                 rt::lean_dec(x_4);
-                                                x_48 = rt::lean_ctor_get(x_47, 0);
-                                                x_55 = (rt::spec_panics_enabled()
-                                                    || !rt::lean_is_exclusive(x_47))
+                                                x_32 = rt::lean_ctor_get(x_31, 0);
+                                                x_39 = (rt::spec_panics_enabled()
+                                                    || !rt::lean_is_exclusive(x_31))
                                                     as u8;
-                                                match x_55 as u32 {
+                                                match x_39 as u32 {
                                                     0 => {
                                                         {
-                                                            let t_0 = x_47;
-                                                            let t_1 = x_55;
-                                                            x_50 = t_0;
-                                                            x_51 = t_1;
+                                                            let t_0 = x_31;
+                                                            let t_1 = x_39;
+                                                            x_34 = t_0;
+                                                            x_35 = t_1;
                                                         }
-                                                        __blk = 8;
+                                                        __blk = 6;
                                                         continue 'body;
                                                     }
                                                     1 => {
-                                                        rt::lean_inc(x_48);
-                                                        __frame.own(x_48, 1);
-                                                        __frame.transfer(x_47);
-                                                        rt::lean_dec(x_47);
+                                                        rt::lean_inc(x_32);
+                                                        __frame.own(x_32, 1);
+                                                        __frame.transfer(x_31);
+                                                        rt::lean_dec(x_31);
                                                         {
                                                             let t_0 = rt::lean_box(0);
-                                                            let t_1 = x_55;
-                                                            x_50 = t_0;
-                                                            x_51 = t_1;
+                                                            let t_1 = x_39;
+                                                            x_34 = t_0;
+                                                            x_35 = t_1;
                                                         }
-                                                        __blk = 8;
+                                                        __blk = 6;
                                                         continue 'body;
                                                     }
                                                     _ => rt::lean_internal_panic_unreachable(),
                                                 }
                                             }
                                             1 => {
-                                                x_56 = rt::lean_ctor_get(x_47, 0);
-                                                x_113 = (rt::spec_panics_enabled()
-                                                    || !rt::lean_is_exclusive(x_47))
-                                                    as u8;
-                                                match x_113 as u32 {
+                                                x_40 = rt::lean_ctor_get(x_31, 0);
+                                                rt::lean_inc_n(x_40, 2);
+                                                __frame.own(x_40, 2);
+                                                __frame.transfer(x_31);
+                                                rt::lean_dec_ref(x_31);
+                                                rt::lean_inc(x_18);
+                                                __frame.own(x_18, 1);
+                                                __frame.transfer(x_18);
+                                                x_41 = l_Ritsuryo_Date_toDays(x_18);
+                                                __frame.own(x_41, 1);
+                                                rt::check_pending_panic();
+                                                x_42 = rt::lean_unsigned_to_nat(1u32);
+                                                __frame.own(x_42, 1);
+                                                x_43 = l_Ritsuryo_Cli_ratesFor___closed__0();
+                                                rt::check_pending_panic();
+                                                x_44 = rt::lean_int_add(x_41, x_43);
+                                                __frame.own(x_44, 1);
+                                                rt::check_pending_panic();
+                                                rt::lean_inc(x_29);
+                                                __frame.own(x_29, 1);
+                                                __frame.transfer(x_29);
+                                                x_45 = l_Ritsuryo_Date_toDays(x_29);
+                                                __frame.own(x_45, 1);
+                                                rt::check_pending_panic();
+                                                x_46 = rt::lean_int_sub(x_45, x_41);
+                                                __frame.own(x_46, 1);
+                                                rt::check_pending_panic();
+                                                __frame.transfer(x_41);
+                                                rt::lean_dec(x_41);
+                                                __frame.transfer(x_45);
+                                                rt::lean_dec(x_45);
+                                                x_47 = l_Int_toNat(x_46);
+                                                __frame.own(x_47, 1);
+                                                rt::check_pending_panic();
+                                                __frame.transfer(x_46);
+                                                rt::lean_dec(x_46);
+                                                __frame.transfer(x_40);
+                                                __frame.transfer(x_47);
+                                                x_48 = l_Ritsuryo_Cli_ratesFor(x_40, x_44, x_47);
+                                                __frame.own(x_48, 1);
+                                                rt::check_pending_panic();
+                                                __frame.transfer(x_44);
+                                                rt::lean_dec(x_44);
+                                                match rt::lean_obj_tag(x_48) {
                                                     0 => {
-                                                        {
-                                                            let t_0 = x_47;
-                                                            let t_1 = x_113;
-                                                            x_58 = t_0;
-                                                            x_59 = t_1;
+                                                        __frame.transfer(x_40);
+                                                        rt::lean_dec(x_40);
+                                                        __frame.transfer(x_29);
+                                                        rt::lean_dec(x_29);
+                                                        __frame.transfer(x_18);
+                                                        rt::lean_dec(x_18);
+                                                        __frame.transfer(x_6);
+                                                        rt::lean_del_object(x_6);
+                                                        __frame.transfer(x_4);
+                                                        rt::lean_dec(x_4);
+                                                        x_49 = rt::lean_ctor_get(x_48, 0);
+                                                        x_56 = (rt::spec_panics_enabled()
+                                                            || !rt::lean_is_exclusive(x_48))
+                                                            as u8;
+                                                        match x_56 as u32 {
+                                                            0 => {
+                                                                {
+                                                                    let t_0 = x_48;
+                                                                    let t_1 = x_56;
+                                                                    x_51 = t_0;
+                                                                    x_52 = t_1;
+                                                                }
+                                                                __blk = 8;
+                                                                continue 'body;
+                                                            }
+                                                            1 => {
+                                                                rt::lean_inc(x_49);
+                                                                __frame.own(x_49, 1);
+                                                                __frame.transfer(x_48);
+                                                                rt::lean_dec(x_48);
+                                                                {
+                                                                    let t_0 = rt::lean_box(0);
+                                                                    let t_1 = x_56;
+                                                                    x_51 = t_0;
+                                                                    x_52 = t_1;
+                                                                }
+                                                                __blk = 8;
+                                                                continue 'body;
+                                                            }
+                                                            _ => {
+                                                                rt::lean_internal_panic_unreachable(
+                                                                )
+                                                            }
                                                         }
-                                                        __blk = 10;
-                                                        continue 'body;
                                                     }
                                                     1 => {
-                                                        rt::lean_inc(x_56);
-                                                        __frame.own(x_56, 1);
-                                                        __frame.transfer(x_47);
-                                                        rt::lean_dec(x_47);
-                                                        {
-                                                            let t_0 = rt::lean_box(0);
-                                                            let t_1 = x_113;
-                                                            x_58 = t_0;
-                                                            x_59 = t_1;
+                                                        x_57 = rt::lean_ctor_get(x_48, 0);
+                                                        x_114 = (rt::spec_panics_enabled()
+                                                            || !rt::lean_is_exclusive(x_48))
+                                                            as u8;
+                                                        match x_114 as u32 {
+                                                            0 => {
+                                                                {
+                                                                    let t_0 = x_48;
+                                                                    let t_1 = x_114;
+                                                                    x_59 = t_0;
+                                                                    x_60 = t_1;
+                                                                }
+                                                                __blk = 10;
+                                                                continue 'body;
+                                                            }
+                                                            1 => {
+                                                                rt::lean_inc(x_57);
+                                                                __frame.own(x_57, 1);
+                                                                __frame.transfer(x_48);
+                                                                rt::lean_dec(x_48);
+                                                                {
+                                                                    let t_0 = rt::lean_box(0);
+                                                                    let t_1 = x_114;
+                                                                    x_59 = t_0;
+                                                                    x_60 = t_1;
+                                                                }
+                                                                __blk = 10;
+                                                                continue 'body;
+                                                            }
+                                                            _ => {
+                                                                rt::lean_internal_panic_unreachable(
+                                                                )
+                                                            }
                                                         }
-                                                        __blk = 10;
-                                                        continue 'body;
                                                     }
                                                     _ => rt::lean_internal_panic_unreachable(),
                                                 }
                                             }
                                             _ => rt::lean_internal_panic_unreachable(),
                                         }
+                                    }
+                                    1 => {
+                                        __frame.transfer(x_29);
+                                        rt::lean_dec(x_29);
+                                        __frame.transfer(x_18);
+                                        rt::lean_dec(x_18);
+                                        __frame.transfer(x_6);
+                                        rt::lean_del_object(x_6);
+                                        __frame.transfer(x_4);
+                                        rt::lean_dec(x_4);
+                                        x_115 = l_Ritsuryo_Cli_computeInterestTax___closed__23();
+                                        rt::check_pending_panic();
+                                        __frame.transfer(x_115);
+                                        return x_115;
                                     }
                                     _ => rt::lean_internal_panic_unreachable(),
                                 }
@@ -15003,23 +15032,23 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_computeInterestTax(mut x_1: Obj) -> Obj {
                 __frame.transfer(x_26);
                 return x_26;
             }
-            6 => match x_34 as u32 {
+            6 => match x_35 as u32 {
                 0 => {
                     {
-                        let t_0 = x_33;
-                        x_36 = t_0;
+                        let t_0 = x_34;
+                        x_37 = t_0;
                     }
                     __blk = 7;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_31);
-                    x_37 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_37, 0, x_31);
-                    __frame.own(x_37, 1);
+                    __frame.transfer(x_32);
+                    x_38 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_38, 0, x_32);
+                    __frame.own(x_38, 1);
                     {
-                        let t_0 = x_37;
-                        x_36 = t_0;
+                        let t_0 = x_38;
+                        x_37 = t_0;
                     }
                     __blk = 7;
                     continue 'body;
@@ -15027,26 +15056,26 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_computeInterestTax(mut x_1: Obj) -> Obj {
                 _ => rt::lean_internal_panic_unreachable(),
             },
             7 => {
-                __frame.transfer(x_36);
-                return x_36;
+                __frame.transfer(x_37);
+                return x_37;
             }
-            8 => match x_51 as u32 {
+            8 => match x_52 as u32 {
                 0 => {
                     {
-                        let t_0 = x_50;
-                        x_53 = t_0;
+                        let t_0 = x_51;
+                        x_54 = t_0;
                     }
                     __blk = 9;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_48);
-                    x_54 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_54, 0, x_48);
-                    __frame.own(x_54, 1);
+                    __frame.transfer(x_49);
+                    x_55 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_55, 0, x_49);
+                    __frame.own(x_55, 1);
                     {
-                        let t_0 = x_54;
-                        x_53 = t_0;
+                        let t_0 = x_55;
+                        x_54 = t_0;
                     }
                     __blk = 9;
                     continue 'body;
@@ -15054,59 +15083,59 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_computeInterestTax(mut x_1: Obj) -> Obj {
                 _ => rt::lean_internal_panic_unreachable(),
             },
             9 => {
-                __frame.transfer(x_53);
-                return x_53;
+                __frame.transfer(x_54);
+                return x_54;
             }
             10 => {
                 rt::lean_inc(x_29);
                 __frame.own(x_29, 1);
                 rt::lean_inc(x_18);
                 __frame.own(x_18, 1);
-                __frame.transfer(x_56);
+                __frame.transfer(x_57);
                 __frame.transfer(x_18);
                 __frame.transfer(x_29);
-                x_60 = l_Ritsuryo_Tax_Delinquency_interestTax(x_56, x_4, x_18, x_29);
-                __frame.own(x_60, 1);
-                rt::check_pending_panic();
-                x_61 = rt::lean_ctor_get(x_60, 0);
-                rt::lean_inc(x_61);
+                x_61 = l_Ritsuryo_Tax_Delinquency_interestTax(x_57, x_4, x_18, x_29);
                 __frame.own(x_61, 1);
-                x_62 = rt::lean_ctor_get(x_60, 2);
+                rt::check_pending_panic();
+                x_62 = rt::lean_ctor_get(x_61, 0);
                 rt::lean_inc(x_62);
                 __frame.own(x_62, 1);
-                x_63 = rt::lean_ctor_get(x_60, 6);
+                x_63 = rt::lean_ctor_get(x_61, 2);
                 rt::lean_inc(x_63);
                 __frame.own(x_63, 1);
-                x_64 = rt::lean_ctor_get(x_60, 7);
+                x_64 = rt::lean_ctor_get(x_61, 6);
                 rt::lean_inc(x_64);
                 __frame.own(x_64, 1);
-                x_65 = l_Ritsuryo_Cli_computeInterestTax___closed__2();
+                x_65 = rt::lean_ctor_get(x_61, 7);
+                rt::lean_inc(x_65);
+                __frame.own(x_65, 1);
+                x_66 = l_Ritsuryo_Cli_computeInterestTax___closed__2();
                 rt::check_pending_panic();
-                __frame.transfer(x_64);
-                x_66 = rt::lean_nat_to_int(x_64);
-                __frame.own(x_66, 1);
+                __frame.transfer(x_65);
+                x_67 = rt::lean_nat_to_int(x_65);
+                __frame.own(x_67, 1);
                 rt::check_pending_panic();
                 match x_7 as u32 {
                     0 => {
                         rt::lean_ctor_set_tag(x_6, 2);
-                        __frame.transfer(x_66);
-                        rt::lean_ctor_set(x_6, 0, x_66);
+                        __frame.transfer(x_67);
+                        rt::lean_ctor_set(x_6, 0, x_67);
                         {
                             let t_0 = x_6;
-                            x_68 = t_0;
+                            x_69 = t_0;
                         }
                         __blk = 11;
                         continue 'body;
                     }
                     1 => {
-                        __frame.transfer(x_66);
-                        x_112 =
+                        __frame.transfer(x_67);
+                        x_113 =
                             rt::lean_alloc_ctor(2, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                        rt::lean_ctor_set(x_112, 0, x_66);
-                        __frame.own(x_112, 1);
+                        rt::lean_ctor_set(x_113, 0, x_67);
+                        __frame.own(x_113, 1);
                         {
-                            let t_0 = x_112;
-                            x_68 = t_0;
+                            let t_0 = x_113;
+                            x_69 = t_0;
                         }
                         __blk = 11;
                         continue 'body;
@@ -15115,198 +15144,198 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_computeInterestTax(mut x_1: Obj) -> Obj {
                 }
             }
             11 => {
-                __frame.transfer(x_65);
-                __frame.transfer(x_68);
-                x_69 = rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                rt::lean_ctor_set(x_69, 0, x_65);
-                rt::lean_ctor_set(x_69, 1, x_68);
-                __frame.own(x_69, 1);
-                x_70 = rt::lean_mk_empty_array_with_capacity(x_41);
-                __frame.own(x_70, 1);
-                rt::check_pending_panic();
-                __frame.transfer(x_70);
+                __frame.transfer(x_66);
                 __frame.transfer(x_69);
-                x_71 = rt::lean_array_push(x_70, x_69);
+                x_70 = rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                rt::lean_ctor_set(x_70, 0, x_66);
+                rt::lean_ctor_set(x_70, 1, x_69);
+                __frame.own(x_70, 1);
+                x_71 = rt::lean_mk_empty_array_with_capacity(x_42);
                 __frame.own(x_71, 1);
                 rt::check_pending_panic();
                 __frame.transfer(x_71);
-                x_72 = rt::lean_alloc_ctor(5, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                rt::lean_ctor_set(x_72, 0, x_71);
+                __frame.transfer(x_70);
+                x_72 = rt::lean_array_push(x_71, x_70);
                 __frame.own(x_72, 1);
-                __frame.transfer(x_4);
-                x_73 = rt::lean_nat_to_int(x_4);
+                rt::check_pending_panic();
+                __frame.transfer(x_72);
+                x_73 = rt::lean_alloc_ctor(5, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                rt::lean_ctor_set(x_73, 0, x_72);
                 __frame.own(x_73, 1);
-                rt::check_pending_panic();
-                __frame.transfer(x_73);
-                x_74 = rt::lean_alloc_ctor(2, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                rt::lean_ctor_set(x_74, 0, x_73);
+                __frame.transfer(x_4);
+                x_74 = rt::lean_nat_to_int(x_4);
                 __frame.own(x_74, 1);
-                __frame.transfer(x_2);
+                rt::check_pending_panic();
                 __frame.transfer(x_74);
-                x_75 = rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                rt::lean_ctor_set(x_75, 0, x_2);
-                rt::lean_ctor_set(x_75, 1, x_74);
+                x_75 = rt::lean_alloc_ctor(2, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                rt::lean_ctor_set(x_75, 0, x_74);
                 __frame.own(x_75, 1);
-                x_76 = l_Ritsuryo_Cli_incomeLine___closed__1();
-                rt::check_pending_panic();
-                __frame.transfer(x_61);
-                x_77 = rt::lean_nat_to_int(x_61);
-                __frame.own(x_77, 1);
-                rt::check_pending_panic();
-                __frame.transfer(x_77);
-                x_78 = rt::lean_alloc_ctor(2, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                rt::lean_ctor_set(x_78, 0, x_77);
-                __frame.own(x_78, 1);
-                __frame.transfer(x_76);
-                __frame.transfer(x_78);
-                x_79 = rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                rt::lean_ctor_set(x_79, 0, x_76);
-                rt::lean_ctor_set(x_79, 1, x_78);
-                __frame.own(x_79, 1);
-                __frame.transfer(x_18);
-                x_80 = l_Ritsuryo_Cli_dateJson(x_18);
-                __frame.own(x_80, 1);
-                rt::check_pending_panic();
-                __frame.transfer(x_8);
-                __frame.transfer(x_80);
-                x_81 = rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                rt::lean_ctor_set(x_81, 0, x_8);
-                rt::lean_ctor_set(x_81, 1, x_80);
-                __frame.own(x_81, 1);
-                __frame.transfer(x_29);
-                x_82 = l_Ritsuryo_Cli_dateJson(x_29);
-                __frame.own(x_82, 1);
-                rt::check_pending_panic();
-                __frame.transfer(x_19);
-                __frame.transfer(x_82);
-                x_83 = rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                rt::lean_ctor_set(x_83, 0, x_19);
-                rt::lean_ctor_set(x_83, 1, x_82);
-                __frame.own(x_83, 1);
-                x_84 = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00__private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_segmentsJson_spec__0_spec__0___closed__2();
+                __frame.transfer(x_2);
+                __frame.transfer(x_75);
+                x_76 = rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                rt::lean_ctor_set(x_76, 0, x_2);
+                rt::lean_ctor_set(x_76, 1, x_75);
+                __frame.own(x_76, 1);
+                x_77 = l_Ritsuryo_Cli_incomeLine___closed__1();
                 rt::check_pending_panic();
                 __frame.transfer(x_62);
-                x_85 = rt::lean_nat_to_int(x_62);
-                __frame.own(x_85, 1);
+                x_78 = rt::lean_nat_to_int(x_62);
+                __frame.own(x_78, 1);
                 rt::check_pending_panic();
-                __frame.transfer(x_85);
-                x_86 = rt::lean_alloc_ctor(2, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                rt::lean_ctor_set(x_86, 0, x_85);
-                __frame.own(x_86, 1);
-                __frame.transfer(x_84);
-                __frame.transfer(x_86);
-                x_87 = rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                rt::lean_ctor_set(x_87, 0, x_84);
-                rt::lean_ctor_set(x_87, 1, x_86);
-                __frame.own(x_87, 1);
-                x_88 = l_Ritsuryo_Cli_computeDelinquencyTax___closed__0();
+                __frame.transfer(x_78);
+                x_79 = rt::lean_alloc_ctor(2, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                rt::lean_ctor_set(x_79, 0, x_78);
+                __frame.own(x_79, 1);
+                __frame.transfer(x_77);
+                __frame.transfer(x_79);
+                x_80 = rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                rt::lean_ctor_set(x_80, 0, x_77);
+                rt::lean_ctor_set(x_80, 1, x_79);
+                __frame.own(x_80, 1);
+                __frame.transfer(x_18);
+                x_81 = l_Ritsuryo_Cli_dateJson(x_18);
+                __frame.own(x_81, 1);
                 rt::check_pending_panic();
-                __frame.transfer(x_60);
-                x_89 = l_Ritsuryo_Cli_segmentsJson(x_60);
-                __frame.own(x_89, 1);
+                __frame.transfer(x_8);
+                __frame.transfer(x_81);
+                x_82 = rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                rt::lean_ctor_set(x_82, 0, x_8);
+                rt::lean_ctor_set(x_82, 1, x_81);
+                __frame.own(x_82, 1);
+                __frame.transfer(x_29);
+                x_83 = l_Ritsuryo_Cli_dateJson(x_29);
+                __frame.own(x_83, 1);
                 rt::check_pending_panic();
-                __frame.transfer(x_88);
-                __frame.transfer(x_89);
-                x_90 = rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                rt::lean_ctor_set(x_90, 0, x_88);
-                rt::lean_ctor_set(x_90, 1, x_89);
-                __frame.own(x_90, 1);
-                x_91 = l_Ritsuryo_Cli_computeInheritanceTax___closed__6();
+                __frame.transfer(x_19);
+                __frame.transfer(x_83);
+                x_84 = rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                rt::lean_ctor_set(x_84, 0, x_19);
+                rt::lean_ctor_set(x_84, 1, x_83);
+                __frame.own(x_84, 1);
+                x_85 = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00__private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_segmentsJson_spec__0_spec__0___closed__2();
                 rt::check_pending_panic();
                 __frame.transfer(x_63);
-                x_92 = rt::lean_nat_to_int(x_63);
-                __frame.own(x_92, 1);
+                x_86 = rt::lean_nat_to_int(x_63);
+                __frame.own(x_86, 1);
                 rt::check_pending_panic();
-                __frame.transfer(x_92);
-                x_93 = rt::lean_alloc_ctor(2, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                rt::lean_ctor_set(x_93, 0, x_92);
+                __frame.transfer(x_86);
+                x_87 = rt::lean_alloc_ctor(2, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                rt::lean_ctor_set(x_87, 0, x_86);
+                __frame.own(x_87, 1);
+                __frame.transfer(x_85);
+                __frame.transfer(x_87);
+                x_88 = rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                rt::lean_ctor_set(x_88, 0, x_85);
+                rt::lean_ctor_set(x_88, 1, x_87);
+                __frame.own(x_88, 1);
+                x_89 = l_Ritsuryo_Cli_computeDelinquencyTax___closed__0();
+                rt::check_pending_panic();
+                __frame.transfer(x_61);
+                x_90 = l_Ritsuryo_Cli_segmentsJson(x_61);
+                __frame.own(x_90, 1);
+                rt::check_pending_panic();
+                __frame.transfer(x_89);
+                __frame.transfer(x_90);
+                x_91 = rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                rt::lean_ctor_set(x_91, 0, x_89);
+                rt::lean_ctor_set(x_91, 1, x_90);
+                __frame.own(x_91, 1);
+                x_92 = l_Ritsuryo_Cli_computeInheritanceTax___closed__6();
+                rt::check_pending_panic();
+                __frame.transfer(x_64);
+                x_93 = rt::lean_nat_to_int(x_64);
                 __frame.own(x_93, 1);
-                __frame.transfer(x_91);
-                __frame.transfer(x_93);
-                x_94 = rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                rt::lean_ctor_set(x_94, 0, x_91);
-                rt::lean_ctor_set(x_94, 1, x_93);
-                __frame.own(x_94, 1);
-                x_95 = rt::lean_unsigned_to_nat(7u32);
-                __frame.own(x_95, 1);
-                x_96 = rt::lean_mk_empty_array_with_capacity(x_95);
-                __frame.own(x_96, 1);
                 rt::check_pending_panic();
-                __frame.transfer(x_96);
-                __frame.transfer(x_75);
-                x_97 = rt::lean_array_push(x_96, x_75);
+                __frame.transfer(x_93);
+                x_94 = rt::lean_alloc_ctor(2, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                rt::lean_ctor_set(x_94, 0, x_93);
+                __frame.own(x_94, 1);
+                __frame.transfer(x_92);
+                __frame.transfer(x_94);
+                x_95 = rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                rt::lean_ctor_set(x_95, 0, x_92);
+                rt::lean_ctor_set(x_95, 1, x_94);
+                __frame.own(x_95, 1);
+                x_96 = rt::lean_unsigned_to_nat(7u32);
+                __frame.own(x_96, 1);
+                x_97 = rt::lean_mk_empty_array_with_capacity(x_96);
                 __frame.own(x_97, 1);
                 rt::check_pending_panic();
                 __frame.transfer(x_97);
-                __frame.transfer(x_79);
-                x_98 = rt::lean_array_push(x_97, x_79);
+                __frame.transfer(x_76);
+                x_98 = rt::lean_array_push(x_97, x_76);
                 __frame.own(x_98, 1);
                 rt::check_pending_panic();
                 __frame.transfer(x_98);
-                __frame.transfer(x_81);
-                x_99 = rt::lean_array_push(x_98, x_81);
+                __frame.transfer(x_80);
+                x_99 = rt::lean_array_push(x_98, x_80);
                 __frame.own(x_99, 1);
                 rt::check_pending_panic();
                 __frame.transfer(x_99);
-                __frame.transfer(x_83);
-                x_100 = rt::lean_array_push(x_99, x_83);
+                __frame.transfer(x_82);
+                x_100 = rt::lean_array_push(x_99, x_82);
                 __frame.own(x_100, 1);
                 rt::check_pending_panic();
                 __frame.transfer(x_100);
-                __frame.transfer(x_87);
-                x_101 = rt::lean_array_push(x_100, x_87);
+                __frame.transfer(x_84);
+                x_101 = rt::lean_array_push(x_100, x_84);
                 __frame.own(x_101, 1);
                 rt::check_pending_panic();
                 __frame.transfer(x_101);
-                __frame.transfer(x_90);
-                x_102 = rt::lean_array_push(x_101, x_90);
+                __frame.transfer(x_88);
+                x_102 = rt::lean_array_push(x_101, x_88);
                 __frame.own(x_102, 1);
                 rt::check_pending_panic();
                 __frame.transfer(x_102);
-                __frame.transfer(x_94);
-                x_103 = rt::lean_array_push(x_102, x_94);
+                __frame.transfer(x_91);
+                x_103 = rt::lean_array_push(x_102, x_91);
                 __frame.own(x_103, 1);
                 rt::check_pending_panic();
                 __frame.transfer(x_103);
-                x_104 = rt::lean_alloc_ctor(5, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                rt::lean_ctor_set(x_104, 0, x_103);
+                __frame.transfer(x_95);
+                x_104 = rt::lean_array_push(x_103, x_95);
                 __frame.own(x_104, 1);
-                x_105 = l_Ritsuryo_Cli_computeInterestTax___closed__14();
                 rt::check_pending_panic();
-                x_106 = l_Ritsuryo_Cli_computeInterestTax___closed__20();
-                rt::check_pending_panic();
-                __frame.transfer(x_39);
-                x_107 = l_Ritsuryo_Cli_ratesDataJson(x_39);
-                __frame.own(x_107, 1);
-                rt::check_pending_panic();
-                __frame.transfer(x_72);
                 __frame.transfer(x_104);
+                x_105 = rt::lean_alloc_ctor(5, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                rt::lean_ctor_set(x_105, 0, x_104);
+                __frame.own(x_105, 1);
+                x_106 = l_Ritsuryo_Cli_computeInterestTax___closed__14();
+                rt::check_pending_panic();
+                x_107 = l_Ritsuryo_Cli_computeInterestTax___closed__20();
+                rt::check_pending_panic();
+                __frame.transfer(x_40);
+                x_108 = l_Ritsuryo_Cli_ratesDataJson(x_40);
+                __frame.own(x_108, 1);
+                rt::check_pending_panic();
+                __frame.transfer(x_73);
                 __frame.transfer(x_105);
                 __frame.transfer(x_106);
                 __frame.transfer(x_107);
-                x_108 = l_Ritsuryo_Cli_envelope(x_72, x_104, x_105, x_106, x_107);
-                __frame.own(x_108, 1);
+                __frame.transfer(x_108);
+                x_109 = l_Ritsuryo_Cli_envelope(x_73, x_105, x_106, x_107, x_108);
+                __frame.own(x_109, 1);
                 rt::check_pending_panic();
-                match x_59 as u32 {
+                match x_60 as u32 {
                     0 => {
-                        __frame.transfer(x_108);
-                        rt::lean_ctor_set(x_58, 0, x_108);
+                        __frame.transfer(x_109);
+                        rt::lean_ctor_set(x_59, 0, x_109);
                         {
-                            let t_0 = x_58;
-                            x_110 = t_0;
+                            let t_0 = x_59;
+                            x_111 = t_0;
                         }
                         __blk = 12;
                         continue 'body;
                     }
                     1 => {
-                        __frame.transfer(x_108);
-                        x_111 =
+                        __frame.transfer(x_109);
+                        x_112 =
                             rt::lean_alloc_ctor(1, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                        rt::lean_ctor_set(x_111, 0, x_108);
-                        __frame.own(x_111, 1);
+                        rt::lean_ctor_set(x_112, 0, x_109);
+                        __frame.own(x_112, 1);
                         {
-                            let t_0 = x_111;
-                            x_110 = t_0;
+                            let t_0 = x_112;
+                            x_111 = t_0;
                         }
                         __blk = 12;
                         continue 'body;
@@ -15315,8 +15344,8 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_computeInterestTax(mut x_1: Obj) -> Obj {
                 }
             }
             12 => {
-                __frame.transfer(x_110);
-                return x_110;
+                __frame.transfer(x_111);
+                return x_111;
             }
             _ => rt::lean_internal_panic_unreachable(),
         }
@@ -17181,72 +17210,183 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_computeInterestTax___closed__1() -> Obj {
     unused_unsafe,
     clippy::all
 )]
-pub(crate) unsafe fn l_Ritsuryo_Cli_ratesTable(mut x_1: Obj) -> Obj {
+pub(crate) unsafe fn l_Ritsuryo_Date_instDecidableLt(mut x_1: Obj, mut x_2: Obj) -> u8 {
     let mut __frame = rt::PanicFrame::new();
-    let mut x_2: Obj = rt::lean_box(0);
     let mut x_3: Obj = rt::lean_box(0);
     let mut x_4: Obj = rt::lean_box(0);
     let mut x_5: Obj = rt::lean_box(0);
     let mut x_6: Obj = rt::lean_box(0);
     let mut x_7: Obj = rt::lean_box(0);
-    let mut x_9: Obj = rt::lean_box(0);
+    let mut x_8: Obj = rt::lean_box(0);
+    let mut x_9: u8 = 0;
     let mut x_10: u8 = 0;
-    let mut x_11: Obj = rt::lean_box(0);
-    let mut x_12: Obj = rt::lean_box(0);
+    let mut x_11: u8 = 0;
+    let mut x_12: u8 = 0;
+    let mut x_13: u8 = 0;
+    x_3 = rt::lean_ctor_get(x_1, 0);
+    x_4 = rt::lean_ctor_get(x_1, 1);
+    x_5 = rt::lean_ctor_get(x_1, 2);
+    x_6 = rt::lean_ctor_get(x_2, 0);
+    x_7 = rt::lean_ctor_get(x_2, 1);
+    x_8 = rt::lean_ctor_get(x_2, 2);
+    x_9 = rt::lean_int_dec_lt(x_3, x_6);
+    rt::check_pending_panic();
+    match x_9 as u32 {
+        0 => {
+            x_10 = rt::lean_int_dec_eq(x_3, x_6);
+            rt::check_pending_panic();
+            match x_10 as u32 {
+                0 => {
+                    return x_10;
+                }
+                1 => {
+                    x_11 = rt::lean_nat_dec_lt(x_4, x_7);
+                    rt::check_pending_panic();
+                    match x_11 as u32 {
+                        0 => {
+                            x_12 = rt::lean_nat_dec_eq(x_4, x_7);
+                            rt::check_pending_panic();
+                            match x_12 as u32 {
+                                0 => {
+                                    return x_12;
+                                }
+                                1 => {
+                                    x_13 = rt::lean_nat_dec_lt(x_5, x_8);
+                                    rt::check_pending_panic();
+                                    return x_13;
+                                }
+                                _ => rt::lean_internal_panic_unreachable(),
+                            }
+                        }
+                        1 => {
+                            return x_11;
+                        }
+                        _ => rt::lean_internal_panic_unreachable(),
+                    }
+                }
+                _ => rt::lean_internal_panic_unreachable(),
+            }
+        }
+        1 => {
+            return x_9;
+        }
+        _ => rt::lean_internal_panic_unreachable(),
+    }
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    unused_unsafe,
+    clippy::all
+)]
+pub(crate) unsafe fn l_Ritsuryo_Cli_ratesTable(mut x_1: Obj) -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_2: Obj = rt::lean_box(0);
+    let mut x_3: Obj = rt::lean_box(0);
+    let mut x_4: Obj = rt::lean_box(0);
+    let mut x_5: usize = 0;
+    let mut x_6: usize = 0;
+    let mut x_7: Obj = rt::lean_box(0);
+    let mut x_8: Obj = rt::lean_box(0);
+    let mut x_10: Obj = rt::lean_box(0);
+    let mut x_11: u8 = 0;
+    let mut x_13: Obj = rt::lean_box(0);
     let mut x_14: Obj = rt::lean_box(0);
-    let mut x_15: Obj = rt::lean_box(0);
-    let mut x_16: u8 = 0;
+    let mut x_15: u8 = 0;
+    let mut x_16: Obj = rt::lean_box(0);
+    let mut x_18: Obj = rt::lean_box(0);
+    let mut x_19: u8 = 0;
+    let mut x_20: Obj = rt::lean_box(0);
+    let mut x_21: Obj = rt::lean_box(0);
+    let mut x_22: Obj = rt::lean_box(0);
+    let mut x_23: Obj = rt::lean_box(0);
+    let mut x_24: Obj = rt::lean_box(0);
+    let mut x_26: Obj = rt::lean_box(0);
+    let mut x_27: Obj = rt::lean_box(0);
+    let mut x_28: u8 = 0;
     let mut __blk: u32 = 0;
     'body: loop {
         match __blk {
             0 => {
                 x_2 = l_Ritsuryo_Cli_ratesTable___closed__0();
                 rt::check_pending_panic();
-                x_3 = l_Ritsuryo_Cli_itemsArg(x_1, x_2);
-                __frame.own(x_3, 1);
+                x_3 = l_Ritsuryo_Cli_ratesTable___closed__1();
                 rt::check_pending_panic();
-                __frame.transfer(x_3);
-                x_4 = rt::lean_array_to_list(x_3);
+                x_4 = l_Ritsuryo_Cli_itemsArg(x_1, x_3);
                 __frame.own(x_4, 1);
                 rt::check_pending_panic();
-                x_5 = rt::lean_box(0);
-                __frame.own(x_5, 1);
-                __frame.transfer(x_4);
-                __frame.transfer(x_5);
-                x_6 = l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0(x_4, x_5);
-                __frame.own(x_6, 1);
+                x_5 = rt::lean_array_size(x_4);
                 rt::check_pending_panic();
-                match rt::lean_obj_tag(x_6) {
+                x_6 = 0usize;
+                __frame.transfer(x_2);
+                x_7 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1(x_4, x_5, x_6, x_2);
+                __frame.own(x_7, 1);
+                rt::check_pending_panic();
+                __frame.transfer(x_4);
+                rt::lean_dec_ref(x_4);
+                match rt::lean_obj_tag(x_7) {
                     0 => {
-                        __frame.transfer(x_6);
-                        return x_6;
-                    }
-                    1 => {
-                        x_7 = rt::lean_ctor_get(x_6, 0);
-                        x_16 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_6)) as u8;
-                        match x_16 as u32 {
+                        x_8 = rt::lean_ctor_get(x_7, 0);
+                        x_15 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_7)) as u8;
+                        match x_15 as u32 {
                             0 => {
                                 {
-                                    let t_0 = x_6;
-                                    let t_1 = x_16;
-                                    x_9 = t_0;
-                                    x_10 = t_1;
+                                    let t_0 = x_7;
+                                    let t_1 = x_15;
+                                    x_10 = t_0;
+                                    x_11 = t_1;
                                 }
                                 __blk = 1;
                                 continue 'body;
                             }
                             1 => {
-                                rt::lean_inc(x_7);
-                                __frame.own(x_7, 1);
-                                __frame.transfer(x_6);
-                                rt::lean_dec(x_6);
+                                rt::lean_inc(x_8);
+                                __frame.own(x_8, 1);
+                                __frame.transfer(x_7);
+                                rt::lean_dec(x_7);
                                 {
                                     let t_0 = rt::lean_box(0);
-                                    let t_1 = x_16;
-                                    x_9 = t_0;
-                                    x_10 = t_1;
+                                    let t_1 = x_15;
+                                    x_10 = t_0;
+                                    x_11 = t_1;
                                 }
                                 __blk = 1;
+                                continue 'body;
+                            }
+                            _ => rt::lean_internal_panic_unreachable(),
+                        }
+                    }
+                    1 => {
+                        x_16 = rt::lean_ctor_get(x_7, 0);
+                        x_28 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_7)) as u8;
+                        match x_28 as u32 {
+                            0 => {
+                                {
+                                    let t_0 = x_7;
+                                    let t_1 = x_28;
+                                    x_18 = t_0;
+                                    x_19 = t_1;
+                                }
+                                __blk = 3;
+                                continue 'body;
+                            }
+                            1 => {
+                                rt::lean_inc(x_16);
+                                __frame.own(x_16, 1);
+                                __frame.transfer(x_7);
+                                rt::lean_dec(x_7);
+                                {
+                                    let t_0 = rt::lean_box(0);
+                                    let t_1 = x_28;
+                                    x_18 = t_0;
+                                    x_19 = t_1;
+                                }
+                                __blk = 3;
                                 continue 'body;
                             }
                             _ => rt::lean_internal_panic_unreachable(),
@@ -17255,44 +17395,83 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_ratesTable(mut x_1: Obj) -> Obj {
                     _ => rt::lean_internal_panic_unreachable(),
                 }
             }
-            1 => {
-                x_11 = l_Ritsuryo_Tax_Delinquency_specialBaseRates();
+            1 => match x_11 as u32 {
+                0 => {
+                    {
+                        let t_0 = x_10;
+                        x_13 = t_0;
+                    }
+                    __blk = 2;
+                    continue 'body;
+                }
+                1 => {
+                    __frame.transfer(x_8);
+                    x_14 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_14, 0, x_8);
+                    __frame.own(x_14, 1);
+                    {
+                        let t_0 = x_14;
+                        x_13 = t_0;
+                    }
+                    __blk = 2;
+                    continue 'body;
+                }
+                _ => rt::lean_internal_panic_unreachable(),
+            },
+            2 => {
+                __frame.transfer(x_13);
+                return x_13;
+            }
+            3 => {
+                x_20 = l_Ritsuryo_Tax_Delinquency_specialBaseRates();
                 rt::check_pending_panic();
-                __frame.transfer(x_7);
-                __frame.transfer(x_11);
-                x_12 = l_List_appendTR___redArg(x_7, x_11);
-                __frame.own(x_12, 1);
+                x_21 = rt::lean_box(0);
+                __frame.own(x_21, 1);
+                __frame.transfer(x_20);
+                __frame.transfer(x_21);
+                x_22 =
+                    l_List_filterTR_loop___at___00Ritsuryo_Cli_ratesTable_spec__2(x_16, x_20, x_21);
+                __frame.own(x_22, 1);
                 rt::check_pending_panic();
-                match x_10 as u32 {
+                __frame.transfer(x_16);
+                x_23 = rt::lean_array_to_list(x_16);
+                __frame.own(x_23, 1);
+                rt::check_pending_panic();
+                __frame.transfer(x_23);
+                __frame.transfer(x_22);
+                x_24 = l_List_appendTR___redArg(x_23, x_22);
+                __frame.own(x_24, 1);
+                rt::check_pending_panic();
+                match x_19 as u32 {
                     0 => {
-                        __frame.transfer(x_12);
-                        rt::lean_ctor_set(x_9, 0, x_12);
+                        __frame.transfer(x_24);
+                        rt::lean_ctor_set(x_18, 0, x_24);
                         {
-                            let t_0 = x_9;
-                            x_14 = t_0;
+                            let t_0 = x_18;
+                            x_26 = t_0;
                         }
-                        __blk = 2;
+                        __blk = 4;
                         continue 'body;
                     }
                     1 => {
-                        __frame.transfer(x_12);
-                        x_15 =
+                        __frame.transfer(x_24);
+                        x_27 =
                             rt::lean_alloc_ctor(1, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                        rt::lean_ctor_set(x_15, 0, x_12);
-                        __frame.own(x_15, 1);
+                        rt::lean_ctor_set(x_27, 0, x_24);
+                        __frame.own(x_27, 1);
                         {
-                            let t_0 = x_15;
-                            x_14 = t_0;
+                            let t_0 = x_27;
+                            x_26 = t_0;
                         }
-                        __blk = 2;
+                        __blk = 4;
                         continue 'body;
                     }
                     _ => rt::lean_internal_panic_unreachable(),
                 }
             }
-            2 => {
-                __frame.transfer(x_14);
-                return x_14;
+            4 => {
+                __frame.transfer(x_26);
+                return x_26;
             }
             _ => rt::lean_internal_panic_unreachable(),
         }
@@ -17311,10 +17490,14 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_ratesTable(mut x_1: Obj) -> Obj {
 unsafe fn l_Ritsuryo_Cli_ratesTable___closed__0_init() -> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
-    x_1 = rt::lean_mk_string_unchecked("SpecialBaseRates", 16, 16);
+    let mut x_2: Obj = rt::lean_box(0);
+    x_1 = rt::lean_unsigned_to_nat(0u32);
     __frame.own(x_1, 1);
-    __frame.transfer(x_1);
-    return x_1;
+    x_2 = rt::lean_mk_empty_array_with_capacity(x_1);
+    __frame.own(x_2, 1);
+    rt::check_pending_panic();
+    __frame.transfer(x_2);
+    return x_2;
 }
 #[allow(dead_code, non_snake_case, clippy::all)]
 pub(crate) unsafe fn l_Ritsuryo_Cli_ratesTable___closed__0() -> Obj {
@@ -17323,6 +17506,34 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_ratesTable___closed__0() -> Obj {
         return v;
     }
     let v = l_Ritsuryo_Cli_ratesTable___closed__0_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l_Ritsuryo_Cli_ratesTable___closed__1_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    x_1 = rt::lean_mk_string_unchecked("SpecialBaseRates", 16, 16);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    return x_1;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l_Ritsuryo_Cli_ratesTable___closed__1() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l_Ritsuryo_Cli_ratesTable___closed__1_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -17438,206 +17649,179 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_itemsArg___closed__0() -> Obj {
     unused_unsafe,
     clippy::all
 )]
-pub(crate) unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0(
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1(
     mut x_1: Obj,
-    mut x_2: Obj,
+    mut x_2: usize,
+    mut x_3: usize,
+    mut x_4: Obj,
 ) -> Obj {
     let mut __frame = rt::PanicFrame::new();
-    __frame.own(x_1, 1);
-    __frame.own(x_2, 1);
-    let mut x_4: Obj = rt::lean_box(0);
+    __frame.own(x_4, 1);
     let mut x_6: Obj = rt::lean_box(0);
-    let mut x_7: Obj = rt::lean_box(0);
     let mut x_8: Obj = rt::lean_box(0);
-    let mut x_9: Obj = rt::lean_box(0);
+    let mut x_9: u8 = 0;
     let mut x_10: Obj = rt::lean_box(0);
+    let mut x_11: Obj = rt::lean_box(0);
     let mut x_12: Obj = rt::lean_box(0);
-    let mut x_13: u8 = 0;
+    let mut x_13: Obj = rt::lean_box(0);
     let mut x_14: Obj = rt::lean_box(0);
     let mut x_15: Obj = rt::lean_box(0);
     let mut x_16: Obj = rt::lean_box(0);
     let mut x_17: Obj = rt::lean_box(0);
     let mut x_18: Obj = rt::lean_box(0);
     let mut x_19: Obj = rt::lean_box(0);
-    let mut x_20: Obj = rt::lean_box(0);
     let mut x_21: Obj = rt::lean_box(0);
+    let mut x_22: u8 = 0;
     let mut x_23: Obj = rt::lean_box(0);
-    let mut x_24: u8 = 0;
-    let mut x_25: Obj = rt::lean_box(0);
+    let mut x_24: Obj = rt::lean_box(0);
     let mut x_26: Obj = rt::lean_box(0);
-    let mut x_27: Obj = rt::lean_box(0);
+    let mut x_27: u8 = 0;
     let mut x_29: Obj = rt::lean_box(0);
     let mut x_30: Obj = rt::lean_box(0);
-    let mut x_31: Obj = rt::lean_box(0);
-    let mut x_32: Obj = rt::lean_box(0);
+    let mut x_31: usize = 0;
+    let mut x_32: usize = 0;
     let mut x_33: Obj = rt::lean_box(0);
     let mut x_34: Obj = rt::lean_box(0);
     let mut x_35: Obj = rt::lean_box(0);
-    let mut x_36: Obj = rt::lean_box(0);
-    let mut x_38: Obj = rt::lean_box(0);
-    let mut x_39: Obj = rt::lean_box(0);
-    let mut x_40: u8 = 0;
-    let mut x_41: u8 = 0;
+    let mut x_36: u8 = 0;
+    let mut x_37: usize = 0;
+    let mut x_38: usize = 0;
+    let mut x_39: u8 = 0;
+    let mut x_40: Obj = rt::lean_box(0);
+    let mut x_41: Obj = rt::lean_box(0);
+    let mut x_42: Obj = rt::lean_box(0);
+    let mut x_43: Obj = rt::lean_box(0);
+    let mut x_44: Obj = rt::lean_box(0);
+    let mut x_45: Obj = rt::lean_box(0);
+    let mut x_47: Obj = rt::lean_box(0);
+    let mut x_48: Obj = rt::lean_box(0);
+    let mut x_49: u8 = 0;
+    let mut x_50: Obj = rt::lean_box(0);
+    let mut x_51: Obj = rt::lean_box(0);
+    let mut x_52: Obj = rt::lean_box(0);
+    let mut x_53: Obj = rt::lean_box(0);
+    let mut x_54: Obj = rt::lean_box(0);
+    let mut x_56: Obj = rt::lean_box(0);
+    let mut x_57: Obj = rt::lean_box(0);
+    let mut x_58: u8 = 0;
     let mut __blk: u32 = 0;
     'body: loop {
         match __blk {
-            0 => match rt::lean_obj_tag(x_1) {
-                0 => {
-                    __frame.transfer(x_2);
-                    x_7 = l_List_reverse___redArg(x_2);
-                    __frame.own(x_7, 1);
-                    rt::check_pending_panic();
-                    __frame.transfer(x_7);
-                    x_8 = rt::lean_alloc_ctor(1, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_8, 0, x_7);
-                    __frame.own(x_8, 1);
-                    __frame.transfer(x_8);
-                    return x_8;
-                }
-                1 => {
-                    x_9 = rt::lean_ctor_get(x_1, 0);
-                    x_10 = rt::lean_ctor_get(x_1, 1);
-                    x_41 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_1)) as u8;
-                    match x_41 as u32 {
-                        0 => {
-                            {
-                                let t_0 = x_1;
-                                let t_1 = x_41;
-                                x_12 = t_0;
-                                x_13 = t_1;
-                            }
-                            __blk = 3;
-                            continue 'body;
-                        }
-                        1 => {
-                            rt::lean_inc(x_10);
-                            __frame.own(x_10, 1);
-                            rt::lean_inc(x_9);
-                            __frame.own(x_9, 1);
-                            __frame.transfer(x_1);
-                            rt::lean_dec(x_1);
-                            {
-                                let t_0 = rt::lean_box(0);
-                                let t_1 = x_41;
-                                x_12 = t_0;
-                                x_13 = t_1;
-                            }
-                            __blk = 3;
-                            continue 'body;
-                        }
-                        _ => rt::lean_internal_panic_unreachable(),
+            0 => {
+                x_9 = rt::lean_usize_dec_lt(x_3, x_2);
+                rt::check_pending_panic();
+                match x_9 as u32 {
+                    0 => {
+                        __frame.transfer(x_4);
+                        x_10 =
+                            rt::lean_alloc_ctor(1, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                        rt::lean_ctor_set(x_10, 0, x_4);
+                        __frame.own(x_10, 1);
+                        __frame.transfer(x_10);
+                        return x_10;
                     }
-                }
-                _ => rt::lean_internal_panic_unreachable(),
-            },
-            1 => {
-                x_4 = l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__2();
-                rt::check_pending_panic();
-                __frame.transfer(x_4);
-                return x_4;
-            }
-            2 => {
-                x_6 = l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__5();
-                rt::check_pending_panic();
-                __frame.transfer(x_6);
-                return x_6;
-            }
-            3 => {
-                x_14 = l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__6();
-                rt::check_pending_panic();
-                x_15 = l_Ritsuryo_Cli_Json_get_x3f(x_9, x_14);
-                __frame.own(x_15, 1);
-                rt::check_pending_panic();
-                match rt::lean_obj_tag(x_15) {
                     1 => {
-                        x_16 = rt::lean_ctor_get(x_15, 0);
-                        rt::lean_inc(x_16);
-                        __frame.own(x_16, 1);
-                        __frame.transfer(x_15);
-                        rt::lean_dec_ref(x_15);
-                        match rt::lean_obj_tag(x_16) {
-                            2 => {
-                                x_17 = rt::lean_ctor_get(x_16, 0);
-                                rt::lean_inc(x_17);
-                                __frame.own(x_17, 1);
-                                __frame.transfer(x_16);
-                                rt::lean_dec_ref(x_16);
-                                x_18 = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00__private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_computeInvoiceTax_spec__1_spec__1___closed__0();
-                                rt::check_pending_panic();
-                                x_19 = l_Ritsuryo_Cli_Json_get_x3f(x_9, x_18);
-                                __frame.own(x_19, 1);
-                                rt::check_pending_panic();
-                                __frame.transfer(x_9);
-                                rt::lean_dec(x_9);
-                                match rt::lean_obj_tag(x_19) {
-                                    1 => {
-                                        x_20 = rt::lean_ctor_get(x_19, 0);
-                                        rt::lean_inc(x_20);
-                                        __frame.own(x_20, 1);
-                                        __frame.transfer(x_19);
-                                        rt::lean_dec_ref(x_19);
-                                        match rt::lean_obj_tag(x_20) {
-                                            3 => {
-                                                x_21 = rt::lean_ctor_get(x_20, 0);
-                                                x_40 = (rt::spec_panics_enabled()
-                                                    || !rt::lean_is_exclusive(x_20))
-                                                    as u8;
-                                                match x_40 as u32 {
-                                                    0 => {
-                                                        {
-                                                            let t_0 = x_20;
-                                                            let t_1 = x_40;
-                                                            x_23 = t_0;
-                                                            x_24 = t_1;
+                        x_11 = rt::lean_array_uget_borrowed(x_1, x_3);
+                        rt::check_pending_panic();
+                        x_12 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__6();
+                        rt::check_pending_panic();
+                        x_13 = l_Ritsuryo_Cli_Json_get_x3f(x_11, x_12);
+                        __frame.own(x_13, 1);
+                        rt::check_pending_panic();
+                        match rt::lean_obj_tag(x_13) {
+                            1 => {
+                                x_14 = rt::lean_ctor_get(x_13, 0);
+                                rt::lean_inc(x_14);
+                                __frame.own(x_14, 1);
+                                __frame.transfer(x_13);
+                                rt::lean_dec_ref(x_13);
+                                match rt::lean_obj_tag(x_14) {
+                                    2 => {
+                                        x_15 = rt::lean_ctor_get(x_14, 0);
+                                        rt::lean_inc(x_15);
+                                        __frame.own(x_15, 1);
+                                        __frame.transfer(x_14);
+                                        rt::lean_dec_ref(x_14);
+                                        x_16 = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00__private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_computeInvoiceTax_spec__1_spec__1___closed__0();
+                                        rt::check_pending_panic();
+                                        x_17 = l_Ritsuryo_Cli_Json_get_x3f(x_11, x_16);
+                                        __frame.own(x_17, 1);
+                                        rt::check_pending_panic();
+                                        match rt::lean_obj_tag(x_17) {
+                                            1 => {
+                                                x_18 = rt::lean_ctor_get(x_17, 0);
+                                                rt::lean_inc(x_18);
+                                                __frame.own(x_18, 1);
+                                                __frame.transfer(x_17);
+                                                rt::lean_dec_ref(x_17);
+                                                match rt::lean_obj_tag(x_18) {
+                                                    3 => {
+                                                        x_19 = rt::lean_ctor_get(x_18, 0);
+                                                        x_58 = (rt::spec_panics_enabled()
+                                                            || !rt::lean_is_exclusive(x_18))
+                                                            as u8;
+                                                        match x_58 as u32 {
+                                                            0 => {
+                                                                {
+                                                                    let t_0 = x_18;
+                                                                    let t_1 = x_58;
+                                                                    x_21 = t_0;
+                                                                    x_22 = t_1;
+                                                                }
+                                                                __blk = 3;
+                                                                continue 'body;
+                                                            }
+                                                            1 => {
+                                                                rt::lean_inc(x_19);
+                                                                __frame.own(x_19, 1);
+                                                                __frame.transfer(x_18);
+                                                                rt::lean_dec(x_18);
+                                                                {
+                                                                    let t_0 = rt::lean_box(0);
+                                                                    let t_1 = x_58;
+                                                                    x_21 = t_0;
+                                                                    x_22 = t_1;
+                                                                }
+                                                                __blk = 3;
+                                                                continue 'body;
+                                                            }
+                                                            _ => {
+                                                                rt::lean_internal_panic_unreachable(
+                                                                )
+                                                            }
                                                         }
-                                                        __blk = 4;
+                                                    }
+                                                    _ => {
+                                                        __frame.transfer(x_18);
+                                                        rt::lean_dec(x_18);
+                                                        __frame.transfer(x_15);
+                                                        rt::lean_dec(x_15);
+                                                        __frame.transfer(x_4);
+                                                        rt::lean_dec_ref(x_4);
+                                                        {}
+                                                        __blk = 1;
                                                         continue 'body;
                                                     }
-                                                    1 => {
-                                                        rt::lean_inc(x_21);
-                                                        __frame.own(x_21, 1);
-                                                        __frame.transfer(x_20);
-                                                        rt::lean_dec(x_20);
-                                                        {
-                                                            let t_0 = rt::lean_box(0);
-                                                            let t_1 = x_40;
-                                                            x_23 = t_0;
-                                                            x_24 = t_1;
-                                                        }
-                                                        __blk = 4;
-                                                        continue 'body;
-                                                    }
-                                                    _ => rt::lean_internal_panic_unreachable(),
                                                 }
                                             }
                                             _ => {
-                                                __frame.transfer(x_20);
-                                                rt::lean_dec(x_20);
                                                 __frame.transfer(x_17);
                                                 rt::lean_dec(x_17);
-                                                __frame.transfer(x_12);
-                                                rt::lean_del_object(x_12);
-                                                __frame.transfer(x_10);
-                                                rt::lean_dec(x_10);
-                                                __frame.transfer(x_2);
-                                                rt::lean_dec(x_2);
+                                                __frame.transfer(x_15);
+                                                rt::lean_dec(x_15);
+                                                __frame.transfer(x_4);
+                                                rt::lean_dec_ref(x_4);
                                                 {}
-                                                __blk = 2;
+                                                __blk = 1;
                                                 continue 'body;
                                             }
                                         }
                                     }
                                     _ => {
-                                        __frame.transfer(x_19);
-                                        rt::lean_dec(x_19);
-                                        __frame.transfer(x_17);
-                                        rt::lean_dec(x_17);
-                                        __frame.transfer(x_12);
-                                        rt::lean_del_object(x_12);
-                                        __frame.transfer(x_10);
-                                        rt::lean_dec(x_10);
-                                        __frame.transfer(x_2);
-                                        rt::lean_dec(x_2);
+                                        __frame.transfer(x_14);
+                                        rt::lean_dec(x_14);
+                                        __frame.transfer(x_4);
+                                        rt::lean_dec_ref(x_4);
                                         {}
                                         __blk = 2;
                                         continue 'body;
@@ -17645,152 +17829,122 @@ pub(crate) unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0(
                                 }
                             }
                             _ => {
-                                __frame.transfer(x_16);
-                                rt::lean_dec(x_16);
-                                __frame.transfer(x_12);
-                                rt::lean_del_object(x_12);
-                                __frame.transfer(x_10);
-                                rt::lean_dec(x_10);
-                                __frame.transfer(x_9);
-                                rt::lean_dec(x_9);
-                                __frame.transfer(x_2);
-                                rt::lean_dec(x_2);
+                                __frame.transfer(x_13);
+                                rt::lean_dec(x_13);
+                                __frame.transfer(x_4);
+                                rt::lean_dec_ref(x_4);
                                 {}
-                                __blk = 1;
+                                __blk = 2;
                                 continue 'body;
                             }
                         }
                     }
-                    _ => {
-                        __frame.transfer(x_15);
-                        rt::lean_dec(x_15);
-                        __frame.transfer(x_12);
-                        rt::lean_del_object(x_12);
-                        __frame.transfer(x_10);
-                        rt::lean_dec(x_10);
-                        __frame.transfer(x_9);
-                        rt::lean_dec(x_9);
-                        __frame.transfer(x_2);
-                        rt::lean_dec(x_2);
-                        {}
-                        __blk = 1;
-                        continue 'body;
-                    }
+                    _ => rt::lean_internal_panic_unreachable(),
                 }
             }
-            4 => {
-                x_25 = l_Ritsuryo_Cli_parseTenths(x_21);
-                __frame.own(x_25, 1);
+            1 => {
+                x_6 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__2();
                 rt::check_pending_panic();
-                match rt::lean_obj_tag(x_25) {
+                __frame.transfer(x_6);
+                return x_6;
+            }
+            2 => {
+                x_8 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__5();
+                rt::check_pending_panic();
+                __frame.transfer(x_8);
+                return x_8;
+            }
+            3 => {
+                x_23 = l_Ritsuryo_Cli_parseTenths(x_19);
+                __frame.own(x_23, 1);
+                rt::check_pending_panic();
+                match rt::lean_obj_tag(x_23) {
                     1 => {
-                        __frame.transfer(x_23);
-                        rt::lean_del_object(x_23);
                         __frame.transfer(x_21);
-                        rt::lean_dec_ref(x_21);
-                        x_26 = rt::lean_ctor_get(x_25, 0);
-                        rt::lean_inc(x_26);
-                        __frame.own(x_26, 1);
-                        __frame.transfer(x_25);
-                        rt::lean_dec_ref(x_25);
-                        __frame.transfer(x_17);
-                        __frame.transfer(x_26);
-                        x_27 =
-                            rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                        rt::lean_ctor_set(x_27, 0, x_17);
-                        rt::lean_ctor_set(x_27, 1, x_26);
-                        __frame.own(x_27, 1);
-                        match x_13 as u32 {
+                        rt::lean_del_object(x_21);
+                        __frame.transfer(x_19);
+                        rt::lean_dec_ref(x_19);
+                        x_24 = rt::lean_ctor_get(x_23, 0);
+                        x_49 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_23)) as u8;
+                        match x_49 as u32 {
                             0 => {
-                                __frame.transfer(x_2);
-                                rt::lean_ctor_set(x_12, 1, x_2);
-                                __frame.transfer(x_27);
-                                rt::lean_ctor_set(x_12, 0, x_27);
                                 {
-                                    let t_0 = x_12;
-                                    x_29 = t_0;
+                                    let t_0 = x_23;
+                                    let t_1 = x_49;
+                                    x_26 = t_0;
+                                    x_27 = t_1;
                                 }
-                                __blk = 5;
+                                __blk = 4;
                                 continue 'body;
                             }
                             1 => {
-                                __frame.transfer(x_27);
-                                __frame.transfer(x_2);
-                                x_31 = rt::lean_alloc_ctor(
-                                    1,
-                                    2,
-                                    0 * core::mem::size_of::<usize>() as u32 + 0,
-                                );
-                                rt::lean_ctor_set(x_31, 0, x_27);
-                                rt::lean_ctor_set(x_31, 1, x_2);
-                                __frame.own(x_31, 1);
+                                rt::lean_inc(x_24);
+                                __frame.own(x_24, 1);
+                                __frame.transfer(x_23);
+                                rt::lean_dec(x_23);
                                 {
-                                    let t_0 = x_31;
-                                    x_29 = t_0;
+                                    let t_0 = rt::lean_box(0);
+                                    let t_1 = x_49;
+                                    x_26 = t_0;
+                                    x_27 = t_1;
                                 }
-                                __blk = 5;
+                                __blk = 4;
                                 continue 'body;
                             }
                             _ => rt::lean_internal_panic_unreachable(),
                         }
                     }
                     _ => {
-                        __frame.transfer(x_25);
-                        rt::lean_dec(x_25);
-                        __frame.transfer(x_17);
-                        rt::lean_dec(x_17);
-                        __frame.transfer(x_12);
-                        rt::lean_del_object(x_12);
-                        __frame.transfer(x_10);
-                        rt::lean_dec(x_10);
-                        __frame.transfer(x_2);
-                        rt::lean_dec(x_2);
-                        x_32 =
-                            l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__7();
+                        __frame.transfer(x_23);
+                        rt::lean_dec(x_23);
+                        __frame.transfer(x_15);
+                        rt::lean_dec(x_15);
+                        __frame.transfer(x_4);
+                        rt::lean_dec_ref(x_4);
+                        x_50 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__9();
                         rt::check_pending_panic();
-                        __frame.transfer(x_32);
-                        x_33 = rt::lean_string_append(x_32, x_21);
-                        __frame.own(x_33, 1);
+                        __frame.transfer(x_50);
+                        x_51 = rt::lean_string_append(x_50, x_19);
+                        __frame.own(x_51, 1);
                         rt::check_pending_panic();
-                        __frame.transfer(x_21);
-                        rt::lean_dec_ref(x_21);
-                        x_34 =
-                            l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__8();
+                        __frame.transfer(x_19);
+                        rt::lean_dec_ref(x_19);
+                        x_52 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__10();
                         rt::check_pending_panic();
-                        __frame.transfer(x_33);
-                        x_35 = rt::lean_string_append(x_33, x_34);
-                        __frame.own(x_35, 1);
+                        __frame.transfer(x_51);
+                        x_53 = rt::lean_string_append(x_51, x_52);
+                        __frame.own(x_53, 1);
                         rt::check_pending_panic();
-                        __frame.transfer(x_35);
-                        x_36 = l_Ritsuryo_Cli_usageError(x_35);
-                        __frame.own(x_36, 1);
+                        __frame.transfer(x_53);
+                        x_54 = l_Ritsuryo_Cli_usageError(x_53);
+                        __frame.own(x_54, 1);
                         rt::check_pending_panic();
-                        match x_24 as u32 {
+                        match x_22 as u32 {
                             0 => {
-                                rt::lean_ctor_set_tag(x_23, 0);
-                                __frame.transfer(x_36);
-                                rt::lean_ctor_set(x_23, 0, x_36);
+                                rt::lean_ctor_set_tag(x_21, 0);
+                                __frame.transfer(x_54);
+                                rt::lean_ctor_set(x_21, 0, x_54);
                                 {
-                                    let t_0 = x_23;
-                                    x_38 = t_0;
+                                    let t_0 = x_21;
+                                    x_56 = t_0;
                                 }
-                                __blk = 6;
+                                __blk = 7;
                                 continue 'body;
                             }
                             1 => {
-                                __frame.transfer(x_36);
-                                x_39 = rt::lean_alloc_ctor(
+                                __frame.transfer(x_54);
+                                x_57 = rt::lean_alloc_ctor(
                                     0,
                                     1,
                                     0 * core::mem::size_of::<usize>() as u32 + 0,
                                 );
-                                rt::lean_ctor_set(x_39, 0, x_36);
-                                __frame.own(x_39, 1);
+                                rt::lean_ctor_set(x_57, 0, x_54);
+                                __frame.own(x_57, 1);
                                 {
-                                    let t_0 = x_39;
-                                    x_38 = t_0;
+                                    let t_0 = x_57;
+                                    x_56 = t_0;
                                 }
-                                __blk = 6;
+                                __blk = 7;
                                 continue 'body;
                             }
                             _ => rt::lean_internal_panic_unreachable(),
@@ -17798,19 +17952,146 @@ pub(crate) unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0(
                     }
                 }
             }
+            4 => {
+                x_34 = rt::lean_unsigned_to_nat(0u32);
+                __frame.own(x_34, 1);
+                x_35 = rt::lean_array_get_size(x_4);
+                __frame.own(x_35, 1);
+                rt::check_pending_panic();
+                x_36 = rt::lean_nat_dec_lt(x_34, x_35);
+                rt::check_pending_panic();
+                match x_36 as u32 {
+                    0 => {
+                        __frame.transfer(x_26);
+                        rt::lean_del_object(x_26);
+                        {}
+                        __blk = 5;
+                        continue 'body;
+                    }
+                    1 => match x_36 as u32 {
+                        0 => {
+                            __frame.transfer(x_26);
+                            rt::lean_del_object(x_26);
+                            {}
+                            __blk = 5;
+                            continue 'body;
+                        }
+                        1 => {
+                            x_37 = 0usize;
+                            x_38 = rt::lean_usize_of_nat(x_35);
+                            rt::check_pending_panic();
+                            x_39 = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Ritsuryo_Cli_ratesTable_spec__0(x_15, x_4, x_37, x_38);
+                            rt::check_pending_panic();
+                            match x_39 as u32 {
+                                0 => {
+                                    __frame.transfer(x_26);
+                                    rt::lean_del_object(x_26);
+                                    {}
+                                    __blk = 5;
+                                    continue 'body;
+                                }
+                                1 => {
+                                    __frame.transfer(x_24);
+                                    rt::lean_dec(x_24);
+                                    __frame.transfer(x_4);
+                                    rt::lean_dec_ref(x_4);
+                                    x_40 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__7();
+                                    rt::check_pending_panic();
+                                    x_41 = l_Int_repr(x_15);
+                                    __frame.own(x_41, 1);
+                                    rt::check_pending_panic();
+                                    __frame.transfer(x_15);
+                                    rt::lean_dec(x_15);
+                                    __frame.transfer(x_40);
+                                    x_42 = rt::lean_string_append(x_40, x_41);
+                                    __frame.own(x_42, 1);
+                                    rt::check_pending_panic();
+                                    __frame.transfer(x_41);
+                                    rt::lean_dec_ref(x_41);
+                                    x_43 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__8();
+                                    rt::check_pending_panic();
+                                    __frame.transfer(x_42);
+                                    x_44 = rt::lean_string_append(x_42, x_43);
+                                    __frame.own(x_44, 1);
+                                    rt::check_pending_panic();
+                                    __frame.transfer(x_44);
+                                    x_45 = l_Ritsuryo_Cli_usageError(x_44);
+                                    __frame.own(x_45, 1);
+                                    rt::check_pending_panic();
+                                    match x_27 as u32 {
+                                        0 => {
+                                            rt::lean_ctor_set_tag(x_26, 0);
+                                            __frame.transfer(x_45);
+                                            rt::lean_ctor_set(x_26, 0, x_45);
+                                            {
+                                                let t_0 = x_26;
+                                                x_47 = t_0;
+                                            }
+                                            __blk = 6;
+                                            continue 'body;
+                                        }
+                                        1 => {
+                                            __frame.transfer(x_45);
+                                            x_48 = rt::lean_alloc_ctor(
+                                                0,
+                                                1,
+                                                0 * core::mem::size_of::<usize>() as u32 + 0,
+                                            );
+                                            rt::lean_ctor_set(x_48, 0, x_45);
+                                            __frame.own(x_48, 1);
+                                            {
+                                                let t_0 = x_48;
+                                                x_47 = t_0;
+                                            }
+                                            __blk = 6;
+                                            continue 'body;
+                                        }
+                                        _ => rt::lean_internal_panic_unreachable(),
+                                    }
+                                }
+                                _ => rt::lean_internal_panic_unreachable(),
+                            }
+                        }
+                        _ => rt::lean_internal_panic_unreachable(),
+                    },
+                    _ => rt::lean_internal_panic_unreachable(),
+                }
+            }
             5 => {
+                __frame.transfer(x_15);
+                __frame.transfer(x_24);
+                x_29 = rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                rt::lean_ctor_set(x_29, 0, x_15);
+                rt::lean_ctor_set(x_29, 1, x_24);
+                __frame.own(x_29, 1);
+                __frame.transfer(x_4);
+                __frame.transfer(x_29);
+                x_30 = rt::lean_array_push(x_4, x_29);
+                __frame.own(x_30, 1);
+                rt::check_pending_panic();
+                x_31 = 1usize;
+                x_32 = rt::lean_usize_add(x_3, x_31);
+                rt::check_pending_panic();
                 {
-                    let t_0 = x_10;
-                    let t_1 = x_29;
+                    let t_0 = x_1;
+                    let t_1 = x_2;
+                    let t_2 = x_32;
+                    let t_3 = x_30;
                     x_1 = t_0;
                     x_2 = t_1;
+                    x_3 = t_2;
+                    x_4 = t_3;
                 }
                 __blk = 0;
                 continue 'body;
             }
             6 => {
-                __frame.transfer(x_38);
-                return x_38;
+                __frame.transfer(x_47);
+                return x_47;
+            }
+            7 => {
+                __frame.transfer(x_56);
+                return x_56;
             }
             _ => rt::lean_internal_panic_unreachable(),
         }
@@ -17826,11 +18107,12 @@ pub(crate) unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0(
     unreachable_code,
     clippy::all
 )]
-unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__2_init() -> Obj {
+unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__2_init()
+-> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
     let mut x_2: Obj = rt::lean_box(0);
-    x_1 = l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__1();
+    x_1 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__1();
     rt::check_pending_panic();
     __frame.transfer(x_1);
     x_2 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
@@ -17840,13 +18122,13 @@ unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__2_
     return x_2;
 }
 #[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__2() -> Obj
-{
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__2()
+-> Obj {
     thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
     if let Some(v) = CELL.with(|c| c.get().copied()) {
         return v;
     }
-    let v = l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__2_init();
+    let v = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__2_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -17860,11 +18142,12 @@ pub(crate) unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0__
     unreachable_code,
     clippy::all
 )]
-unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__1_init() -> Obj {
+unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__1_init()
+-> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
     let mut x_2: Obj = rt::lean_box(0);
-    x_1 = l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__0();
+    x_1 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__0();
     rt::check_pending_panic();
     __frame.transfer(x_1);
     x_2 = l_Ritsuryo_Cli_usageError(x_1);
@@ -17874,13 +18157,13 @@ unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__1_
     return x_2;
 }
 #[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__1() -> Obj
-{
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__1()
+-> Obj {
     thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
     if let Some(v) = CELL.with(|c| c.get().copied()) {
         return v;
     }
-    let v = l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__1_init();
+    let v = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__1_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -17894,104 +18177,8 @@ pub(crate) unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0__
     unreachable_code,
     clippy::all
 )]
-unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__0_init() -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    x_1 = rt::lean_mk_string_unchecked("--special-base-rates の Year がない", 39, 31);
-    __frame.own(x_1, 1);
-    __frame.transfer(x_1);
-    return x_1;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__0() -> Obj
-{
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__0_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__5_init() -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    let mut x_2: Obj = rt::lean_box(0);
-    x_1 = l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__4();
-    rt::check_pending_panic();
-    __frame.transfer(x_1);
-    x_2 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-    rt::lean_ctor_set(x_2, 0, x_1);
-    __frame.own(x_2, 1);
-    __frame.transfer(x_2);
-    return x_2;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__5() -> Obj
-{
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__5_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__4_init() -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    let mut x_2: Obj = rt::lean_box(0);
-    x_1 = l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__3();
-    rt::check_pending_panic();
-    __frame.transfer(x_1);
-    x_2 = l_Ritsuryo_Cli_usageError(x_1);
-    __frame.own(x_2, 1);
-    rt::check_pending_panic();
-    __frame.transfer(x_2);
-    return x_2;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__4() -> Obj
-{
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__4_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__3_init() -> Obj {
+unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__0_init()
+-> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
     x_1 = rt::lean_mk_string_unchecked("--special-base-rates の Rate がない", 39, 31);
@@ -18000,13 +18187,13 @@ unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__3_
     return x_1;
 }
 #[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__3() -> Obj
-{
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__0()
+-> Obj {
     thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
     if let Some(v) = CELL.with(|c| c.get().copied()) {
         return v;
     }
-    let v = l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__3_init();
+    let v = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__0_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -18020,7 +18207,108 @@ pub(crate) unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0__
     unreachable_code,
     clippy::all
 )]
-unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__6_init() -> Obj {
+unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__5_init()
+-> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    let mut x_2: Obj = rt::lean_box(0);
+    x_1 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__4();
+    rt::check_pending_panic();
+    __frame.transfer(x_1);
+    x_2 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+    rt::lean_ctor_set(x_2, 0, x_1);
+    __frame.own(x_2, 1);
+    __frame.transfer(x_2);
+    return x_2;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__5()
+-> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__5_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__4_init()
+-> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    let mut x_2: Obj = rt::lean_box(0);
+    x_1 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__3();
+    rt::check_pending_panic();
+    __frame.transfer(x_1);
+    x_2 = l_Ritsuryo_Cli_usageError(x_1);
+    __frame.own(x_2, 1);
+    rt::check_pending_panic();
+    __frame.transfer(x_2);
+    return x_2;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__4()
+-> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__4_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__3_init()
+-> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    x_1 = rt::lean_mk_string_unchecked("--special-base-rates の Year がない", 39, 31);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    return x_1;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__3()
+-> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__3_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__6_init()
+-> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
     x_1 = rt::lean_mk_string_unchecked("Year", 4, 4);
@@ -18029,13 +18317,13 @@ unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__6_
     return x_1;
 }
 #[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__6() -> Obj
-{
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__6()
+-> Obj {
     thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
     if let Some(v) = CELL.with(|c| c.get().copied()) {
         return v;
     }
-    let v = l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__6_init();
+    let v = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__6_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -18822,24 +19110,313 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_validDecimal___closed__0() -> Obj {
     unused_assignments,
     unused_variables,
     unreachable_code,
+    unused_unsafe,
     clippy::all
 )]
-unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__7_init() -> Obj {
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Ritsuryo_Cli_ratesTable_spec__0(
+    mut x_1: Obj,
+    mut x_2: Obj,
+    mut x_3: usize,
+    mut x_4: usize,
+) -> u8 {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_5: u8 = 0;
+    let mut x_6: Obj = rt::lean_box(0);
+    let mut x_7: Obj = rt::lean_box(0);
+    let mut x_8: u8 = 0;
+    let mut x_9: usize = 0;
+    let mut x_10: usize = 0;
+    let mut x_11: u8 = 0;
+    let mut x_12: u8 = 0;
+    let mut __blk: u32 = 0;
+    'body: loop {
+        match __blk {
+            0 => {
+                x_5 = rt::lean_usize_dec_eq(x_3, x_4);
+                rt::check_pending_panic();
+                match x_5 as u32 {
+                    0 => {
+                        x_6 = rt::lean_array_uget_borrowed(x_2, x_3);
+                        rt::check_pending_panic();
+                        x_7 = rt::lean_ctor_get(x_6, 0);
+                        x_8 = rt::lean_int_dec_eq(x_7, x_1);
+                        rt::check_pending_panic();
+                        match x_8 as u32 {
+                            0 => {
+                                x_9 = 1usize;
+                                x_10 = rt::lean_usize_add(x_3, x_9);
+                                rt::check_pending_panic();
+                                {
+                                    let t_0 = x_1;
+                                    let t_1 = x_2;
+                                    let t_2 = x_10;
+                                    let t_3 = x_4;
+                                    x_1 = t_0;
+                                    x_2 = t_1;
+                                    x_3 = t_2;
+                                    x_4 = t_3;
+                                }
+                                __blk = 0;
+                                continue 'body;
+                            }
+                            1 => {
+                                return x_8;
+                            }
+                            _ => rt::lean_internal_panic_unreachable(),
+                        }
+                    }
+                    1 => {
+                        x_12 = 0u8;
+                        return x_12;
+                    }
+                    _ => rt::lean_internal_panic_unreachable(),
+                }
+            }
+            _ => rt::lean_internal_panic_unreachable(),
+        }
+    }
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__7_init()
+-> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
-    x_1 = rt::lean_mk_string_unchecked("--special-base-rates の Rate ", 30, 28);
+    x_1 = rt::lean_mk_string_unchecked("--special-base-rates の Year ", 30, 28);
     __frame.own(x_1, 1);
     __frame.transfer(x_1);
     return x_1;
 }
 #[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__7() -> Obj
-{
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__7()
+-> Obj {
     thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
     if let Some(v) = CELL.with(|c| c.get().copied()) {
         return v;
     }
-    let v = l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__7_init();
+    let v = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__7_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    unused_unsafe,
+    clippy::all
+)]
+pub(crate) unsafe fn l_Int_repr(mut x_1: Obj) -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_2: Obj = rt::lean_box(0);
+    let mut x_3: u8 = 0;
+    let mut x_4: Obj = rt::lean_box(0);
+    let mut x_5: Obj = rt::lean_box(0);
+    let mut x_6: Obj = rt::lean_box(0);
+    let mut x_7: Obj = rt::lean_box(0);
+    let mut x_8: Obj = rt::lean_box(0);
+    let mut x_9: Obj = rt::lean_box(0);
+    let mut x_10: Obj = rt::lean_box(0);
+    let mut x_11: Obj = rt::lean_box(0);
+    let mut x_12: Obj = rt::lean_box(0);
+    x_2 = l_Int_repr___closed__0();
+    rt::check_pending_panic();
+    x_3 = rt::lean_int_dec_lt(x_1, x_2);
+    rt::check_pending_panic();
+    match x_3 as u32 {
+        0 => {
+            x_4 = rt::lean_nat_abs(x_1);
+            __frame.own(x_4, 1);
+            rt::check_pending_panic();
+            __frame.transfer(x_4);
+            x_5 = l_Nat_reprFast(x_4);
+            __frame.own(x_5, 1);
+            rt::check_pending_panic();
+            __frame.transfer(x_5);
+            return x_5;
+        }
+        1 => {
+            x_6 = rt::lean_nat_abs(x_1);
+            __frame.own(x_6, 1);
+            rt::check_pending_panic();
+            x_7 = rt::lean_unsigned_to_nat(1u32);
+            __frame.own(x_7, 1);
+            x_8 = rt::lean_nat_sub(x_6, x_7);
+            __frame.own(x_8, 1);
+            rt::check_pending_panic();
+            __frame.transfer(x_6);
+            rt::lean_dec(x_6);
+            x_9 = l_Int_repr___closed__1();
+            rt::check_pending_panic();
+            x_10 = rt::lean_nat_add(x_8, x_7);
+            __frame.own(x_10, 1);
+            rt::check_pending_panic();
+            __frame.transfer(x_8);
+            rt::lean_dec(x_8);
+            __frame.transfer(x_10);
+            x_11 = l_Nat_reprFast(x_10);
+            __frame.own(x_11, 1);
+            rt::check_pending_panic();
+            __frame.transfer(x_9);
+            x_12 = rt::lean_string_append(x_9, x_11);
+            __frame.own(x_12, 1);
+            rt::check_pending_panic();
+            __frame.transfer(x_11);
+            rt::lean_dec_ref(x_11);
+            __frame.transfer(x_12);
+            return x_12;
+        }
+        _ => rt::lean_internal_panic_unreachable(),
+    }
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l_Int_repr___closed__0_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    let mut x_2: Obj = rt::lean_box(0);
+    x_1 = rt::lean_unsigned_to_nat(0u32);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    x_2 = rt::lean_nat_to_int(x_1);
+    __frame.own(x_2, 1);
+    rt::check_pending_panic();
+    __frame.transfer(x_2);
+    return x_2;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l_Int_repr___closed__0() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l_Int_repr___closed__0_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    unused_unsafe,
+    clippy::all
+)]
+pub(crate) unsafe fn l_Nat_reprFast(mut x_1: Obj) -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    __frame.own(x_1, 1);
+    let mut x_2: Obj = rt::lean_box(0);
+    let mut x_3: Obj = rt::lean_box(0);
+    let mut x_4: u8 = 0;
+    let mut x_5: Obj = rt::lean_box(0);
+    let mut x_6: u8 = 0;
+    let mut x_7: Obj = rt::lean_box(0);
+    let mut x_8: Obj = rt::lean_box(0);
+    let mut x_9: Obj = rt::lean_box(0);
+    let mut x_10: usize = 0;
+    let mut x_11: Obj = rt::lean_box(0);
+    let mut x_12: Obj = rt::lean_box(0);
+    x_2 = l___private_Init_Data_Repr_0__Nat_reprArray();
+    rt::check_pending_panic();
+    x_3 = l_Nat_reprFast___closed__0();
+    rt::check_pending_panic();
+    x_4 = rt::lean_nat_dec_lt(x_1, x_3);
+    rt::check_pending_panic();
+    match x_4 as u32 {
+        0 => {
+            x_5 = l_Nat_reprFast___closed__1();
+            rt::check_pending_panic();
+            x_6 = rt::lean_nat_dec_lt(x_1, x_5);
+            rt::check_pending_panic();
+            match x_6 as u32 {
+                0 => {
+                    x_7 = rt::lean_unsigned_to_nat(10u32);
+                    __frame.own(x_7, 1);
+                    __frame.transfer(x_1);
+                    x_8 = l_Nat_toDigits(x_7, x_1);
+                    __frame.own(x_8, 1);
+                    rt::check_pending_panic();
+                    __frame.transfer(x_8);
+                    x_9 = rt::lean_string_mk(x_8);
+                    __frame.own(x_9, 1);
+                    rt::check_pending_panic();
+                    __frame.transfer(x_9);
+                    return x_9;
+                }
+                1 => {
+                    x_10 = rt::lean_usize_of_nat(x_1);
+                    rt::check_pending_panic();
+                    __frame.transfer(x_1);
+                    rt::lean_dec(x_1);
+                    x_11 = rt::lean_string_of_usize(x_10);
+                    __frame.own(x_11, 1);
+                    rt::check_pending_panic();
+                    __frame.transfer(x_11);
+                    return x_11;
+                }
+                _ => rt::lean_internal_panic_unreachable(),
+            }
+        }
+        1 => {
+            x_12 = rt::lean_array_fget_borrowed(x_2, x_1);
+            rt::check_pending_panic();
+            __frame.transfer(x_1);
+            rt::lean_dec(x_1);
+            rt::lean_inc(x_12);
+            __frame.own(x_12, 1);
+            __frame.transfer(x_12);
+            return x_12;
+        }
+        _ => rt::lean_internal_panic_unreachable(),
+    }
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Init_Data_Repr_0__Nat_reprArray_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    x_1 = l___private_Init_Data_Repr_0__Nat_reprArray___closed__2();
+    rt::check_pending_panic();
+    __frame.transfer(x_1);
+    return x_1;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l___private_Init_Data_Repr_0__Nat_reprArray() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l___private_Init_Data_Repr_0__Nat_reprArray_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -18853,7 +19430,989 @@ pub(crate) unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0__
     unreachable_code,
     clippy::all
 )]
-unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__8_init() -> Obj {
+unsafe fn l___private_Init_Data_Repr_0__Nat_reprArray___closed__2_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    let mut x_2: Obj = rt::lean_box(0);
+    x_1 = l___private_Init_Data_Repr_0__Nat_reprArray___closed__1();
+    rt::check_pending_panic();
+    __frame.transfer(x_1);
+    x_2 = rt::lean_array_mk(x_1);
+    __frame.own(x_2, 1);
+    rt::check_pending_panic();
+    __frame.transfer(x_2);
+    return x_2;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l___private_Init_Data_Repr_0__Nat_reprArray___closed__2() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l___private_Init_Data_Repr_0__Nat_reprArray___closed__2_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Init_Data_Repr_0__Nat_reprArray___closed__1_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    let mut x_2: Obj = rt::lean_box(0);
+    let mut x_3: Obj = rt::lean_box(0);
+    x_1 = rt::lean_box(0);
+    __frame.own(x_1, 1);
+    x_2 = l___private_Init_Data_Repr_0__Nat_reprArray___closed__0();
+    rt::check_pending_panic();
+    __frame.transfer(x_2);
+    __frame.transfer(x_1);
+    x_3 = l_List_mapTR_loop___at___00__private_Init_Data_Repr_0__Nat_reprArray_spec__0(x_2, x_1);
+    __frame.own(x_3, 1);
+    rt::check_pending_panic();
+    __frame.transfer(x_3);
+    return x_3;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l___private_Init_Data_Repr_0__Nat_reprArray___closed__1() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l___private_Init_Data_Repr_0__Nat_reprArray___closed__1_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Init_Data_Repr_0__Nat_reprArray___closed__0_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    let mut x_2: Obj = rt::lean_box(0);
+    x_1 = rt::lean_unsigned_to_nat(128u32);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    x_2 = l_List_range(x_1);
+    __frame.own(x_2, 1);
+    rt::check_pending_panic();
+    __frame.transfer(x_2);
+    return x_2;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l___private_Init_Data_Repr_0__Nat_reprArray___closed__0() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l___private_Init_Data_Repr_0__Nat_reprArray___closed__0_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    unused_unsafe,
+    clippy::all
+)]
+pub(crate) unsafe fn l_List_range(mut x_1: Obj) -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    __frame.own(x_1, 1);
+    let mut x_2: Obj = rt::lean_box(0);
+    let mut x_3: Obj = rt::lean_box(0);
+    x_2 = rt::lean_box(0);
+    __frame.own(x_2, 1);
+    __frame.transfer(x_1);
+    __frame.transfer(x_2);
+    x_3 = l_List_range_loop(x_1, x_2);
+    __frame.own(x_3, 1);
+    rt::check_pending_panic();
+    __frame.transfer(x_3);
+    return x_3;
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    unused_unsafe,
+    clippy::all
+)]
+pub(crate) unsafe fn l_List_range_loop(mut x_1: Obj, mut x_2: Obj) -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    __frame.own(x_1, 1);
+    __frame.own(x_2, 1);
+    let mut x_3: Obj = rt::lean_box(0);
+    let mut x_4: u8 = 0;
+    let mut x_5: Obj = rt::lean_box(0);
+    let mut x_6: Obj = rt::lean_box(0);
+    let mut x_7: Obj = rt::lean_box(0);
+    let mut x_8: Obj = rt::lean_box(0);
+    let mut __blk: u32 = 0;
+    'body: loop {
+        match __blk {
+            0 => {
+                x_3 = rt::lean_unsigned_to_nat(0u32);
+                __frame.own(x_3, 1);
+                x_4 = rt::lean_nat_dec_eq(x_1, x_3);
+                rt::check_pending_panic();
+                match x_4 as u32 {
+                    1 => {
+                        __frame.transfer(x_1);
+                        rt::lean_dec(x_1);
+                        __frame.transfer(x_2);
+                        return x_2;
+                    }
+                    0 => {
+                        x_5 = rt::lean_unsigned_to_nat(1u32);
+                        __frame.own(x_5, 1);
+                        x_6 = rt::lean_nat_sub(x_1, x_5);
+                        __frame.own(x_6, 1);
+                        rt::check_pending_panic();
+                        __frame.transfer(x_1);
+                        rt::lean_dec(x_1);
+                        rt::lean_inc(x_6);
+                        __frame.own(x_6, 1);
+                        __frame.transfer(x_6);
+                        __frame.transfer(x_2);
+                        x_7 =
+                            rt::lean_alloc_ctor(1, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                        rt::lean_ctor_set(x_7, 0, x_6);
+                        rt::lean_ctor_set(x_7, 1, x_2);
+                        __frame.own(x_7, 1);
+                        {
+                            let t_0 = x_6;
+                            let t_1 = x_7;
+                            x_1 = t_0;
+                            x_2 = t_1;
+                        }
+                        __blk = 0;
+                        continue 'body;
+                    }
+                    _ => rt::lean_internal_panic_unreachable(),
+                }
+            }
+            _ => rt::lean_internal_panic_unreachable(),
+        }
+    }
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    unused_unsafe,
+    clippy::all
+)]
+pub(crate) unsafe fn l_List_mapTR_loop___at___00__private_Init_Data_Repr_0__Nat_reprArray_spec__0(
+    mut x_1: Obj,
+    mut x_2: Obj,
+) -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    __frame.own(x_1, 1);
+    __frame.own(x_2, 1);
+    let mut x_3: Obj = rt::lean_box(0);
+    let mut x_4: Obj = rt::lean_box(0);
+    let mut x_5: Obj = rt::lean_box(0);
+    let mut x_7: Obj = rt::lean_box(0);
+    let mut x_8: u8 = 0;
+    let mut x_9: usize = 0;
+    let mut x_10: Obj = rt::lean_box(0);
+    let mut x_12: Obj = rt::lean_box(0);
+    let mut x_13: Obj = rt::lean_box(0);
+    let mut x_14: Obj = rt::lean_box(0);
+    let mut x_15: u8 = 0;
+    let mut __blk: u32 = 0;
+    'body: loop {
+        match __blk {
+            0 => match rt::lean_obj_tag(x_1) {
+                0 => {
+                    __frame.transfer(x_2);
+                    x_3 = l_List_reverse___redArg(x_2);
+                    __frame.own(x_3, 1);
+                    rt::check_pending_panic();
+                    __frame.transfer(x_3);
+                    return x_3;
+                }
+                1 => {
+                    x_4 = rt::lean_ctor_get(x_1, 0);
+                    x_5 = rt::lean_ctor_get(x_1, 1);
+                    x_15 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_1)) as u8;
+                    match x_15 as u32 {
+                        0 => {
+                            {
+                                let t_0 = x_1;
+                                let t_1 = x_15;
+                                x_7 = t_0;
+                                x_8 = t_1;
+                            }
+                            __blk = 1;
+                            continue 'body;
+                        }
+                        1 => {
+                            rt::lean_inc(x_5);
+                            __frame.own(x_5, 1);
+                            rt::lean_inc(x_4);
+                            __frame.own(x_4, 1);
+                            __frame.transfer(x_1);
+                            rt::lean_dec(x_1);
+                            {
+                                let t_0 = rt::lean_box(0);
+                                let t_1 = x_15;
+                                x_7 = t_0;
+                                x_8 = t_1;
+                            }
+                            __blk = 1;
+                            continue 'body;
+                        }
+                        _ => rt::lean_internal_panic_unreachable(),
+                    }
+                }
+                _ => rt::lean_internal_panic_unreachable(),
+            },
+            1 => {
+                x_9 = rt::lean_usize_of_nat(x_4);
+                rt::check_pending_panic();
+                __frame.transfer(x_4);
+                rt::lean_dec(x_4);
+                x_10 = rt::lean_string_of_usize(x_9);
+                __frame.own(x_10, 1);
+                rt::check_pending_panic();
+                match x_8 as u32 {
+                    0 => {
+                        __frame.transfer(x_2);
+                        rt::lean_ctor_set(x_7, 1, x_2);
+                        __frame.transfer(x_10);
+                        rt::lean_ctor_set(x_7, 0, x_10);
+                        {
+                            let t_0 = x_7;
+                            x_12 = t_0;
+                        }
+                        __blk = 2;
+                        continue 'body;
+                    }
+                    1 => {
+                        __frame.transfer(x_10);
+                        __frame.transfer(x_2);
+                        x_14 =
+                            rt::lean_alloc_ctor(1, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                        rt::lean_ctor_set(x_14, 0, x_10);
+                        rt::lean_ctor_set(x_14, 1, x_2);
+                        __frame.own(x_14, 1);
+                        {
+                            let t_0 = x_14;
+                            x_12 = t_0;
+                        }
+                        __blk = 2;
+                        continue 'body;
+                    }
+                    _ => rt::lean_internal_panic_unreachable(),
+                }
+            }
+            2 => {
+                {
+                    let t_0 = x_5;
+                    let t_1 = x_12;
+                    x_1 = t_0;
+                    x_2 = t_1;
+                }
+                __blk = 0;
+                continue 'body;
+            }
+            _ => rt::lean_internal_panic_unreachable(),
+        }
+    }
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l_Nat_reprFast___closed__0_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    let mut x_2: Obj = rt::lean_box(0);
+    x_1 = l___private_Init_Data_Repr_0__Nat_reprArray();
+    rt::check_pending_panic();
+    x_2 = rt::lean_array_get_size(x_1);
+    __frame.own(x_2, 1);
+    rt::check_pending_panic();
+    __frame.transfer(x_2);
+    return x_2;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l_Nat_reprFast___closed__0() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l_Nat_reprFast___closed__0_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l_Nat_reprFast___closed__1_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    let mut x_2: Obj = rt::lean_box(0);
+    let mut x_3: Obj = rt::lean_box(0);
+    x_1 = l_System_Platform_numBits();
+    rt::check_pending_panic();
+    x_2 = rt::lean_unsigned_to_nat(2u32);
+    __frame.own(x_2, 1);
+    x_3 = rt::lean_nat_pow(x_2, x_1);
+    __frame.own(x_3, 1);
+    rt::check_pending_panic();
+    __frame.transfer(x_3);
+    return x_3;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l_Nat_reprFast___closed__1() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l_Nat_reprFast___closed__1_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l_System_Platform_numBits_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    x_1 = l_System_Platform_numBits___closed__0();
+    rt::check_pending_panic();
+    __frame.transfer(x_1);
+    return x_1;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l_System_Platform_numBits() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l_System_Platform_numBits_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l_System_Platform_numBits___closed__0_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    let mut x_2: Obj = rt::lean_box(0);
+    x_1 = rt::lean_box(0);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    x_2 = rt::lean_system_platform_nbits(x_1);
+    __frame.own(x_2, 1);
+    rt::check_pending_panic();
+    __frame.transfer(x_2);
+    return x_2;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l_System_Platform_numBits___closed__0() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l_System_Platform_numBits___closed__0_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    unused_unsafe,
+    clippy::all
+)]
+pub(crate) unsafe fn l_Nat_toDigits(mut x_1: Obj, mut x_2: Obj) -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    __frame.own(x_2, 1);
+    let mut x_3: Obj = rt::lean_box(0);
+    let mut x_4: Obj = rt::lean_box(0);
+    let mut x_5: Obj = rt::lean_box(0);
+    let mut x_6: Obj = rt::lean_box(0);
+    x_3 = rt::lean_unsigned_to_nat(1u32);
+    __frame.own(x_3, 1);
+    x_4 = rt::lean_nat_add(x_2, x_3);
+    __frame.own(x_4, 1);
+    rt::check_pending_panic();
+    x_5 = rt::lean_box(0);
+    __frame.own(x_5, 1);
+    __frame.transfer(x_4);
+    __frame.transfer(x_2);
+    __frame.transfer(x_5);
+    x_6 = l_Nat_toDigitsCore(x_1, x_4, x_2, x_5);
+    __frame.own(x_6, 1);
+    rt::check_pending_panic();
+    __frame.transfer(x_6);
+    return x_6;
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    unused_unsafe,
+    clippy::all
+)]
+pub(crate) unsafe fn l_Nat_toDigitsCore(
+    mut x_1: Obj,
+    mut x_2: Obj,
+    mut x_3: Obj,
+    mut x_4: Obj,
+) -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    __frame.own(x_2, 1);
+    __frame.own(x_3, 1);
+    __frame.own(x_4, 1);
+    let mut x_5: Obj = rt::lean_box(0);
+    let mut x_6: u8 = 0;
+    let mut x_7: Obj = rt::lean_box(0);
+    let mut x_8: u32 = 0;
+    let mut x_9: Obj = rt::lean_box(0);
+    let mut x_10: u8 = 0;
+    let mut x_11: Obj = rt::lean_box(0);
+    let mut x_12: Obj = rt::lean_box(0);
+    let mut x_13: Obj = rt::lean_box(0);
+    let mut x_14: Obj = rt::lean_box(0);
+    let mut x_15: Obj = rt::lean_box(0);
+    let mut x_16: Obj = rt::lean_box(0);
+    let mut x_17: Obj = rt::lean_box(0);
+    let mut __blk: u32 = 0;
+    'body: loop {
+        match __blk {
+            0 => {
+                x_5 = rt::lean_unsigned_to_nat(0u32);
+                __frame.own(x_5, 1);
+                x_6 = rt::lean_nat_dec_eq(x_2, x_5);
+                rt::check_pending_panic();
+                match x_6 as u32 {
+                    1 => {
+                        __frame.transfer(x_3);
+                        rt::lean_dec(x_3);
+                        __frame.transfer(x_2);
+                        rt::lean_dec(x_2);
+                        __frame.transfer(x_4);
+                        return x_4;
+                    }
+                    0 => {
+                        x_7 = rt::lean_nat_mod(x_3, x_1);
+                        __frame.own(x_7, 1);
+                        rt::check_pending_panic();
+                        x_8 = l_Nat_digitChar(x_7);
+                        rt::check_pending_panic();
+                        __frame.transfer(x_7);
+                        rt::lean_dec(x_7);
+                        x_9 = rt::lean_nat_div(x_3, x_1);
+                        __frame.own(x_9, 1);
+                        rt::check_pending_panic();
+                        __frame.transfer(x_3);
+                        rt::lean_dec(x_3);
+                        x_10 = rt::lean_nat_dec_eq(x_9, x_5);
+                        rt::check_pending_panic();
+                        match x_10 as u32 {
+                            0 => {
+                                x_11 = rt::lean_unsigned_to_nat(1u32);
+                                __frame.own(x_11, 1);
+                                x_12 = rt::lean_nat_sub(x_2, x_11);
+                                __frame.own(x_12, 1);
+                                rt::check_pending_panic();
+                                __frame.transfer(x_2);
+                                rt::lean_dec(x_2);
+                                x_13 = rt::lean_box_uint32(x_8);
+                                __frame.own(x_13, 1);
+                                __frame.transfer(x_13);
+                                __frame.transfer(x_4);
+                                x_14 = rt::lean_alloc_ctor(
+                                    1,
+                                    2,
+                                    0 * core::mem::size_of::<usize>() as u32 + 0,
+                                );
+                                rt::lean_ctor_set(x_14, 0, x_13);
+                                rt::lean_ctor_set(x_14, 1, x_4);
+                                __frame.own(x_14, 1);
+                                {
+                                    let t_0 = x_1;
+                                    let t_1 = x_12;
+                                    let t_2 = x_9;
+                                    let t_3 = x_14;
+                                    x_1 = t_0;
+                                    x_2 = t_1;
+                                    x_3 = t_2;
+                                    x_4 = t_3;
+                                }
+                                __blk = 0;
+                                continue 'body;
+                            }
+                            1 => {
+                                __frame.transfer(x_9);
+                                rt::lean_dec(x_9);
+                                __frame.transfer(x_2);
+                                rt::lean_dec(x_2);
+                                x_16 = rt::lean_box_uint32(x_8);
+                                __frame.own(x_16, 1);
+                                __frame.transfer(x_16);
+                                __frame.transfer(x_4);
+                                x_17 = rt::lean_alloc_ctor(
+                                    1,
+                                    2,
+                                    0 * core::mem::size_of::<usize>() as u32 + 0,
+                                );
+                                rt::lean_ctor_set(x_17, 0, x_16);
+                                rt::lean_ctor_set(x_17, 1, x_4);
+                                __frame.own(x_17, 1);
+                                __frame.transfer(x_17);
+                                return x_17;
+                            }
+                            _ => rt::lean_internal_panic_unreachable(),
+                        }
+                    }
+                    _ => rt::lean_internal_panic_unreachable(),
+                }
+            }
+            _ => rt::lean_internal_panic_unreachable(),
+        }
+    }
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    unused_unsafe,
+    clippy::all
+)]
+pub(crate) unsafe fn l_Nat_digitChar(mut x_1: Obj) -> u32 {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_2: Obj = rt::lean_box(0);
+    let mut x_3: u8 = 0;
+    let mut x_4: Obj = rt::lean_box(0);
+    let mut x_5: u8 = 0;
+    let mut x_6: Obj = rt::lean_box(0);
+    let mut x_7: u8 = 0;
+    let mut x_8: Obj = rt::lean_box(0);
+    let mut x_9: u8 = 0;
+    let mut x_10: Obj = rt::lean_box(0);
+    let mut x_11: u8 = 0;
+    let mut x_12: Obj = rt::lean_box(0);
+    let mut x_13: u8 = 0;
+    let mut x_14: Obj = rt::lean_box(0);
+    let mut x_15: u8 = 0;
+    let mut x_16: Obj = rt::lean_box(0);
+    let mut x_17: u8 = 0;
+    let mut x_18: Obj = rt::lean_box(0);
+    let mut x_19: u8 = 0;
+    let mut x_20: Obj = rt::lean_box(0);
+    let mut x_21: u8 = 0;
+    let mut x_22: Obj = rt::lean_box(0);
+    let mut x_23: u8 = 0;
+    let mut x_24: Obj = rt::lean_box(0);
+    let mut x_25: u8 = 0;
+    let mut x_26: Obj = rt::lean_box(0);
+    let mut x_27: u8 = 0;
+    let mut x_28: Obj = rt::lean_box(0);
+    let mut x_29: u8 = 0;
+    let mut x_30: Obj = rt::lean_box(0);
+    let mut x_31: u8 = 0;
+    let mut x_32: Obj = rt::lean_box(0);
+    let mut x_33: u8 = 0;
+    let mut x_34: u32 = 0;
+    let mut x_35: u32 = 0;
+    let mut x_36: u32 = 0;
+    let mut x_37: u32 = 0;
+    let mut x_38: u32 = 0;
+    let mut x_39: u32 = 0;
+    let mut x_40: u32 = 0;
+    let mut x_41: u32 = 0;
+    let mut x_42: u32 = 0;
+    let mut x_43: u32 = 0;
+    let mut x_44: u32 = 0;
+    let mut x_45: u32 = 0;
+    let mut x_46: u32 = 0;
+    let mut x_47: u32 = 0;
+    let mut x_48: u32 = 0;
+    let mut x_49: u32 = 0;
+    let mut x_50: u32 = 0;
+    x_2 = rt::lean_unsigned_to_nat(0u32);
+    __frame.own(x_2, 1);
+    x_3 = rt::lean_nat_dec_eq(x_1, x_2);
+    rt::check_pending_panic();
+    match x_3 as u32 {
+        0 => {
+            x_4 = rt::lean_unsigned_to_nat(1u32);
+            __frame.own(x_4, 1);
+            x_5 = rt::lean_nat_dec_eq(x_1, x_4);
+            rt::check_pending_panic();
+            match x_5 as u32 {
+                0 => {
+                    x_6 = rt::lean_unsigned_to_nat(2u32);
+                    __frame.own(x_6, 1);
+                    x_7 = rt::lean_nat_dec_eq(x_1, x_6);
+                    rt::check_pending_panic();
+                    match x_7 as u32 {
+                        0 => {
+                            x_8 = rt::lean_unsigned_to_nat(3u32);
+                            __frame.own(x_8, 1);
+                            x_9 = rt::lean_nat_dec_eq(x_1, x_8);
+                            rt::check_pending_panic();
+                            match x_9 as u32 {
+                                0 => {
+                                    x_10 = rt::lean_unsigned_to_nat(4u32);
+                                    __frame.own(x_10, 1);
+                                    x_11 = rt::lean_nat_dec_eq(x_1, x_10);
+                                    rt::check_pending_panic();
+                                    match x_11 as u32 {
+                                        0 => {
+                                            x_12 = rt::lean_unsigned_to_nat(5u32);
+                                            __frame.own(x_12, 1);
+                                            x_13 = rt::lean_nat_dec_eq(x_1, x_12);
+                                            rt::check_pending_panic();
+                                            match x_13 as u32 {
+                                                0 => {
+                                                    x_14 = rt::lean_unsigned_to_nat(6u32);
+                                                    __frame.own(x_14, 1);
+                                                    x_15 = rt::lean_nat_dec_eq(x_1, x_14);
+                                                    rt::check_pending_panic();
+                                                    match x_15 as u32 {
+                                                        0 => {
+                                                            x_16 = rt::lean_unsigned_to_nat(7u32);
+                                                            __frame.own(x_16, 1);
+                                                            x_17 = rt::lean_nat_dec_eq(x_1, x_16);
+                                                            rt::check_pending_panic();
+                                                            match x_17 as u32 {
+0 => {
+x_18 = rt::lean_unsigned_to_nat(8u32);
+__frame.own(x_18, 1);
+x_19 = rt::lean_nat_dec_eq(x_1, x_18);
+rt::check_pending_panic();
+match x_19 as u32 {
+0 => {
+x_20 = rt::lean_unsigned_to_nat(9u32);
+__frame.own(x_20, 1);
+x_21 = rt::lean_nat_dec_eq(x_1, x_20);
+rt::check_pending_panic();
+match x_21 as u32 {
+0 => {
+x_22 = rt::lean_unsigned_to_nat(10u32);
+__frame.own(x_22, 1);
+x_23 = rt::lean_nat_dec_eq(x_1, x_22);
+rt::check_pending_panic();
+match x_23 as u32 {
+0 => {
+x_24 = rt::lean_unsigned_to_nat(11u32);
+__frame.own(x_24, 1);
+x_25 = rt::lean_nat_dec_eq(x_1, x_24);
+rt::check_pending_panic();
+match x_25 as u32 {
+0 => {
+x_26 = rt::lean_unsigned_to_nat(12u32);
+__frame.own(x_26, 1);
+x_27 = rt::lean_nat_dec_eq(x_1, x_26);
+rt::check_pending_panic();
+match x_27 as u32 {
+0 => {
+x_28 = rt::lean_unsigned_to_nat(13u32);
+__frame.own(x_28, 1);
+x_29 = rt::lean_nat_dec_eq(x_1, x_28);
+rt::check_pending_panic();
+match x_29 as u32 {
+0 => {
+x_30 = rt::lean_unsigned_to_nat(14u32);
+__frame.own(x_30, 1);
+x_31 = rt::lean_nat_dec_eq(x_1, x_30);
+rt::check_pending_panic();
+match x_31 as u32 {
+0 => {
+x_32 = rt::lean_unsigned_to_nat(15u32);
+__frame.own(x_32, 1);
+x_33 = rt::lean_nat_dec_eq(x_1, x_32);
+rt::check_pending_panic();
+match x_33 as u32 {
+0 => {
+x_34 = 42u32;
+return x_34;
+}
+1 => {
+x_35 = 102u32;
+return x_35;
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+1 => {
+x_36 = 101u32;
+return x_36;
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+1 => {
+x_37 = 100u32;
+return x_37;
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+1 => {
+x_38 = 99u32;
+return x_38;
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+1 => {
+x_39 = 98u32;
+return x_39;
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+1 => {
+x_40 = 97u32;
+return x_40;
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+1 => {
+x_41 = 57u32;
+return x_41;
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+1 => {
+x_42 = 56u32;
+return x_42;
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+1 => {
+x_43 = 55u32;
+return x_43;
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+                                                        }
+                                                        1 => {
+                                                            x_44 = 54u32;
+                                                            return x_44;
+                                                        }
+                                                        _ => rt::lean_internal_panic_unreachable(),
+                                                    }
+                                                }
+                                                1 => {
+                                                    x_45 = 53u32;
+                                                    return x_45;
+                                                }
+                                                _ => rt::lean_internal_panic_unreachable(),
+                                            }
+                                        }
+                                        1 => {
+                                            x_46 = 52u32;
+                                            return x_46;
+                                        }
+                                        _ => rt::lean_internal_panic_unreachable(),
+                                    }
+                                }
+                                1 => {
+                                    x_47 = 51u32;
+                                    return x_47;
+                                }
+                                _ => rt::lean_internal_panic_unreachable(),
+                            }
+                        }
+                        1 => {
+                            x_48 = 50u32;
+                            return x_48;
+                        }
+                        _ => rt::lean_internal_panic_unreachable(),
+                    }
+                }
+                1 => {
+                    x_49 = 49u32;
+                    return x_49;
+                }
+                _ => rt::lean_internal_panic_unreachable(),
+            }
+        }
+        1 => {
+            x_50 = 48u32;
+            return x_50;
+        }
+        _ => rt::lean_internal_panic_unreachable(),
+    }
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l_Int_repr___closed__1_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    x_1 = rt::lean_mk_string_unchecked("-", 1, 1);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    return x_1;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l_Int_repr___closed__1() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l_Int_repr___closed__1_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__8_init()
+-> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    x_1 = rt::lean_mk_string_unchecked(" が重複している", 22, 8);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    return x_1;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__8()
+-> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__8_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__9_init()
+-> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    x_1 = rt::lean_mk_string_unchecked("--special-base-rates の Rate ", 30, 28);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    return x_1;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__9()
+-> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__9_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__10_init()
+-> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
     x_1 = rt::lean_mk_string_unchecked(" が正しくない", 19, 7);
@@ -18862,13 +20421,13 @@ unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__8_
     return x_1;
 }
 #[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__8() -> Obj
-{
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__10()
+-> Obj {
     thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
     if let Some(v) = CELL.with(|c| c.get().copied()) {
         return v;
     }
-    let v = l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__8_init();
+    let v = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__10_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -20316,6 +21875,190 @@ pub(crate) unsafe fn l_Ritsuryo_Tax_Delinquency_specialBaseRates___closed__0() -
     let v = l_Ritsuryo_Tax_Delinquency_specialBaseRates___closed__0_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    unused_unsafe,
+    clippy::all
+)]
+pub(crate) unsafe fn l_List_filterTR_loop___at___00Ritsuryo_Cli_ratesTable_spec__2(
+    mut x_1: Obj,
+    mut x_2: Obj,
+    mut x_3: Obj,
+) -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    __frame.own(x_2, 1);
+    __frame.own(x_3, 1);
+    let mut x_4: Obj = rt::lean_box(0);
+    let mut x_5: Obj = rt::lean_box(0);
+    let mut x_6: Obj = rt::lean_box(0);
+    let mut x_8: Obj = rt::lean_box(0);
+    let mut x_9: u8 = 0;
+    let mut x_12: Obj = rt::lean_box(0);
+    let mut x_13: Obj = rt::lean_box(0);
+    let mut x_14: Obj = rt::lean_box(0);
+    let mut x_15: Obj = rt::lean_box(0);
+    let mut x_16: Obj = rt::lean_box(0);
+    let mut x_17: Obj = rt::lean_box(0);
+    let mut x_18: u8 = 0;
+    let mut x_19: usize = 0;
+    let mut x_20: usize = 0;
+    let mut x_21: u8 = 0;
+    let mut x_22: Obj = rt::lean_box(0);
+    let mut x_23: u8 = 0;
+    let mut __blk: u32 = 0;
+    'body: loop {
+        match __blk {
+            0 => match rt::lean_obj_tag(x_2) {
+                0 => {
+                    __frame.transfer(x_3);
+                    x_4 = l_List_reverse___redArg(x_3);
+                    __frame.own(x_4, 1);
+                    rt::check_pending_panic();
+                    __frame.transfer(x_4);
+                    return x_4;
+                }
+                1 => {
+                    x_5 = rt::lean_ctor_get(x_2, 0);
+                    x_6 = rt::lean_ctor_get(x_2, 1);
+                    x_23 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_2)) as u8;
+                    match x_23 as u32 {
+                        0 => {
+                            {
+                                let t_0 = x_2;
+                                let t_1 = x_23;
+                                x_8 = t_0;
+                                x_9 = t_1;
+                            }
+                            __blk = 1;
+                            continue 'body;
+                        }
+                        1 => {
+                            rt::lean_inc(x_6);
+                            __frame.own(x_6, 1);
+                            rt::lean_inc(x_5);
+                            __frame.own(x_5, 1);
+                            __frame.transfer(x_2);
+                            rt::lean_dec(x_2);
+                            {
+                                let t_0 = rt::lean_box(0);
+                                let t_1 = x_23;
+                                x_8 = t_0;
+                                x_9 = t_1;
+                            }
+                            __blk = 1;
+                            continue 'body;
+                        }
+                        _ => rt::lean_internal_panic_unreachable(),
+                    }
+                }
+                _ => rt::lean_internal_panic_unreachable(),
+            },
+            1 => {
+                x_15 = rt::lean_ctor_get(x_5, 0);
+                x_16 = rt::lean_unsigned_to_nat(0u32);
+                __frame.own(x_16, 1);
+                x_17 = rt::lean_array_get_size(x_1);
+                __frame.own(x_17, 1);
+                rt::check_pending_panic();
+                x_18 = rt::lean_nat_dec_lt(x_16, x_17);
+                rt::check_pending_panic();
+                match x_18 as u32 {
+                    0 => {
+                        {}
+                        __blk = 2;
+                        continue 'body;
+                    }
+                    1 => match x_18 as u32 {
+                        0 => {
+                            {}
+                            __blk = 2;
+                            continue 'body;
+                        }
+                        1 => {
+                            x_19 = 0usize;
+                            x_20 = rt::lean_usize_of_nat(x_17);
+                            rt::check_pending_panic();
+                            x_21 = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Ritsuryo_Cli_ratesTable_spec__0(x_15, x_1, x_19, x_20);
+                            rt::check_pending_panic();
+                            match x_21 as u32 {
+                                0 => {
+                                    {}
+                                    __blk = 2;
+                                    continue 'body;
+                                }
+                                1 => {
+                                    __frame.transfer(x_8);
+                                    rt::lean_del_object(x_8);
+                                    __frame.transfer(x_5);
+                                    rt::lean_dec(x_5);
+                                    {
+                                        let t_0 = x_1;
+                                        let t_1 = x_6;
+                                        let t_2 = x_3;
+                                        x_1 = t_0;
+                                        x_2 = t_1;
+                                        x_3 = t_2;
+                                    }
+                                    __blk = 0;
+                                    continue 'body;
+                                }
+                                _ => rt::lean_internal_panic_unreachable(),
+                            }
+                        }
+                        _ => rt::lean_internal_panic_unreachable(),
+                    },
+                    _ => rt::lean_internal_panic_unreachable(),
+                }
+            }
+            2 => match x_9 as u32 {
+                0 => {
+                    __frame.transfer(x_3);
+                    rt::lean_ctor_set(x_8, 1, x_3);
+                    {
+                        let t_0 = x_8;
+                        x_12 = t_0;
+                    }
+                    __blk = 3;
+                    continue 'body;
+                }
+                1 => {
+                    __frame.transfer(x_5);
+                    __frame.transfer(x_3);
+                    x_14 = rt::lean_alloc_ctor(1, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_14, 0, x_5);
+                    rt::lean_ctor_set(x_14, 1, x_3);
+                    __frame.own(x_14, 1);
+                    {
+                        let t_0 = x_14;
+                        x_12 = t_0;
+                    }
+                    __blk = 3;
+                    continue 'body;
+                }
+                _ => rt::lean_internal_panic_unreachable(),
+            },
+            3 => {
+                {
+                    let t_0 = x_1;
+                    let t_1 = x_6;
+                    let t_2 = x_12;
+                    x_1 = t_0;
+                    x_2 = t_1;
+                    x_3 = t_2;
+                }
+                __blk = 0;
+                continue 'body;
+            }
+            _ => rt::lean_internal_panic_unreachable(),
+        }
+    }
 }
 
 #[allow(
@@ -22226,101 +23969,6 @@ pub(crate) unsafe fn l_Ritsuryo_Date_ofDays___closed__1() -> Obj {
     unused_unsafe,
     clippy::all
 )]
-pub(crate) unsafe fn l_List_range(mut x_1: Obj) -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    __frame.own(x_1, 1);
-    let mut x_2: Obj = rt::lean_box(0);
-    let mut x_3: Obj = rt::lean_box(0);
-    x_2 = rt::lean_box(0);
-    __frame.own(x_2, 1);
-    __frame.transfer(x_1);
-    __frame.transfer(x_2);
-    x_3 = l_List_range_loop(x_1, x_2);
-    __frame.own(x_3, 1);
-    rt::check_pending_panic();
-    __frame.transfer(x_3);
-    return x_3;
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    unused_unsafe,
-    clippy::all
-)]
-pub(crate) unsafe fn l_List_range_loop(mut x_1: Obj, mut x_2: Obj) -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    __frame.own(x_1, 1);
-    __frame.own(x_2, 1);
-    let mut x_3: Obj = rt::lean_box(0);
-    let mut x_4: u8 = 0;
-    let mut x_5: Obj = rt::lean_box(0);
-    let mut x_6: Obj = rt::lean_box(0);
-    let mut x_7: Obj = rt::lean_box(0);
-    let mut x_8: Obj = rt::lean_box(0);
-    let mut __blk: u32 = 0;
-    'body: loop {
-        match __blk {
-            0 => {
-                x_3 = rt::lean_unsigned_to_nat(0u32);
-                __frame.own(x_3, 1);
-                x_4 = rt::lean_nat_dec_eq(x_1, x_3);
-                rt::check_pending_panic();
-                match x_4 as u32 {
-                    1 => {
-                        __frame.transfer(x_1);
-                        rt::lean_dec(x_1);
-                        __frame.transfer(x_2);
-                        return x_2;
-                    }
-                    0 => {
-                        x_5 = rt::lean_unsigned_to_nat(1u32);
-                        __frame.own(x_5, 1);
-                        x_6 = rt::lean_nat_sub(x_1, x_5);
-                        __frame.own(x_6, 1);
-                        rt::check_pending_panic();
-                        __frame.transfer(x_1);
-                        rt::lean_dec(x_1);
-                        rt::lean_inc(x_6);
-                        __frame.own(x_6, 1);
-                        __frame.transfer(x_6);
-                        __frame.transfer(x_2);
-                        x_7 =
-                            rt::lean_alloc_ctor(1, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                        rt::lean_ctor_set(x_7, 0, x_6);
-                        rt::lean_ctor_set(x_7, 1, x_2);
-                        __frame.own(x_7, 1);
-                        {
-                            let t_0 = x_6;
-                            let t_1 = x_7;
-                            x_1 = t_0;
-                            x_2 = t_1;
-                        }
-                        __blk = 0;
-                        continue 'body;
-                    }
-                    _ => rt::lean_internal_panic_unreachable(),
-                }
-            }
-            _ => rt::lean_internal_panic_unreachable(),
-        }
-    }
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    unused_unsafe,
-    clippy::all
-)]
 pub(crate) unsafe fn l_List_forIn_x27_loop___at___00Ritsuryo_Cli_ratesFor_spec__0___redArg(
     mut x_1: Obj,
     mut x_2: Obj,
@@ -22439,1046 +24087,6 @@ pub(crate) unsafe fn l_List_forIn_x27_loop___at___00Ritsuryo_Cli_ratesFor_spec__
         }
         _ => rt::lean_internal_panic_unreachable(),
     }
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    unused_unsafe,
-    clippy::all
-)]
-pub(crate) unsafe fn l_Int_repr(mut x_1: Obj) -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_2: Obj = rt::lean_box(0);
-    let mut x_3: u8 = 0;
-    let mut x_4: Obj = rt::lean_box(0);
-    let mut x_5: Obj = rt::lean_box(0);
-    let mut x_6: Obj = rt::lean_box(0);
-    let mut x_7: Obj = rt::lean_box(0);
-    let mut x_8: Obj = rt::lean_box(0);
-    let mut x_9: Obj = rt::lean_box(0);
-    let mut x_10: Obj = rt::lean_box(0);
-    let mut x_11: Obj = rt::lean_box(0);
-    let mut x_12: Obj = rt::lean_box(0);
-    x_2 = l_Int_repr___closed__0();
-    rt::check_pending_panic();
-    x_3 = rt::lean_int_dec_lt(x_1, x_2);
-    rt::check_pending_panic();
-    match x_3 as u32 {
-        0 => {
-            x_4 = rt::lean_nat_abs(x_1);
-            __frame.own(x_4, 1);
-            rt::check_pending_panic();
-            __frame.transfer(x_4);
-            x_5 = l_Nat_reprFast(x_4);
-            __frame.own(x_5, 1);
-            rt::check_pending_panic();
-            __frame.transfer(x_5);
-            return x_5;
-        }
-        1 => {
-            x_6 = rt::lean_nat_abs(x_1);
-            __frame.own(x_6, 1);
-            rt::check_pending_panic();
-            x_7 = rt::lean_unsigned_to_nat(1u32);
-            __frame.own(x_7, 1);
-            x_8 = rt::lean_nat_sub(x_6, x_7);
-            __frame.own(x_8, 1);
-            rt::check_pending_panic();
-            __frame.transfer(x_6);
-            rt::lean_dec(x_6);
-            x_9 = l_Int_repr___closed__1();
-            rt::check_pending_panic();
-            x_10 = rt::lean_nat_add(x_8, x_7);
-            __frame.own(x_10, 1);
-            rt::check_pending_panic();
-            __frame.transfer(x_8);
-            rt::lean_dec(x_8);
-            __frame.transfer(x_10);
-            x_11 = l_Nat_reprFast(x_10);
-            __frame.own(x_11, 1);
-            rt::check_pending_panic();
-            __frame.transfer(x_9);
-            x_12 = rt::lean_string_append(x_9, x_11);
-            __frame.own(x_12, 1);
-            rt::check_pending_panic();
-            __frame.transfer(x_11);
-            rt::lean_dec_ref(x_11);
-            __frame.transfer(x_12);
-            return x_12;
-        }
-        _ => rt::lean_internal_panic_unreachable(),
-    }
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l_Int_repr___closed__0_init() -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    let mut x_2: Obj = rt::lean_box(0);
-    x_1 = rt::lean_unsigned_to_nat(0u32);
-    __frame.own(x_1, 1);
-    __frame.transfer(x_1);
-    x_2 = rt::lean_nat_to_int(x_1);
-    __frame.own(x_2, 1);
-    rt::check_pending_panic();
-    __frame.transfer(x_2);
-    return x_2;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_Int_repr___closed__0() -> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l_Int_repr___closed__0_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    unused_unsafe,
-    clippy::all
-)]
-pub(crate) unsafe fn l_Nat_reprFast(mut x_1: Obj) -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    __frame.own(x_1, 1);
-    let mut x_2: Obj = rt::lean_box(0);
-    let mut x_3: Obj = rt::lean_box(0);
-    let mut x_4: u8 = 0;
-    let mut x_5: Obj = rt::lean_box(0);
-    let mut x_6: u8 = 0;
-    let mut x_7: Obj = rt::lean_box(0);
-    let mut x_8: Obj = rt::lean_box(0);
-    let mut x_9: Obj = rt::lean_box(0);
-    let mut x_10: usize = 0;
-    let mut x_11: Obj = rt::lean_box(0);
-    let mut x_12: Obj = rt::lean_box(0);
-    x_2 = l___private_Init_Data_Repr_0__Nat_reprArray();
-    rt::check_pending_panic();
-    x_3 = l_Nat_reprFast___closed__0();
-    rt::check_pending_panic();
-    x_4 = rt::lean_nat_dec_lt(x_1, x_3);
-    rt::check_pending_panic();
-    match x_4 as u32 {
-        0 => {
-            x_5 = l_Nat_reprFast___closed__1();
-            rt::check_pending_panic();
-            x_6 = rt::lean_nat_dec_lt(x_1, x_5);
-            rt::check_pending_panic();
-            match x_6 as u32 {
-                0 => {
-                    x_7 = rt::lean_unsigned_to_nat(10u32);
-                    __frame.own(x_7, 1);
-                    __frame.transfer(x_1);
-                    x_8 = l_Nat_toDigits(x_7, x_1);
-                    __frame.own(x_8, 1);
-                    rt::check_pending_panic();
-                    __frame.transfer(x_8);
-                    x_9 = rt::lean_string_mk(x_8);
-                    __frame.own(x_9, 1);
-                    rt::check_pending_panic();
-                    __frame.transfer(x_9);
-                    return x_9;
-                }
-                1 => {
-                    x_10 = rt::lean_usize_of_nat(x_1);
-                    rt::check_pending_panic();
-                    __frame.transfer(x_1);
-                    rt::lean_dec(x_1);
-                    x_11 = rt::lean_string_of_usize(x_10);
-                    __frame.own(x_11, 1);
-                    rt::check_pending_panic();
-                    __frame.transfer(x_11);
-                    return x_11;
-                }
-                _ => rt::lean_internal_panic_unreachable(),
-            }
-        }
-        1 => {
-            x_12 = rt::lean_array_fget_borrowed(x_2, x_1);
-            rt::check_pending_panic();
-            __frame.transfer(x_1);
-            rt::lean_dec(x_1);
-            rt::lean_inc(x_12);
-            __frame.own(x_12, 1);
-            __frame.transfer(x_12);
-            return x_12;
-        }
-        _ => rt::lean_internal_panic_unreachable(),
-    }
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l___private_Init_Data_Repr_0__Nat_reprArray_init() -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    x_1 = l___private_Init_Data_Repr_0__Nat_reprArray___closed__2();
-    rt::check_pending_panic();
-    __frame.transfer(x_1);
-    return x_1;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l___private_Init_Data_Repr_0__Nat_reprArray() -> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l___private_Init_Data_Repr_0__Nat_reprArray_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l___private_Init_Data_Repr_0__Nat_reprArray___closed__2_init() -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    let mut x_2: Obj = rt::lean_box(0);
-    x_1 = l___private_Init_Data_Repr_0__Nat_reprArray___closed__1();
-    rt::check_pending_panic();
-    __frame.transfer(x_1);
-    x_2 = rt::lean_array_mk(x_1);
-    __frame.own(x_2, 1);
-    rt::check_pending_panic();
-    __frame.transfer(x_2);
-    return x_2;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l___private_Init_Data_Repr_0__Nat_reprArray___closed__2() -> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l___private_Init_Data_Repr_0__Nat_reprArray___closed__2_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l___private_Init_Data_Repr_0__Nat_reprArray___closed__1_init() -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    let mut x_2: Obj = rt::lean_box(0);
-    let mut x_3: Obj = rt::lean_box(0);
-    x_1 = rt::lean_box(0);
-    __frame.own(x_1, 1);
-    x_2 = l___private_Init_Data_Repr_0__Nat_reprArray___closed__0();
-    rt::check_pending_panic();
-    __frame.transfer(x_2);
-    __frame.transfer(x_1);
-    x_3 = l_List_mapTR_loop___at___00__private_Init_Data_Repr_0__Nat_reprArray_spec__0(x_2, x_1);
-    __frame.own(x_3, 1);
-    rt::check_pending_panic();
-    __frame.transfer(x_3);
-    return x_3;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l___private_Init_Data_Repr_0__Nat_reprArray___closed__1() -> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l___private_Init_Data_Repr_0__Nat_reprArray___closed__1_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l___private_Init_Data_Repr_0__Nat_reprArray___closed__0_init() -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    let mut x_2: Obj = rt::lean_box(0);
-    x_1 = rt::lean_unsigned_to_nat(128u32);
-    __frame.own(x_1, 1);
-    __frame.transfer(x_1);
-    x_2 = l_List_range(x_1);
-    __frame.own(x_2, 1);
-    rt::check_pending_panic();
-    __frame.transfer(x_2);
-    return x_2;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l___private_Init_Data_Repr_0__Nat_reprArray___closed__0() -> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l___private_Init_Data_Repr_0__Nat_reprArray___closed__0_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    unused_unsafe,
-    clippy::all
-)]
-pub(crate) unsafe fn l_List_mapTR_loop___at___00__private_Init_Data_Repr_0__Nat_reprArray_spec__0(
-    mut x_1: Obj,
-    mut x_2: Obj,
-) -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    __frame.own(x_1, 1);
-    __frame.own(x_2, 1);
-    let mut x_3: Obj = rt::lean_box(0);
-    let mut x_4: Obj = rt::lean_box(0);
-    let mut x_5: Obj = rt::lean_box(0);
-    let mut x_7: Obj = rt::lean_box(0);
-    let mut x_8: u8 = 0;
-    let mut x_9: usize = 0;
-    let mut x_10: Obj = rt::lean_box(0);
-    let mut x_12: Obj = rt::lean_box(0);
-    let mut x_13: Obj = rt::lean_box(0);
-    let mut x_14: Obj = rt::lean_box(0);
-    let mut x_15: u8 = 0;
-    let mut __blk: u32 = 0;
-    'body: loop {
-        match __blk {
-            0 => match rt::lean_obj_tag(x_1) {
-                0 => {
-                    __frame.transfer(x_2);
-                    x_3 = l_List_reverse___redArg(x_2);
-                    __frame.own(x_3, 1);
-                    rt::check_pending_panic();
-                    __frame.transfer(x_3);
-                    return x_3;
-                }
-                1 => {
-                    x_4 = rt::lean_ctor_get(x_1, 0);
-                    x_5 = rt::lean_ctor_get(x_1, 1);
-                    x_15 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_1)) as u8;
-                    match x_15 as u32 {
-                        0 => {
-                            {
-                                let t_0 = x_1;
-                                let t_1 = x_15;
-                                x_7 = t_0;
-                                x_8 = t_1;
-                            }
-                            __blk = 1;
-                            continue 'body;
-                        }
-                        1 => {
-                            rt::lean_inc(x_5);
-                            __frame.own(x_5, 1);
-                            rt::lean_inc(x_4);
-                            __frame.own(x_4, 1);
-                            __frame.transfer(x_1);
-                            rt::lean_dec(x_1);
-                            {
-                                let t_0 = rt::lean_box(0);
-                                let t_1 = x_15;
-                                x_7 = t_0;
-                                x_8 = t_1;
-                            }
-                            __blk = 1;
-                            continue 'body;
-                        }
-                        _ => rt::lean_internal_panic_unreachable(),
-                    }
-                }
-                _ => rt::lean_internal_panic_unreachable(),
-            },
-            1 => {
-                x_9 = rt::lean_usize_of_nat(x_4);
-                rt::check_pending_panic();
-                __frame.transfer(x_4);
-                rt::lean_dec(x_4);
-                x_10 = rt::lean_string_of_usize(x_9);
-                __frame.own(x_10, 1);
-                rt::check_pending_panic();
-                match x_8 as u32 {
-                    0 => {
-                        __frame.transfer(x_2);
-                        rt::lean_ctor_set(x_7, 1, x_2);
-                        __frame.transfer(x_10);
-                        rt::lean_ctor_set(x_7, 0, x_10);
-                        {
-                            let t_0 = x_7;
-                            x_12 = t_0;
-                        }
-                        __blk = 2;
-                        continue 'body;
-                    }
-                    1 => {
-                        __frame.transfer(x_10);
-                        __frame.transfer(x_2);
-                        x_14 =
-                            rt::lean_alloc_ctor(1, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                        rt::lean_ctor_set(x_14, 0, x_10);
-                        rt::lean_ctor_set(x_14, 1, x_2);
-                        __frame.own(x_14, 1);
-                        {
-                            let t_0 = x_14;
-                            x_12 = t_0;
-                        }
-                        __blk = 2;
-                        continue 'body;
-                    }
-                    _ => rt::lean_internal_panic_unreachable(),
-                }
-            }
-            2 => {
-                {
-                    let t_0 = x_5;
-                    let t_1 = x_12;
-                    x_1 = t_0;
-                    x_2 = t_1;
-                }
-                __blk = 0;
-                continue 'body;
-            }
-            _ => rt::lean_internal_panic_unreachable(),
-        }
-    }
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l_Nat_reprFast___closed__0_init() -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    let mut x_2: Obj = rt::lean_box(0);
-    x_1 = l___private_Init_Data_Repr_0__Nat_reprArray();
-    rt::check_pending_panic();
-    x_2 = rt::lean_array_get_size(x_1);
-    __frame.own(x_2, 1);
-    rt::check_pending_panic();
-    __frame.transfer(x_2);
-    return x_2;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_Nat_reprFast___closed__0() -> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l_Nat_reprFast___closed__0_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l_Nat_reprFast___closed__1_init() -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    let mut x_2: Obj = rt::lean_box(0);
-    let mut x_3: Obj = rt::lean_box(0);
-    x_1 = l_System_Platform_numBits();
-    rt::check_pending_panic();
-    x_2 = rt::lean_unsigned_to_nat(2u32);
-    __frame.own(x_2, 1);
-    x_3 = rt::lean_nat_pow(x_2, x_1);
-    __frame.own(x_3, 1);
-    rt::check_pending_panic();
-    __frame.transfer(x_3);
-    return x_3;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_Nat_reprFast___closed__1() -> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l_Nat_reprFast___closed__1_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l_System_Platform_numBits_init() -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    x_1 = l_System_Platform_numBits___closed__0();
-    rt::check_pending_panic();
-    __frame.transfer(x_1);
-    return x_1;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_System_Platform_numBits() -> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l_System_Platform_numBits_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l_System_Platform_numBits___closed__0_init() -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    let mut x_2: Obj = rt::lean_box(0);
-    x_1 = rt::lean_box(0);
-    __frame.own(x_1, 1);
-    __frame.transfer(x_1);
-    x_2 = rt::lean_system_platform_nbits(x_1);
-    __frame.own(x_2, 1);
-    rt::check_pending_panic();
-    __frame.transfer(x_2);
-    return x_2;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_System_Platform_numBits___closed__0() -> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l_System_Platform_numBits___closed__0_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    unused_unsafe,
-    clippy::all
-)]
-pub(crate) unsafe fn l_Nat_toDigits(mut x_1: Obj, mut x_2: Obj) -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    __frame.own(x_2, 1);
-    let mut x_3: Obj = rt::lean_box(0);
-    let mut x_4: Obj = rt::lean_box(0);
-    let mut x_5: Obj = rt::lean_box(0);
-    let mut x_6: Obj = rt::lean_box(0);
-    x_3 = rt::lean_unsigned_to_nat(1u32);
-    __frame.own(x_3, 1);
-    x_4 = rt::lean_nat_add(x_2, x_3);
-    __frame.own(x_4, 1);
-    rt::check_pending_panic();
-    x_5 = rt::lean_box(0);
-    __frame.own(x_5, 1);
-    __frame.transfer(x_4);
-    __frame.transfer(x_2);
-    __frame.transfer(x_5);
-    x_6 = l_Nat_toDigitsCore(x_1, x_4, x_2, x_5);
-    __frame.own(x_6, 1);
-    rt::check_pending_panic();
-    __frame.transfer(x_6);
-    return x_6;
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    unused_unsafe,
-    clippy::all
-)]
-pub(crate) unsafe fn l_Nat_toDigitsCore(
-    mut x_1: Obj,
-    mut x_2: Obj,
-    mut x_3: Obj,
-    mut x_4: Obj,
-) -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    __frame.own(x_2, 1);
-    __frame.own(x_3, 1);
-    __frame.own(x_4, 1);
-    let mut x_5: Obj = rt::lean_box(0);
-    let mut x_6: u8 = 0;
-    let mut x_7: Obj = rt::lean_box(0);
-    let mut x_8: u32 = 0;
-    let mut x_9: Obj = rt::lean_box(0);
-    let mut x_10: u8 = 0;
-    let mut x_11: Obj = rt::lean_box(0);
-    let mut x_12: Obj = rt::lean_box(0);
-    let mut x_13: Obj = rt::lean_box(0);
-    let mut x_14: Obj = rt::lean_box(0);
-    let mut x_15: Obj = rt::lean_box(0);
-    let mut x_16: Obj = rt::lean_box(0);
-    let mut x_17: Obj = rt::lean_box(0);
-    let mut __blk: u32 = 0;
-    'body: loop {
-        match __blk {
-            0 => {
-                x_5 = rt::lean_unsigned_to_nat(0u32);
-                __frame.own(x_5, 1);
-                x_6 = rt::lean_nat_dec_eq(x_2, x_5);
-                rt::check_pending_panic();
-                match x_6 as u32 {
-                    1 => {
-                        __frame.transfer(x_3);
-                        rt::lean_dec(x_3);
-                        __frame.transfer(x_2);
-                        rt::lean_dec(x_2);
-                        __frame.transfer(x_4);
-                        return x_4;
-                    }
-                    0 => {
-                        x_7 = rt::lean_nat_mod(x_3, x_1);
-                        __frame.own(x_7, 1);
-                        rt::check_pending_panic();
-                        x_8 = l_Nat_digitChar(x_7);
-                        rt::check_pending_panic();
-                        __frame.transfer(x_7);
-                        rt::lean_dec(x_7);
-                        x_9 = rt::lean_nat_div(x_3, x_1);
-                        __frame.own(x_9, 1);
-                        rt::check_pending_panic();
-                        __frame.transfer(x_3);
-                        rt::lean_dec(x_3);
-                        x_10 = rt::lean_nat_dec_eq(x_9, x_5);
-                        rt::check_pending_panic();
-                        match x_10 as u32 {
-                            0 => {
-                                x_11 = rt::lean_unsigned_to_nat(1u32);
-                                __frame.own(x_11, 1);
-                                x_12 = rt::lean_nat_sub(x_2, x_11);
-                                __frame.own(x_12, 1);
-                                rt::check_pending_panic();
-                                __frame.transfer(x_2);
-                                rt::lean_dec(x_2);
-                                x_13 = rt::lean_box_uint32(x_8);
-                                __frame.own(x_13, 1);
-                                __frame.transfer(x_13);
-                                __frame.transfer(x_4);
-                                x_14 = rt::lean_alloc_ctor(
-                                    1,
-                                    2,
-                                    0 * core::mem::size_of::<usize>() as u32 + 0,
-                                );
-                                rt::lean_ctor_set(x_14, 0, x_13);
-                                rt::lean_ctor_set(x_14, 1, x_4);
-                                __frame.own(x_14, 1);
-                                {
-                                    let t_0 = x_1;
-                                    let t_1 = x_12;
-                                    let t_2 = x_9;
-                                    let t_3 = x_14;
-                                    x_1 = t_0;
-                                    x_2 = t_1;
-                                    x_3 = t_2;
-                                    x_4 = t_3;
-                                }
-                                __blk = 0;
-                                continue 'body;
-                            }
-                            1 => {
-                                __frame.transfer(x_9);
-                                rt::lean_dec(x_9);
-                                __frame.transfer(x_2);
-                                rt::lean_dec(x_2);
-                                x_16 = rt::lean_box_uint32(x_8);
-                                __frame.own(x_16, 1);
-                                __frame.transfer(x_16);
-                                __frame.transfer(x_4);
-                                x_17 = rt::lean_alloc_ctor(
-                                    1,
-                                    2,
-                                    0 * core::mem::size_of::<usize>() as u32 + 0,
-                                );
-                                rt::lean_ctor_set(x_17, 0, x_16);
-                                rt::lean_ctor_set(x_17, 1, x_4);
-                                __frame.own(x_17, 1);
-                                __frame.transfer(x_17);
-                                return x_17;
-                            }
-                            _ => rt::lean_internal_panic_unreachable(),
-                        }
-                    }
-                    _ => rt::lean_internal_panic_unreachable(),
-                }
-            }
-            _ => rt::lean_internal_panic_unreachable(),
-        }
-    }
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    unused_unsafe,
-    clippy::all
-)]
-pub(crate) unsafe fn l_Nat_digitChar(mut x_1: Obj) -> u32 {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_2: Obj = rt::lean_box(0);
-    let mut x_3: u8 = 0;
-    let mut x_4: Obj = rt::lean_box(0);
-    let mut x_5: u8 = 0;
-    let mut x_6: Obj = rt::lean_box(0);
-    let mut x_7: u8 = 0;
-    let mut x_8: Obj = rt::lean_box(0);
-    let mut x_9: u8 = 0;
-    let mut x_10: Obj = rt::lean_box(0);
-    let mut x_11: u8 = 0;
-    let mut x_12: Obj = rt::lean_box(0);
-    let mut x_13: u8 = 0;
-    let mut x_14: Obj = rt::lean_box(0);
-    let mut x_15: u8 = 0;
-    let mut x_16: Obj = rt::lean_box(0);
-    let mut x_17: u8 = 0;
-    let mut x_18: Obj = rt::lean_box(0);
-    let mut x_19: u8 = 0;
-    let mut x_20: Obj = rt::lean_box(0);
-    let mut x_21: u8 = 0;
-    let mut x_22: Obj = rt::lean_box(0);
-    let mut x_23: u8 = 0;
-    let mut x_24: Obj = rt::lean_box(0);
-    let mut x_25: u8 = 0;
-    let mut x_26: Obj = rt::lean_box(0);
-    let mut x_27: u8 = 0;
-    let mut x_28: Obj = rt::lean_box(0);
-    let mut x_29: u8 = 0;
-    let mut x_30: Obj = rt::lean_box(0);
-    let mut x_31: u8 = 0;
-    let mut x_32: Obj = rt::lean_box(0);
-    let mut x_33: u8 = 0;
-    let mut x_34: u32 = 0;
-    let mut x_35: u32 = 0;
-    let mut x_36: u32 = 0;
-    let mut x_37: u32 = 0;
-    let mut x_38: u32 = 0;
-    let mut x_39: u32 = 0;
-    let mut x_40: u32 = 0;
-    let mut x_41: u32 = 0;
-    let mut x_42: u32 = 0;
-    let mut x_43: u32 = 0;
-    let mut x_44: u32 = 0;
-    let mut x_45: u32 = 0;
-    let mut x_46: u32 = 0;
-    let mut x_47: u32 = 0;
-    let mut x_48: u32 = 0;
-    let mut x_49: u32 = 0;
-    let mut x_50: u32 = 0;
-    x_2 = rt::lean_unsigned_to_nat(0u32);
-    __frame.own(x_2, 1);
-    x_3 = rt::lean_nat_dec_eq(x_1, x_2);
-    rt::check_pending_panic();
-    match x_3 as u32 {
-        0 => {
-            x_4 = rt::lean_unsigned_to_nat(1u32);
-            __frame.own(x_4, 1);
-            x_5 = rt::lean_nat_dec_eq(x_1, x_4);
-            rt::check_pending_panic();
-            match x_5 as u32 {
-                0 => {
-                    x_6 = rt::lean_unsigned_to_nat(2u32);
-                    __frame.own(x_6, 1);
-                    x_7 = rt::lean_nat_dec_eq(x_1, x_6);
-                    rt::check_pending_panic();
-                    match x_7 as u32 {
-                        0 => {
-                            x_8 = rt::lean_unsigned_to_nat(3u32);
-                            __frame.own(x_8, 1);
-                            x_9 = rt::lean_nat_dec_eq(x_1, x_8);
-                            rt::check_pending_panic();
-                            match x_9 as u32 {
-                                0 => {
-                                    x_10 = rt::lean_unsigned_to_nat(4u32);
-                                    __frame.own(x_10, 1);
-                                    x_11 = rt::lean_nat_dec_eq(x_1, x_10);
-                                    rt::check_pending_panic();
-                                    match x_11 as u32 {
-                                        0 => {
-                                            x_12 = rt::lean_unsigned_to_nat(5u32);
-                                            __frame.own(x_12, 1);
-                                            x_13 = rt::lean_nat_dec_eq(x_1, x_12);
-                                            rt::check_pending_panic();
-                                            match x_13 as u32 {
-                                                0 => {
-                                                    x_14 = rt::lean_unsigned_to_nat(6u32);
-                                                    __frame.own(x_14, 1);
-                                                    x_15 = rt::lean_nat_dec_eq(x_1, x_14);
-                                                    rt::check_pending_panic();
-                                                    match x_15 as u32 {
-                                                        0 => {
-                                                            x_16 = rt::lean_unsigned_to_nat(7u32);
-                                                            __frame.own(x_16, 1);
-                                                            x_17 = rt::lean_nat_dec_eq(x_1, x_16);
-                                                            rt::check_pending_panic();
-                                                            match x_17 as u32 {
-0 => {
-x_18 = rt::lean_unsigned_to_nat(8u32);
-__frame.own(x_18, 1);
-x_19 = rt::lean_nat_dec_eq(x_1, x_18);
-rt::check_pending_panic();
-match x_19 as u32 {
-0 => {
-x_20 = rt::lean_unsigned_to_nat(9u32);
-__frame.own(x_20, 1);
-x_21 = rt::lean_nat_dec_eq(x_1, x_20);
-rt::check_pending_panic();
-match x_21 as u32 {
-0 => {
-x_22 = rt::lean_unsigned_to_nat(10u32);
-__frame.own(x_22, 1);
-x_23 = rt::lean_nat_dec_eq(x_1, x_22);
-rt::check_pending_panic();
-match x_23 as u32 {
-0 => {
-x_24 = rt::lean_unsigned_to_nat(11u32);
-__frame.own(x_24, 1);
-x_25 = rt::lean_nat_dec_eq(x_1, x_24);
-rt::check_pending_panic();
-match x_25 as u32 {
-0 => {
-x_26 = rt::lean_unsigned_to_nat(12u32);
-__frame.own(x_26, 1);
-x_27 = rt::lean_nat_dec_eq(x_1, x_26);
-rt::check_pending_panic();
-match x_27 as u32 {
-0 => {
-x_28 = rt::lean_unsigned_to_nat(13u32);
-__frame.own(x_28, 1);
-x_29 = rt::lean_nat_dec_eq(x_1, x_28);
-rt::check_pending_panic();
-match x_29 as u32 {
-0 => {
-x_30 = rt::lean_unsigned_to_nat(14u32);
-__frame.own(x_30, 1);
-x_31 = rt::lean_nat_dec_eq(x_1, x_30);
-rt::check_pending_panic();
-match x_31 as u32 {
-0 => {
-x_32 = rt::lean_unsigned_to_nat(15u32);
-__frame.own(x_32, 1);
-x_33 = rt::lean_nat_dec_eq(x_1, x_32);
-rt::check_pending_panic();
-match x_33 as u32 {
-0 => {
-x_34 = 42u32;
-return x_34;
-}
-1 => {
-x_35 = 102u32;
-return x_35;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-1 => {
-x_36 = 101u32;
-return x_36;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-1 => {
-x_37 = 100u32;
-return x_37;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-1 => {
-x_38 = 99u32;
-return x_38;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-1 => {
-x_39 = 98u32;
-return x_39;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-1 => {
-x_40 = 97u32;
-return x_40;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-1 => {
-x_41 = 57u32;
-return x_41;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-1 => {
-x_42 = 56u32;
-return x_42;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-1 => {
-x_43 = 55u32;
-return x_43;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-                                                        }
-                                                        1 => {
-                                                            x_44 = 54u32;
-                                                            return x_44;
-                                                        }
-                                                        _ => rt::lean_internal_panic_unreachable(),
-                                                    }
-                                                }
-                                                1 => {
-                                                    x_45 = 53u32;
-                                                    return x_45;
-                                                }
-                                                _ => rt::lean_internal_panic_unreachable(),
-                                            }
-                                        }
-                                        1 => {
-                                            x_46 = 52u32;
-                                            return x_46;
-                                        }
-                                        _ => rt::lean_internal_panic_unreachable(),
-                                    }
-                                }
-                                1 => {
-                                    x_47 = 51u32;
-                                    return x_47;
-                                }
-                                _ => rt::lean_internal_panic_unreachable(),
-                            }
-                        }
-                        1 => {
-                            x_48 = 50u32;
-                            return x_48;
-                        }
-                        _ => rt::lean_internal_panic_unreachable(),
-                    }
-                }
-                1 => {
-                    x_49 = 49u32;
-                    return x_49;
-                }
-                _ => rt::lean_internal_panic_unreachable(),
-            }
-        }
-        1 => {
-            x_50 = 48u32;
-            return x_50;
-        }
-        _ => rt::lean_internal_panic_unreachable(),
-    }
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l_Int_repr___closed__1_init() -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    x_1 = rt::lean_mk_string_unchecked("-", 1, 1);
-    __frame.own(x_1, 1);
-    __frame.transfer(x_1);
-    return x_1;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_Int_repr___closed__1() -> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l_Int_repr___closed__1_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
 }
 
 #[allow(
@@ -27655,7 +28263,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_ratesDataJson(mut x_1: Obj) -> Obj {
     let mut x_15: Obj = rt::lean_box(0);
     let mut x_16: Obj = rt::lean_box(0);
     let mut x_17: Obj = rt::lean_box(0);
-    x_2 = l_Ritsuryo_Cli_ratesTable___closed__0();
+    x_2 = l_Ritsuryo_Cli_ratesTable___closed__1();
     rt::check_pending_panic();
     x_3 = l_Ritsuryo_Cli_ratesDataJson___closed__3();
     rt::check_pending_panic();
@@ -27845,7 +28453,7 @@ pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map__
                 x_12 = rt::lean_array_uset(x_3, x_2, x_11);
                 __frame.own(x_12, 1);
                 rt::check_pending_panic();
-                x_13 = l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__6();
+                x_13 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__6();
                 rt::check_pending_panic();
                 __frame.transfer(x_6);
                 x_14 = rt::lean_alloc_ctor(2, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
@@ -28124,6 +28732,100 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_ratesDataJson___closed__0() -> Obj {
     unreachable_code,
     clippy::all
 )]
+unsafe fn l_Ritsuryo_Cli_computeInterestTax___closed__23_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    let mut x_2: Obj = rt::lean_box(0);
+    x_1 = l_Ritsuryo_Cli_computeInterestTax___closed__22();
+    rt::check_pending_panic();
+    __frame.transfer(x_1);
+    x_2 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+    rt::lean_ctor_set(x_2, 0, x_1);
+    __frame.own(x_2, 1);
+    __frame.transfer(x_2);
+    return x_2;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l_Ritsuryo_Cli_computeInterestTax___closed__23() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l_Ritsuryo_Cli_computeInterestTax___closed__23_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l_Ritsuryo_Cli_computeInterestTax___closed__22_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    let mut x_2: Obj = rt::lean_box(0);
+    x_1 = l_Ritsuryo_Cli_computeInterestTax___closed__21();
+    rt::check_pending_panic();
+    __frame.transfer(x_1);
+    x_2 = l_Ritsuryo_Cli_usageError(x_1);
+    __frame.own(x_2, 1);
+    rt::check_pending_panic();
+    __frame.transfer(x_2);
+    return x_2;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l_Ritsuryo_Cli_computeInterestTax___closed__22() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l_Ritsuryo_Cli_computeInterestTax___closed__22_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l_Ritsuryo_Cli_computeInterestTax___closed__21_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    x_1 = rt::lean_mk_string_unchecked("--to-date は --from-date 以後の日を渡す", 47, 31);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    return x_1;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l_Ritsuryo_Cli_computeInterestTax___closed__21() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l_Ritsuryo_Cli_computeInterestTax___closed__21_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
 unsafe fn l_Ritsuryo_Cli_interestTaxCommand___closed__21_init() -> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
@@ -28282,7 +28984,7 @@ unsafe fn l_Ritsuryo_Cli_ratesDataSkeleton___closed__9_init() -> Obj {
     let mut x_3: Obj = rt::lean_box(0);
     x_1 = l_Ritsuryo_Cli_ratesDataSkeleton___closed__8();
     rt::check_pending_panic();
-    x_2 = l_Ritsuryo_Cli_ratesTable___closed__0();
+    x_2 = l_Ritsuryo_Cli_ratesTable___closed__1();
     rt::check_pending_panic();
     __frame.transfer(x_2);
     __frame.transfer(x_1);
@@ -28636,7 +29338,7 @@ unsafe fn l_Ritsuryo_Cli_ratesDataSkeleton___closed__1_init() -> Obj {
     let mut x_3: Obj = rt::lean_box(0);
     x_1 = l_Ritsuryo_Cli_incomeLineSkeleton___closed__1();
     rt::check_pending_panic();
-    x_2 = l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__6();
+    x_2 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__6();
     rt::check_pending_panic();
     __frame.transfer(x_2);
     __frame.transfer(x_1);
@@ -29993,7 +30695,7 @@ unsafe fn l_Ritsuryo_Cli_ratesParam___closed__1_init() -> Obj {
     let mut x_3: Obj = rt::lean_box(0);
     x_1 = rt::lean_box(1);
     __frame.own(x_1, 1);
-    x_2 = l_List_mapM_loop___at___00Ritsuryo_Cli_ratesTable_spec__0___closed__6();
+    x_2 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_ratesTable_spec__1___closed__6();
     rt::check_pending_panic();
     __frame.transfer(x_2);
     __frame.transfer(x_1);
@@ -30832,18 +31534,18 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_computeDelinquencyTax(mut x_1: Obj) -> Obj {
                 x_15 = l_Ritsuryo_Cli_optDateJson(x_14);
                 __frame.own(x_15, 1);
                 rt::check_pending_panic();
-                rt::lean_inc_ref(x_5);
-                __frame.own(x_5, 1);
-                __frame.transfer(x_5);
+                rt::lean_inc_ref(x_13);
+                __frame.own(x_13, 1);
+                __frame.transfer(x_13);
                 __frame.transfer(x_15);
                 x_16 = rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                rt::lean_ctor_set(x_16, 0, x_5);
+                rt::lean_ctor_set(x_16, 0, x_13);
                 rt::lean_ctor_set(x_16, 1, x_15);
                 __frame.own(x_16, 1);
                 x_17 = l_Ritsuryo_Cli_computeDelinquencyTax___closed__0();
                 rt::check_pending_panic();
-                __frame.transfer(x_9);
-                x_18 = l_Ritsuryo_Cli_segmentsJson(x_9);
+                __frame.transfer(x_3);
+                x_18 = l_Ritsuryo_Cli_segmentsJson(x_3);
                 __frame.own(x_18, 1);
                 rt::check_pending_panic();
                 __frame.transfer(x_17);
@@ -30854,8 +31556,8 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_computeDelinquencyTax(mut x_1: Obj) -> Obj {
                 __frame.own(x_19, 1);
                 x_20 = l_Ritsuryo_Cli_computeInheritanceTax___closed__6();
                 rt::check_pending_panic();
-                __frame.transfer(x_13);
-                x_21 = rt::lean_nat_to_int(x_13);
+                __frame.transfer(x_7);
+                x_21 = rt::lean_nat_to_int(x_7);
                 __frame.own(x_21, 1);
                 rt::check_pending_panic();
                 __frame.transfer(x_21);
@@ -30874,33 +31576,33 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_computeDelinquencyTax(mut x_1: Obj) -> Obj {
                 __frame.own(x_25, 1);
                 rt::check_pending_panic();
                 __frame.transfer(x_25);
-                __frame.transfer(x_3);
-                x_26 = rt::lean_array_push(x_25, x_3);
+                __frame.transfer(x_6);
+                x_26 = rt::lean_array_push(x_25, x_6);
                 __frame.own(x_26, 1);
                 rt::check_pending_panic();
                 __frame.transfer(x_26);
-                __frame.transfer(x_12);
-                x_27 = rt::lean_array_push(x_26, x_12);
+                __frame.transfer(x_10);
+                x_27 = rt::lean_array_push(x_26, x_10);
                 __frame.own(x_27, 1);
                 rt::check_pending_panic();
                 __frame.transfer(x_27);
-                __frame.transfer(x_4);
-                x_28 = rt::lean_array_push(x_27, x_4);
+                __frame.transfer(x_9);
+                x_28 = rt::lean_array_push(x_27, x_9);
                 __frame.own(x_28, 1);
                 rt::check_pending_panic();
                 __frame.transfer(x_28);
-                __frame.transfer(x_8);
-                x_29 = rt::lean_array_push(x_28, x_8);
+                __frame.transfer(x_12);
+                x_29 = rt::lean_array_push(x_28, x_12);
                 __frame.own(x_29, 1);
                 rt::check_pending_panic();
                 __frame.transfer(x_29);
-                __frame.transfer(x_7);
-                x_30 = rt::lean_array_push(x_29, x_7);
+                __frame.transfer(x_11);
+                x_30 = rt::lean_array_push(x_29, x_11);
                 __frame.own(x_30, 1);
                 rt::check_pending_panic();
                 __frame.transfer(x_30);
-                __frame.transfer(x_6);
-                x_31 = rt::lean_array_push(x_30, x_6);
+                __frame.transfer(x_8);
+                x_31 = rt::lean_array_push(x_30, x_8);
                 __frame.own(x_31, 1);
                 rt::check_pending_panic();
                 __frame.transfer(x_31);
@@ -30926,16 +31628,16 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_computeDelinquencyTax(mut x_1: Obj) -> Obj {
                 rt::check_pending_panic();
                 x_37 = l_Ritsuryo_Cli_computeDelinquencyTax___closed__31();
                 rt::check_pending_panic();
-                __frame.transfer(x_11);
-                x_38 = l_Ritsuryo_Cli_ratesDataJson(x_11);
+                __frame.transfer(x_5);
+                x_38 = l_Ritsuryo_Cli_ratesDataJson(x_5);
                 __frame.own(x_38, 1);
                 rt::check_pending_panic();
-                __frame.transfer(x_10);
+                __frame.transfer(x_4);
                 __frame.transfer(x_35);
                 __frame.transfer(x_36);
                 __frame.transfer(x_37);
                 __frame.transfer(x_38);
-                x_39 = l_Ritsuryo_Cli_envelope(x_10, x_35, x_36, x_37, x_38);
+                x_39 = l_Ritsuryo_Cli_envelope(x_4, x_35, x_36, x_37, x_38);
                 __frame.own(x_39, 1);
                 rt::check_pending_panic();
                 __frame.transfer(x_39);
@@ -31600,17 +32302,17 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_computeDelinquencyTax(mut x_1: Obj) -> Obj {
                         x_133 = rt::lean_box(0);
                         __frame.own(x_133, 1);
                         {
-                            let t_0 = x_116;
-                            let t_1 = x_122;
-                            let t_2 = x_132;
-                            let t_3 = x_131;
-                            let t_4 = x_127;
-                            let t_5 = x_125;
-                            let t_6 = x_100;
-                            let t_7 = x_113;
-                            let t_8 = x_83;
-                            let t_9 = x_120;
-                            let t_10 = x_104;
+                            let t_0 = x_100;
+                            let t_1 = x_113;
+                            let t_2 = x_83;
+                            let t_3 = x_116;
+                            let t_4 = x_104;
+                            let t_5 = x_131;
+                            let t_6 = x_122;
+                            let t_7 = x_120;
+                            let t_8 = x_127;
+                            let t_9 = x_125;
+                            let t_10 = x_132;
                             let t_11 = x_133;
                             x_3 = t_0;
                             x_4 = t_1;
@@ -31697,17 +32399,17 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_computeDelinquencyTax(mut x_1: Obj) -> Obj {
             }
             14 => {
                 {
-                    let t_0 = x_116;
-                    let t_1 = x_122;
-                    let t_2 = x_132;
-                    let t_3 = x_131;
-                    let t_4 = x_127;
-                    let t_5 = x_125;
-                    let t_6 = x_100;
-                    let t_7 = x_113;
-                    let t_8 = x_83;
-                    let t_9 = x_120;
-                    let t_10 = x_104;
+                    let t_0 = x_100;
+                    let t_1 = x_113;
+                    let t_2 = x_83;
+                    let t_3 = x_116;
+                    let t_4 = x_104;
+                    let t_5 = x_131;
+                    let t_6 = x_122;
+                    let t_7 = x_120;
+                    let t_8 = x_127;
+                    let t_9 = x_125;
+                    let t_10 = x_132;
                     let t_11 = x_140;
                     x_3 = t_0;
                     x_4 = t_1;
@@ -127900,12 +128602,16 @@ pub(crate) unsafe fn l_List_mapTR_loop___at___00RitsuryoRs_Api_holidays_spec__0(
     let mut x_10: Obj = rt::lean_box(0);
     let mut x_11: Obj = rt::lean_box(0);
     let mut x_12: u8 = 0;
-    let mut x_13: Obj = rt::lean_box(0);
     let mut x_14: Obj = rt::lean_box(0);
-    let mut x_16: Obj = rt::lean_box(0);
-    let mut x_17: Obj = rt::lean_box(0);
+    let mut x_15: u8 = 0;
+    let mut x_16: u8 = 0;
     let mut x_18: Obj = rt::lean_box(0);
-    let mut x_19: u8 = 0;
+    let mut x_20: Obj = rt::lean_box(0);
+    let mut x_21: Obj = rt::lean_box(0);
+    let mut x_22: Obj = rt::lean_box(0);
+    let mut x_23: Obj = rt::lean_box(0);
+    let mut x_24: u8 = 0;
+    let mut x_25: u8 = 0;
     let mut __blk: u32 = 0;
     'body: loop {
         match __blk {
@@ -127921,12 +128627,12 @@ pub(crate) unsafe fn l_List_mapTR_loop___at___00RitsuryoRs_Api_holidays_spec__0(
                 1 => {
                     x_4 = rt::lean_ctor_get(x_1, 0);
                     x_5 = rt::lean_ctor_get(x_1, 1);
-                    x_19 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_1)) as u8;
-                    match x_19 as u32 {
+                    x_25 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_1)) as u8;
+                    match x_25 as u32 {
                         0 => {
                             {
                                 let t_0 = x_1;
-                                let t_1 = x_19;
+                                let t_1 = x_25;
                                 x_7 = t_0;
                                 x_8 = t_1;
                             }
@@ -127942,7 +128648,7 @@ pub(crate) unsafe fn l_List_mapTR_loop___at___00RitsuryoRs_Api_holidays_spec__0(
                             rt::lean_dec(x_1);
                             {
                                 let t_0 = rt::lean_box(0);
-                                let t_1 = x_19;
+                                let t_1 = x_25;
                                 x_7 = t_0;
                                 x_8 = t_1;
                             }
@@ -127956,54 +128662,35 @@ pub(crate) unsafe fn l_List_mapTR_loop___at___00RitsuryoRs_Api_holidays_spec__0(
             },
             1 => {
                 x_9 = rt::lean_ctor_get(x_4, 0);
-                rt::lean_inc(x_9);
-                __frame.own(x_9, 1);
                 x_10 = rt::lean_ctor_get(x_4, 1);
-                rt::lean_inc(x_10);
-                __frame.own(x_10, 1);
                 x_11 = rt::lean_ctor_get(x_4, 2);
-                rt::lean_inc_ref(x_11);
-                __frame.own(x_11, 1);
                 x_12 = rt::lean_ctor_get_uint8(x_4, 3 * core::mem::size_of::<usize>() as u32 + 0);
-                __frame.transfer(x_4);
-                rt::lean_dec(x_4);
-                x_13 = l___private_RitsuryoRs_Api_0__RitsuryoRs_Api_kindText(x_12);
-                __frame.own(x_13, 1);
-                rt::check_pending_panic();
-                __frame.transfer(x_9);
-                __frame.transfer(x_10);
-                __frame.transfer(x_11);
-                __frame.transfer(x_13);
-                x_14 = rt::lean_alloc_ctor(0, 4, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                rt::lean_ctor_set(x_14, 0, x_9);
-                rt::lean_ctor_set(x_14, 1, x_10);
-                rt::lean_ctor_set(x_14, 2, x_11);
-                rt::lean_ctor_set(x_14, 3, x_13);
-                __frame.own(x_14, 1);
-                match x_8 as u32 {
+                x_24 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_4)) as u8;
+                match x_24 as u32 {
                     0 => {
-                        __frame.transfer(x_2);
-                        rt::lean_ctor_set(x_7, 1, x_2);
-                        __frame.transfer(x_14);
-                        rt::lean_ctor_set(x_7, 0, x_14);
                         {
-                            let t_0 = x_7;
-                            x_16 = t_0;
+                            let t_0 = x_4;
+                            let t_1 = x_24;
+                            x_14 = t_0;
+                            x_15 = t_1;
                         }
                         __blk = 2;
                         continue 'body;
                     }
                     1 => {
-                        __frame.transfer(x_14);
-                        __frame.transfer(x_2);
-                        x_18 =
-                            rt::lean_alloc_ctor(1, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                        rt::lean_ctor_set(x_18, 0, x_14);
-                        rt::lean_ctor_set(x_18, 1, x_2);
-                        __frame.own(x_18, 1);
+                        rt::lean_inc(x_11);
+                        __frame.own(x_11, 1);
+                        rt::lean_inc(x_10);
+                        __frame.own(x_10, 1);
+                        rt::lean_inc(x_9);
+                        __frame.own(x_9, 1);
+                        __frame.transfer(x_4);
+                        rt::lean_dec(x_4);
                         {
-                            let t_0 = x_18;
-                            x_16 = t_0;
+                            let t_0 = rt::lean_box(0);
+                            let t_1 = x_24;
+                            x_14 = t_0;
+                            x_15 = t_1;
                         }
                         __blk = 2;
                         continue 'body;
@@ -128012,9 +128699,74 @@ pub(crate) unsafe fn l_List_mapTR_loop___at___00RitsuryoRs_Api_holidays_spec__0(
                 }
             }
             2 => {
+                x_16 = l___private_RitsuryoRs_Api_0__RitsuryoRs_Api_kindOf(x_12);
+                rt::check_pending_panic();
+                match x_15 as u32 {
+                    0 => {
+                        {
+                            let t_0 = x_14;
+                            x_18 = t_0;
+                        }
+                        __blk = 3;
+                        continue 'body;
+                    }
+                    1 => {
+                        __frame.transfer(x_9);
+                        __frame.transfer(x_10);
+                        __frame.transfer(x_11);
+                        x_23 =
+                            rt::lean_alloc_ctor(0, 3, 0 * core::mem::size_of::<usize>() as u32 + 1);
+                        rt::lean_ctor_set(x_23, 0, x_9);
+                        rt::lean_ctor_set(x_23, 1, x_10);
+                        rt::lean_ctor_set(x_23, 2, x_11);
+                        __frame.own(x_23, 1);
+                        {
+                            let t_0 = x_23;
+                            x_18 = t_0;
+                        }
+                        __blk = 3;
+                        continue 'body;
+                    }
+                    _ => rt::lean_internal_panic_unreachable(),
+                }
+            }
+            3 => {
+                rt::lean_ctor_set_uint8(x_18, 3 * core::mem::size_of::<usize>() as u32 + 0, x_16);
+                match x_8 as u32 {
+                    0 => {
+                        __frame.transfer(x_2);
+                        rt::lean_ctor_set(x_7, 1, x_2);
+                        __frame.transfer(x_18);
+                        rt::lean_ctor_set(x_7, 0, x_18);
+                        {
+                            let t_0 = x_7;
+                            x_20 = t_0;
+                        }
+                        __blk = 4;
+                        continue 'body;
+                    }
+                    1 => {
+                        __frame.transfer(x_18);
+                        __frame.transfer(x_2);
+                        x_22 =
+                            rt::lean_alloc_ctor(1, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                        rt::lean_ctor_set(x_22, 0, x_18);
+                        rt::lean_ctor_set(x_22, 1, x_2);
+                        __frame.own(x_22, 1);
+                        {
+                            let t_0 = x_22;
+                            x_20 = t_0;
+                        }
+                        __blk = 4;
+                        continue 'body;
+                    }
+                    _ => rt::lean_internal_panic_unreachable(),
+                }
+            }
+            4 => {
                 {
                     let t_0 = x_5;
-                    let t_1 = x_16;
+                    let t_1 = x_20;
                     x_1 = t_0;
                     x_2 = t_1;
                 }
@@ -128036,151 +128788,31 @@ pub(crate) unsafe fn l_List_mapTR_loop___at___00RitsuryoRs_Api_holidays_spec__0(
     unused_unsafe,
     clippy::all
 )]
-pub(crate) unsafe fn l___private_RitsuryoRs_Api_0__RitsuryoRs_Api_kindText(mut x_1: u8) -> Obj {
+pub(crate) unsafe fn l___private_RitsuryoRs_Api_0__RitsuryoRs_Api_kindOf(mut x_1: u8) -> u8 {
     let mut __frame = rt::PanicFrame::new();
-    let mut x_2: Obj = rt::lean_box(0);
-    let mut x_3: Obj = rt::lean_box(0);
-    let mut x_4: Obj = rt::lean_box(0);
-    let mut x_5: Obj = rt::lean_box(0);
+    let mut x_2: u8 = 0;
+    let mut x_3: u8 = 0;
+    let mut x_4: u8 = 0;
+    let mut x_5: u8 = 0;
     match x_1 as u32 {
         0 => {
-            x_2 = l___private_RitsuryoRs_Api_0__RitsuryoRs_Api_kindText___closed__0();
-            rt::check_pending_panic();
-            __frame.transfer(x_2);
+            x_2 = 0u8;
             return x_2;
         }
         1 => {
-            x_3 = l___private_RitsuryoRs_Api_0__RitsuryoRs_Api_kindText___closed__1();
-            rt::check_pending_panic();
-            __frame.transfer(x_3);
+            x_3 = 1u8;
             return x_3;
         }
         2 => {
-            x_4 = l___private_RitsuryoRs_Api_0__RitsuryoRs_Api_kindText___closed__2();
-            rt::check_pending_panic();
-            __frame.transfer(x_4);
+            x_4 = 2u8;
             return x_4;
         }
         3 => {
-            x_5 = l___private_RitsuryoRs_Api_0__RitsuryoRs_Api_kindText___closed__3();
-            rt::check_pending_panic();
-            __frame.transfer(x_5);
+            x_5 = 3u8;
             return x_5;
         }
         _ => rt::lean_internal_panic_unreachable(),
     }
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l___private_RitsuryoRs_Api_0__RitsuryoRs_Api_kindText___closed__0_init() -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    x_1 = rt::lean_mk_string_unchecked("national", 8, 8);
-    __frame.own(x_1, 1);
-    __frame.transfer(x_1);
-    return x_1;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l___private_RitsuryoRs_Api_0__RitsuryoRs_Api_kindText___closed__0() -> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l___private_RitsuryoRs_Api_0__RitsuryoRs_Api_kindText___closed__0_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l___private_RitsuryoRs_Api_0__RitsuryoRs_Api_kindText___closed__1_init() -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    x_1 = rt::lean_mk_string_unchecked("treated-as-national", 19, 19);
-    __frame.own(x_1, 1);
-    __frame.transfer(x_1);
-    return x_1;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l___private_RitsuryoRs_Api_0__RitsuryoRs_Api_kindText___closed__1() -> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l___private_RitsuryoRs_Api_0__RitsuryoRs_Api_kindText___closed__1_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l___private_RitsuryoRs_Api_0__RitsuryoRs_Api_kindText___closed__2_init() -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    x_1 = rt::lean_mk_string_unchecked("special-law", 11, 11);
-    __frame.own(x_1, 1);
-    __frame.transfer(x_1);
-    return x_1;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l___private_RitsuryoRs_Api_0__RitsuryoRs_Api_kindText___closed__2() -> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l___private_RitsuryoRs_Api_0__RitsuryoRs_Api_kindText___closed__2_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l___private_RitsuryoRs_Api_0__RitsuryoRs_Api_kindText___closed__3_init() -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    x_1 = rt::lean_mk_string_unchecked("rest", 4, 4);
-    __frame.own(x_1, 1);
-    __frame.transfer(x_1);
-    return x_1;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l___private_RitsuryoRs_Api_0__RitsuryoRs_Api_kindText___closed__3() -> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l___private_RitsuryoRs_Api_0__RitsuryoRs_Api_kindText___closed__3_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
 }
 
 #[allow(
@@ -133621,114 +134253,127 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_Json_parseNumber(mut x_1: Obj) -> Obj {
     let mut x_6: Obj = rt::lean_box(0);
     let mut x_7: Obj = rt::lean_box(0);
     let mut x_8: Obj = rt::lean_box(0);
-    let mut x_10: u8 = 0;
-    let mut x_11: Obj = rt::lean_box(0);
+    let mut x_10: Obj = rt::lean_box(0);
+    let mut x_11: u8 = 0;
     let mut x_12: Obj = rt::lean_box(0);
     let mut x_13: Obj = rt::lean_box(0);
     let mut x_14: Obj = rt::lean_box(0);
     let mut x_15: Obj = rt::lean_box(0);
-    let mut x_17: u8 = 0;
-    let mut x_18: Obj = rt::lean_box(0);
+    let mut x_17: Obj = rt::lean_box(0);
+    let mut x_18: u8 = 0;
     let mut x_19: Obj = rt::lean_box(0);
-    let mut x_20: Obj = rt::lean_box(0);
+    let mut x_20: u8 = 0;
     let mut x_21: Obj = rt::lean_box(0);
+    let mut x_22: Obj = rt::lean_box(0);
     let mut x_23: Obj = rt::lean_box(0);
-    let mut x_24: u8 = 0;
-    let mut x_26: Obj = rt::lean_box(0);
-    let mut x_27: Obj = rt::lean_box(0);
+    let mut x_24: Obj = rt::lean_box(0);
+    let mut x_25: Obj = rt::lean_box(0);
+    let mut x_26: u32 = 0;
+    let mut x_27: u32 = 0;
     let mut x_28: u8 = 0;
-    let mut x_29: Obj = rt::lean_box(0);
-    let mut x_30: Obj = rt::lean_box(0);
-    let mut x_31: Obj = rt::lean_box(0);
-    let mut x_32: Obj = rt::lean_box(0);
-    let mut x_33: Obj = rt::lean_box(0);
+    let mut x_29: u32 = 0;
+    let mut x_30: u32 = 0;
+    let mut x_31: u8 = 0;
+    let mut x_32: u32 = 0;
+    let mut x_33: u32 = 0;
     let mut x_34: u8 = 0;
     let mut x_35: Obj = rt::lean_box(0);
     let mut x_36: Obj = rt::lean_box(0);
-    let mut x_37: Obj = rt::lean_box(0);
-    let mut x_38: Obj = rt::lean_box(0);
+    let mut x_38: u8 = 0;
     let mut x_39: Obj = rt::lean_box(0);
-    let mut x_40: u32 = 0;
-    let mut x_41: u32 = 0;
-    let mut x_42: u8 = 0;
-    let mut x_43: u32 = 0;
-    let mut x_44: u32 = 0;
-    let mut x_45: u8 = 0;
-    let mut x_46: u32 = 0;
-    let mut x_47: u32 = 0;
-    let mut x_48: u8 = 0;
-    let mut x_49: Obj = rt::lean_box(0);
-    let mut x_50: Obj = rt::lean_box(0);
+    let mut x_40: Obj = rt::lean_box(0);
+    let mut x_41: Obj = rt::lean_box(0);
+    let mut x_42: Obj = rt::lean_box(0);
+    let mut x_43: Obj = rt::lean_box(0);
+    let mut x_44: Obj = rt::lean_box(0);
+    let mut x_45: Obj = rt::lean_box(0);
+    let mut x_46: Obj = rt::lean_box(0);
+    let mut x_48: Obj = rt::lean_box(0);
+    let mut x_49: u8 = 0;
     let mut x_51: Obj = rt::lean_box(0);
     let mut x_52: Obj = rt::lean_box(0);
-    let mut x_53: Obj = rt::lean_box(0);
+    let mut x_53: u8 = 0;
     let mut x_54: Obj = rt::lean_box(0);
     let mut x_55: Obj = rt::lean_box(0);
-    let mut x_56: u8 = 0;
+    let mut x_56: Obj = rt::lean_box(0);
     let mut x_57: Obj = rt::lean_box(0);
     let mut x_58: Obj = rt::lean_box(0);
-    let mut x_59: Obj = rt::lean_box(0);
+    let mut x_59: u8 = 0;
+    let mut x_60: Obj = rt::lean_box(0);
+    let mut x_61: u8 = 0;
+    let mut x_62: Obj = rt::lean_box(0);
+    let mut x_63: u8 = 0;
+    let mut x_64: Obj = rt::lean_box(0);
+    let mut x_65: Obj = rt::lean_box(0);
+    let mut x_66: Obj = rt::lean_box(0);
+    let mut x_67: Obj = rt::lean_box(0);
+    let mut x_68: Obj = rt::lean_box(0);
+    let mut x_69: Obj = rt::lean_box(0);
+    let mut x_70: u8 = 0;
+    let mut x_71: Obj = rt::lean_box(0);
+    let mut x_72: Obj = rt::lean_box(0);
+    let mut x_73: Obj = rt::lean_box(0);
     let mut __blk: u32 = 0;
     'body: loop {
         match __blk {
             0 => {
                 __frame.transfer(x_1);
-                x_51 = l_Ritsuryo_Cli_Json_peek_x3f(x_1);
-                __frame.own(x_51, 1);
+                x_65 = l_Ritsuryo_Cli_Json_peek_x3f(x_1);
+                __frame.own(x_65, 1);
                 rt::check_pending_panic();
-                x_52 = rt::lean_ctor_get(x_51, 0);
-                rt::lean_inc(x_52);
-                __frame.own(x_52, 1);
-                __frame.transfer(x_51);
-                rt::lean_dec_ref(x_51);
-                x_53 = rt::lean_ctor_get(x_52, 0);
-                rt::lean_inc(x_53);
-                __frame.own(x_53, 1);
-                x_54 = rt::lean_ctor_get(x_52, 1);
-                rt::lean_inc(x_54);
-                __frame.own(x_54, 1);
-                __frame.transfer(x_52);
-                rt::lean_dec(x_52);
-                x_55 = l_Ritsuryo_Cli_Json_parseNumber___closed__4();
+                x_66 = rt::lean_ctor_get(x_65, 0);
+                rt::lean_inc(x_66);
+                __frame.own(x_66, 1);
+                __frame.transfer(x_65);
+                rt::lean_dec_ref(x_65);
+                x_67 = rt::lean_ctor_get(x_66, 0);
+                rt::lean_inc(x_67);
+                __frame.own(x_67, 1);
+                x_68 = rt::lean_ctor_get(x_66, 1);
+                rt::lean_inc(x_68);
+                __frame.own(x_68, 1);
+                __frame.transfer(x_66);
+                rt::lean_dec(x_66);
+                x_69 = l_Ritsuryo_Cli_Json_parseNumber___closed__7();
                 rt::check_pending_panic();
-                x_56 =
-                    l_Option_instBEq_beq___at___00Ritsuryo_Cli_Json_parseNumber_spec__1(x_53, x_55);
+                x_70 =
+                    l_Option_instBEq_beq___at___00Ritsuryo_Cli_Json_parseNumber_spec__1(x_67, x_69);
                 rt::check_pending_panic();
-                __frame.transfer(x_53);
-                rt::lean_dec(x_53);
-                match x_56 as u32 {
+                __frame.transfer(x_67);
+                rt::lean_dec(x_67);
+                match x_70 as u32 {
                     0 => {
                         {
-                            let t_0 = x_56;
-                            let t_1 = x_54;
-                            x_17 = t_0;
-                            x_18 = t_1;
+                            let t_0 = x_70;
+                            let t_1 = x_68;
+                            x_38 = t_0;
+                            x_39 = t_1;
                         }
-                        __blk = 4;
+                        __blk = 5;
                         continue 'body;
                     }
                     1 => {
-                        __frame.transfer(x_54);
-                        x_57 = l_Ritsuryo_Cli_Json_advance(x_54);
-                        __frame.own(x_57, 1);
+                        __frame.transfer(x_68);
+                        x_71 = l_Ritsuryo_Cli_Json_advance(x_68);
+                        __frame.own(x_71, 1);
                         rt::check_pending_panic();
-                        x_58 = rt::lean_ctor_get(x_57, 0);
-                        rt::lean_inc(x_58);
-                        __frame.own(x_58, 1);
-                        __frame.transfer(x_57);
-                        rt::lean_dec_ref(x_57);
-                        x_59 = rt::lean_ctor_get(x_58, 1);
-                        rt::lean_inc(x_59);
-                        __frame.own(x_59, 1);
-                        __frame.transfer(x_58);
-                        rt::lean_dec(x_58);
+                        x_72 = rt::lean_ctor_get(x_71, 0);
+                        rt::lean_inc(x_72);
+                        __frame.own(x_72, 1);
+                        __frame.transfer(x_71);
+                        rt::lean_dec_ref(x_71);
+                        x_73 = rt::lean_ctor_get(x_72, 1);
+                        rt::lean_inc(x_73);
+                        __frame.own(x_73, 1);
+                        __frame.transfer(x_72);
+                        rt::lean_dec(x_72);
                         {
-                            let t_0 = x_56;
-                            let t_1 = x_59;
-                            x_17 = t_0;
-                            x_18 = t_1;
+                            let t_0 = x_70;
+                            let t_1 = x_73;
+                            x_38 = t_0;
+                            x_39 = t_1;
                         }
-                        __blk = 4;
+                        __blk = 5;
                         continue 'body;
                     }
                     _ => rt::lean_internal_panic_unreachable(),
@@ -133754,10 +134399,10 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_Json_parseNumber(mut x_1: Obj) -> Obj {
                 __frame.transfer(x_8);
                 return x_8;
             }
-            3 => match x_10 as u32 {
+            3 => match x_11 as u32 {
                 0 => {
-                    __frame.transfer(x_11);
-                    x_13 = rt::lean_nat_to_int(x_11);
+                    __frame.transfer(x_10);
+                    x_13 = rt::lean_nat_to_int(x_10);
                     __frame.own(x_13, 1);
                     rt::check_pending_panic();
                     {
@@ -133770,8 +134415,8 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_Json_parseNumber(mut x_1: Obj) -> Obj {
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_11);
-                    x_14 = rt::lean_nat_to_int(x_11);
+                    __frame.transfer(x_10);
+                    x_14 = rt::lean_nat_to_int(x_10);
                     __frame.own(x_14, 1);
                     rt::check_pending_panic();
                     x_15 = rt::lean_int_neg(x_14);
@@ -133790,203 +134435,281 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_Json_parseNumber(mut x_1: Obj) -> Obj {
                 }
                 _ => rt::lean_internal_panic_unreachable(),
             },
-            4 => {
-                x_19 = rt::lean_unsigned_to_nat(0u32);
-                __frame.own(x_19, 1);
-                __frame.transfer(x_19);
-                __frame.transfer(x_19);
-                __frame.transfer(x_18);
-                x_20 = l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseNumber_digits(
-                    x_19, x_19, x_18,
-                );
-                __frame.own(x_20, 1);
+            4 => match x_20 as u32 {
+                0 => {
+                    __frame.transfer(x_19);
+                    x_21 = l_Ritsuryo_Cli_Json_peek_x3f(x_19);
+                    __frame.own(x_21, 1);
+                    rt::check_pending_panic();
+                    x_22 = rt::lean_ctor_get(x_21, 0);
+                    rt::lean_inc(x_22);
+                    __frame.own(x_22, 1);
+                    __frame.transfer(x_21);
+                    rt::lean_dec_ref(x_21);
+                    x_23 = rt::lean_ctor_get(x_22, 0);
+                    match rt::lean_obj_tag(x_23) {
+                        1 => {
+                            rt::lean_inc_ref(x_23);
+                            __frame.own(x_23, 1);
+                            x_24 = rt::lean_ctor_get(x_22, 1);
+                            rt::lean_inc(x_24);
+                            __frame.own(x_24, 1);
+                            __frame.transfer(x_22);
+                            rt::lean_dec(x_22);
+                            x_25 = rt::lean_ctor_get(x_23, 0);
+                            rt::lean_inc(x_25);
+                            __frame.own(x_25, 1);
+                            __frame.transfer(x_23);
+                            rt::lean_dec_ref(x_23);
+                            x_26 = 46u32;
+                            x_27 = rt::lean_unbox_uint32(x_25);
+                            x_28 = rt::lean_uint32_dec_eq(x_27, x_26);
+                            rt::check_pending_panic();
+                            match x_28 as u32 {
+                                0 => {
+                                    x_29 = 101u32;
+                                    x_30 = rt::lean_unbox_uint32(x_25);
+                                    x_31 = rt::lean_uint32_dec_eq(x_30, x_29);
+                                    rt::check_pending_panic();
+                                    match x_31 as u32 {
+                                        0 => {
+                                            x_32 = 69u32;
+                                            x_33 = rt::lean_unbox_uint32(x_25);
+                                            __frame.transfer(x_25);
+                                            rt::lean_dec(x_25);
+                                            x_34 = rt::lean_uint32_dec_eq(x_33, x_32);
+                                            rt::check_pending_panic();
+                                            match x_34 as u32 {
+                                                0 => {
+                                                    {
+                                                        let t_0 = x_17;
+                                                        let t_1 = x_18;
+                                                        let t_2 = x_24;
+                                                        x_10 = t_0;
+                                                        x_11 = t_1;
+                                                        x_12 = t_2;
+                                                    }
+                                                    __blk = 3;
+                                                    continue 'body;
+                                                }
+                                                1 => {
+                                                    __frame.transfer(x_24);
+                                                    rt::lean_dec(x_24);
+                                                    __frame.transfer(x_17);
+                                                    rt::lean_dec(x_17);
+                                                    {}
+                                                    __blk = 1;
+                                                    continue 'body;
+                                                }
+                                                _ => rt::lean_internal_panic_unreachable(),
+                                            }
+                                        }
+                                        1 => {
+                                            __frame.transfer(x_25);
+                                            rt::lean_dec(x_25);
+                                            __frame.transfer(x_24);
+                                            rt::lean_dec(x_24);
+                                            __frame.transfer(x_17);
+                                            rt::lean_dec(x_17);
+                                            {}
+                                            __blk = 1;
+                                            continue 'body;
+                                        }
+                                        _ => rt::lean_internal_panic_unreachable(),
+                                    }
+                                }
+                                1 => {
+                                    __frame.transfer(x_25);
+                                    rt::lean_dec(x_25);
+                                    __frame.transfer(x_24);
+                                    rt::lean_dec(x_24);
+                                    __frame.transfer(x_17);
+                                    rt::lean_dec(x_17);
+                                    {}
+                                    __blk = 1;
+                                    continue 'body;
+                                }
+                                _ => rt::lean_internal_panic_unreachable(),
+                            }
+                        }
+                        _ => {
+                            x_35 = rt::lean_ctor_get(x_22, 1);
+                            rt::lean_inc(x_35);
+                            __frame.own(x_35, 1);
+                            __frame.transfer(x_22);
+                            rt::lean_dec(x_22);
+                            {
+                                let t_0 = x_17;
+                                let t_1 = x_18;
+                                let t_2 = x_35;
+                                x_10 = t_0;
+                                x_11 = t_1;
+                                x_12 = t_2;
+                            }
+                            __blk = 3;
+                            continue 'body;
+                        }
+                    }
+                }
+                1 => {
+                    __frame.transfer(x_19);
+                    rt::lean_dec_ref(x_19);
+                    __frame.transfer(x_17);
+                    rt::lean_dec(x_17);
+                    x_36 = l_Ritsuryo_Cli_Json_parseNumber___closed__3();
+                    rt::check_pending_panic();
+                    __frame.transfer(x_36);
+                    return x_36;
+                }
+                _ => rt::lean_internal_panic_unreachable(),
+            },
+            5 => {
+                __frame.transfer(x_39);
+                x_40 = l_Ritsuryo_Cli_Json_peek_x3f(x_39);
+                __frame.own(x_40, 1);
                 rt::check_pending_panic();
-                match rt::lean_obj_tag(x_20) {
+                x_41 = rt::lean_ctor_get(x_40, 0);
+                rt::lean_inc(x_41);
+                __frame.own(x_41, 1);
+                __frame.transfer(x_40);
+                rt::lean_dec_ref(x_40);
+                x_42 = rt::lean_ctor_get(x_41, 0);
+                rt::lean_inc(x_42);
+                __frame.own(x_42, 1);
+                x_43 = rt::lean_ctor_get(x_41, 1);
+                rt::lean_inc(x_43);
+                __frame.own(x_43, 1);
+                __frame.transfer(x_41);
+                rt::lean_dec(x_41);
+                x_44 = rt::lean_unsigned_to_nat(0u32);
+                __frame.own(x_44, 1);
+                __frame.transfer(x_44);
+                __frame.transfer(x_44);
+                __frame.transfer(x_43);
+                x_45 = l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseNumber_digits(
+                    x_44, x_44, x_43,
+                );
+                __frame.own(x_45, 1);
+                rt::check_pending_panic();
+                match rt::lean_obj_tag(x_45) {
                     0 => {
-                        x_21 = rt::lean_ctor_get(x_20, 0);
-                        x_28 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_20)) as u8;
-                        match x_28 as u32 {
+                        __frame.transfer(x_42);
+                        rt::lean_dec(x_42);
+                        x_46 = rt::lean_ctor_get(x_45, 0);
+                        x_53 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_45)) as u8;
+                        match x_53 as u32 {
                             0 => {
                                 {
-                                    let t_0 = x_20;
-                                    let t_1 = x_28;
-                                    x_23 = t_0;
-                                    x_24 = t_1;
+                                    let t_0 = x_45;
+                                    let t_1 = x_53;
+                                    x_48 = t_0;
+                                    x_49 = t_1;
                                 }
-                                __blk = 5;
+                                __blk = 6;
                                 continue 'body;
                             }
                             1 => {
-                                rt::lean_inc(x_21);
-                                __frame.own(x_21, 1);
-                                __frame.transfer(x_20);
-                                rt::lean_dec(x_20);
+                                rt::lean_inc(x_46);
+                                __frame.own(x_46, 1);
+                                __frame.transfer(x_45);
+                                rt::lean_dec(x_45);
                                 {
                                     let t_0 = rt::lean_box(0);
-                                    let t_1 = x_28;
-                                    x_23 = t_0;
-                                    x_24 = t_1;
+                                    let t_1 = x_53;
+                                    x_48 = t_0;
+                                    x_49 = t_1;
                                 }
-                                __blk = 5;
+                                __blk = 6;
                                 continue 'body;
                             }
                             _ => rt::lean_internal_panic_unreachable(),
                         }
                     }
                     1 => {
-                        x_29 = rt::lean_ctor_get(x_20, 0);
-                        rt::lean_inc(x_29);
-                        __frame.own(x_29, 1);
-                        __frame.transfer(x_20);
-                        rt::lean_dec_ref(x_20);
-                        x_30 = rt::lean_ctor_get(x_29, 0);
-                        rt::lean_inc(x_30);
-                        __frame.own(x_30, 1);
-                        x_31 = rt::lean_ctor_get(x_29, 1);
-                        rt::lean_inc(x_31);
-                        __frame.own(x_31, 1);
-                        __frame.transfer(x_29);
-                        rt::lean_dec(x_29);
-                        x_32 = rt::lean_ctor_get(x_30, 0);
-                        rt::lean_inc(x_32);
-                        __frame.own(x_32, 1);
-                        x_33 = rt::lean_ctor_get(x_30, 1);
-                        rt::lean_inc(x_33);
-                        __frame.own(x_33, 1);
-                        __frame.transfer(x_30);
-                        rt::lean_dec(x_30);
-                        x_34 = rt::lean_nat_dec_eq(x_33, x_19);
+                        x_54 = rt::lean_ctor_get(x_45, 0);
+                        rt::lean_inc(x_54);
+                        __frame.own(x_54, 1);
+                        __frame.transfer(x_45);
+                        rt::lean_dec_ref(x_45);
+                        x_55 = rt::lean_ctor_get(x_54, 0);
+                        rt::lean_inc(x_55);
+                        __frame.own(x_55, 1);
+                        x_56 = rt::lean_ctor_get(x_54, 1);
+                        rt::lean_inc(x_56);
+                        __frame.own(x_56, 1);
+                        __frame.transfer(x_54);
+                        rt::lean_dec(x_54);
+                        x_57 = rt::lean_ctor_get(x_55, 0);
+                        rt::lean_inc(x_57);
+                        __frame.own(x_57, 1);
+                        x_58 = rt::lean_ctor_get(x_55, 1);
+                        rt::lean_inc(x_58);
+                        __frame.own(x_58, 1);
+                        __frame.transfer(x_55);
+                        rt::lean_dec(x_55);
+                        x_59 = rt::lean_nat_dec_eq(x_58, x_44);
                         rt::check_pending_panic();
-                        __frame.transfer(x_33);
-                        rt::lean_dec(x_33);
-                        match x_34 as u32 {
+                        match x_59 as u32 {
                             0 => {
-                                __frame.transfer(x_31);
-                                x_35 = l_Ritsuryo_Cli_Json_peek_x3f(x_31);
-                                __frame.own(x_35, 1);
+                                x_60 = l_Ritsuryo_Cli_Json_parseNumber___closed__4();
                                 rt::check_pending_panic();
-                                x_36 = rt::lean_ctor_get(x_35, 0);
-                                rt::lean_inc(x_36);
-                                __frame.own(x_36, 1);
-                                __frame.transfer(x_35);
-                                rt::lean_dec_ref(x_35);
-                                x_37 = rt::lean_ctor_get(x_36, 0);
-                                match rt::lean_obj_tag(x_37) {
-                                    1 => {
-                                        rt::lean_inc_ref(x_37);
-                                        __frame.own(x_37, 1);
-                                        x_38 = rt::lean_ctor_get(x_36, 1);
-                                        rt::lean_inc(x_38);
-                                        __frame.own(x_38, 1);
-                                        __frame.transfer(x_36);
-                                        rt::lean_dec(x_36);
-                                        x_39 = rt::lean_ctor_get(x_37, 0);
-                                        rt::lean_inc(x_39);
-                                        __frame.own(x_39, 1);
-                                        __frame.transfer(x_37);
-                                        rt::lean_dec_ref(x_37);
-                                        x_40 = 46u32;
-                                        x_41 = rt::lean_unbox_uint32(x_39);
-                                        x_42 = rt::lean_uint32_dec_eq(x_41, x_40);
-                                        rt::check_pending_panic();
-                                        match x_42 as u32 {
-                                            0 => {
-                                                x_43 = 101u32;
-                                                x_44 = rt::lean_unbox_uint32(x_39);
-                                                x_45 = rt::lean_uint32_dec_eq(x_44, x_43);
-                                                rt::check_pending_panic();
-                                                match x_45 as u32 {
-                                                    0 => {
-                                                        x_46 = 69u32;
-                                                        x_47 = rt::lean_unbox_uint32(x_39);
-                                                        __frame.transfer(x_39);
-                                                        rt::lean_dec(x_39);
-                                                        x_48 = rt::lean_uint32_dec_eq(x_47, x_46);
-                                                        rt::check_pending_panic();
-                                                        match x_48 as u32 {
-                                                            0 => {
-                                                                {
-                                                                    let t_0 = x_17;
-                                                                    let t_1 = x_32;
-                                                                    let t_2 = x_38;
-                                                                    x_10 = t_0;
-                                                                    x_11 = t_1;
-                                                                    x_12 = t_2;
-                                                                }
-                                                                __blk = 3;
-                                                                continue 'body;
-                                                            }
-                                                            1 => {
-                                                                __frame.transfer(x_38);
-                                                                rt::lean_dec(x_38);
-                                                                __frame.transfer(x_32);
-                                                                rt::lean_dec(x_32);
-                                                                {}
-                                                                __blk = 1;
-                                                                continue 'body;
-                                                            }
-                                                            _ => {
-                                                                rt::lean_internal_panic_unreachable(
-                                                                )
-                                                            }
-                                                        }
-                                                    }
-                                                    1 => {
-                                                        __frame.transfer(x_39);
-                                                        rt::lean_dec(x_39);
-                                                        __frame.transfer(x_38);
-                                                        rt::lean_dec(x_38);
-                                                        __frame.transfer(x_32);
-                                                        rt::lean_dec(x_32);
-                                                        {}
-                                                        __blk = 1;
-                                                        continue 'body;
-                                                    }
-                                                    _ => rt::lean_internal_panic_unreachable(),
-                                                }
-                                            }
-                                            1 => {
-                                                __frame.transfer(x_39);
-                                                rt::lean_dec(x_39);
-                                                __frame.transfer(x_38);
-                                                rt::lean_dec(x_38);
-                                                __frame.transfer(x_32);
-                                                rt::lean_dec(x_32);
-                                                {}
-                                                __blk = 1;
-                                                continue 'body;
-                                            }
-                                            _ => rt::lean_internal_panic_unreachable(),
-                                        }
-                                    }
-                                    _ => {
-                                        x_49 = rt::lean_ctor_get(x_36, 1);
-                                        rt::lean_inc(x_49);
-                                        __frame.own(x_49, 1);
-                                        __frame.transfer(x_36);
-                                        rt::lean_dec(x_36);
+                                x_61 = l_Option_instBEq_beq___at___00Ritsuryo_Cli_Json_parseNumber_spec__1(x_42, x_60);
+                                rt::check_pending_panic();
+                                __frame.transfer(x_42);
+                                rt::lean_dec(x_42);
+                                match x_61 as u32 {
+                                    0 => {
+                                        __frame.transfer(x_58);
+                                        rt::lean_dec(x_58);
                                         {
-                                            let t_0 = x_17;
-                                            let t_1 = x_32;
-                                            let t_2 = x_49;
-                                            x_10 = t_0;
-                                            x_11 = t_1;
-                                            x_12 = t_2;
+                                            let t_0 = x_57;
+                                            let t_1 = x_38;
+                                            let t_2 = x_56;
+                                            let t_3 = x_61;
+                                            x_17 = t_0;
+                                            x_18 = t_1;
+                                            x_19 = t_2;
+                                            x_20 = t_3;
                                         }
-                                        __blk = 3;
+                                        __blk = 4;
                                         continue 'body;
                                     }
+                                    1 => {
+                                        x_62 = rt::lean_unsigned_to_nat(1u32);
+                                        __frame.own(x_62, 1);
+                                        x_63 = rt::lean_nat_dec_lt(x_62, x_58);
+                                        rt::check_pending_panic();
+                                        __frame.transfer(x_58);
+                                        rt::lean_dec(x_58);
+                                        {
+                                            let t_0 = x_57;
+                                            let t_1 = x_38;
+                                            let t_2 = x_56;
+                                            let t_3 = x_63;
+                                            x_17 = t_0;
+                                            x_18 = t_1;
+                                            x_19 = t_2;
+                                            x_20 = t_3;
+                                        }
+                                        __blk = 4;
+                                        continue 'body;
+                                    }
+                                    _ => rt::lean_internal_panic_unreachable(),
                                 }
                             }
                             1 => {
-                                __frame.transfer(x_32);
-                                rt::lean_dec(x_32);
-                                __frame.transfer(x_31);
-                                rt::lean_dec(x_31);
-                                x_50 = l_Ritsuryo_Cli_Json_parseNumber___closed__3();
+                                __frame.transfer(x_58);
+                                rt::lean_dec(x_58);
+                                __frame.transfer(x_57);
+                                rt::lean_dec(x_57);
+                                __frame.transfer(x_56);
+                                rt::lean_dec(x_56);
+                                __frame.transfer(x_42);
+                                rt::lean_dec(x_42);
+                                x_64 = l_Ritsuryo_Cli_Json_parseNumber___closed__6();
                                 rt::check_pending_panic();
-                                __frame.transfer(x_50);
-                                return x_50;
+                                __frame.transfer(x_64);
+                                return x_64;
                             }
                             _ => rt::lean_internal_panic_unreachable(),
                         }
@@ -133994,32 +134717,32 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_Json_parseNumber(mut x_1: Obj) -> Obj {
                     _ => rt::lean_internal_panic_unreachable(),
                 }
             }
-            5 => match x_24 as u32 {
+            6 => match x_49 as u32 {
                 0 => {
                     {
-                        let t_0 = x_23;
-                        x_26 = t_0;
+                        let t_0 = x_48;
+                        x_51 = t_0;
                     }
-                    __blk = 6;
+                    __blk = 7;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_21);
-                    x_27 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_27, 0, x_21);
-                    __frame.own(x_27, 1);
+                    __frame.transfer(x_46);
+                    x_52 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_52, 0, x_46);
+                    __frame.own(x_52, 1);
                     {
-                        let t_0 = x_27;
-                        x_26 = t_0;
+                        let t_0 = x_52;
+                        x_51 = t_0;
                     }
-                    __blk = 6;
+                    __blk = 7;
                     continue 'body;
                 }
                 _ => rt::lean_internal_panic_unreachable(),
             },
-            6 => {
-                __frame.transfer(x_26);
-                return x_26;
+            7 => {
+                __frame.transfer(x_51);
+                return x_51;
             }
             _ => rt::lean_internal_panic_unreachable(),
         }
@@ -134083,6 +134806,67 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__0() -> Obj {
         return v;
     }
     let v = l_Ritsuryo_Cli_Json_parseNumber___closed__0_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__3_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    let mut x_2: Obj = rt::lean_box(0);
+    x_1 = l_Ritsuryo_Cli_Json_parseNumber___closed__2();
+    rt::check_pending_panic();
+    __frame.transfer(x_1);
+    x_2 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+    rt::lean_ctor_set(x_2, 0, x_1);
+    __frame.own(x_2, 1);
+    __frame.transfer(x_2);
+    return x_2;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__3() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l_Ritsuryo_Cli_Json_parseNumber___closed__3_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__2_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    x_1 = rt::lean_mk_string_unchecked("leading zeros are not allowed in JSON numbers", 45, 45);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    return x_1;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__2() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l_Ritsuryo_Cli_Json_parseNumber___closed__2_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -134575,72 +135359,11 @@ pub(crate) unsafe fn l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseNum
     unreachable_code,
     clippy::all
 )]
-unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__3_init() -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    let mut x_2: Obj = rt::lean_box(0);
-    x_1 = l_Ritsuryo_Cli_Json_parseNumber___closed__2();
-    rt::check_pending_panic();
-    __frame.transfer(x_1);
-    x_2 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-    rt::lean_ctor_set(x_2, 0, x_1);
-    __frame.own(x_2, 1);
-    __frame.transfer(x_2);
-    return x_2;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__3() -> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l_Ritsuryo_Cli_Json_parseNumber___closed__3_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__2_init() -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    x_1 = rt::lean_mk_string_unchecked("invalid number", 14, 14);
-    __frame.own(x_1, 1);
-    __frame.transfer(x_1);
-    return x_1;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__2() -> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l_Ritsuryo_Cli_Json_parseNumber___closed__2_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
 unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__4_init() -> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
     let mut x_2: Obj = rt::lean_box(0);
-    x_1 = l_Ritsuryo_Cli_Json_parseNumber___closed__4___boxed__const__1();
+    x_1 = l_Ritsuryo_Cli_Json_hexDigit___boxed__const__1();
     rt::check_pending_panic();
     __frame.transfer(x_1);
     x_2 = rt::lean_alloc_ctor(1, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
@@ -134656,36 +135379,6 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__4() -> Obj {
         return v;
     }
     let v = l_Ritsuryo_Cli_Json_parseNumber___closed__4_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__4___boxed__const__1_init() -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: u32 = 0;
-    let mut x_2: Obj = rt::lean_box(0);
-    x_1 = 45u32;
-    x_2 = rt::lean_box_uint32(x_1);
-    __frame.own(x_2, 1);
-    __frame.transfer(x_2);
-    return x_2;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__4___boxed__const__1() -> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l_Ritsuryo_Cli_Json_parseNumber___closed__4___boxed__const__1_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -134743,6 +135436,130 @@ pub(crate) unsafe fn l_Option_instBEq_beq___at___00Ritsuryo_Cli_Json_parseNumber
         },
         _ => rt::lean_internal_panic_unreachable(),
     }
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__6_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    let mut x_2: Obj = rt::lean_box(0);
+    x_1 = l_Ritsuryo_Cli_Json_parseNumber___closed__5();
+    rt::check_pending_panic();
+    __frame.transfer(x_1);
+    x_2 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+    rt::lean_ctor_set(x_2, 0, x_1);
+    __frame.own(x_2, 1);
+    __frame.transfer(x_2);
+    return x_2;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__6() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l_Ritsuryo_Cli_Json_parseNumber___closed__6_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__5_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    x_1 = rt::lean_mk_string_unchecked("invalid number", 14, 14);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    return x_1;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__5() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l_Ritsuryo_Cli_Json_parseNumber___closed__5_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__7_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    let mut x_2: Obj = rt::lean_box(0);
+    x_1 = l_Ritsuryo_Cli_Json_parseNumber___closed__7___boxed__const__1();
+    rt::check_pending_panic();
+    __frame.transfer(x_1);
+    x_2 = rt::lean_alloc_ctor(1, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+    rt::lean_ctor_set(x_2, 0, x_1);
+    __frame.own(x_2, 1);
+    __frame.transfer(x_2);
+    return x_2;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__7() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l_Ritsuryo_Cli_Json_parseNumber___closed__7_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__7___boxed__const__1_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: u32 = 0;
+    let mut x_2: Obj = rt::lean_box(0);
+    x_1 = 45u32;
+    x_2 = rt::lean_box_uint32(x_1);
+    __frame.own(x_2, 1);
+    __frame.transfer(x_2);
+    return x_2;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l_Ritsuryo_Cli_Json_parseNumber___closed__7___boxed__const__1() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l_Ritsuryo_Cli_Json_parseNumber___closed__7___boxed__const__1_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
 }
 
 #[allow(
@@ -135398,98 +136215,99 @@ pub(crate) unsafe fn l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseStr
     let mut x_24: u32 = 0;
     let mut x_25: u32 = 0;
     let mut x_26: u8 = 0;
-    let mut x_27: Obj = rt::lean_box(0);
+    let mut x_27: u32 = 0;
     let mut x_28: Obj = rt::lean_box(0);
-    let mut x_30: Obj = rt::lean_box(0);
-    let mut x_31: u8 = 0;
-    let mut x_33: Obj = rt::lean_box(0);
+    let mut x_29: Obj = rt::lean_box(0);
+    let mut x_30: u8 = 0;
+    let mut x_31: Obj = rt::lean_box(0);
+    let mut x_32: Obj = rt::lean_box(0);
     let mut x_34: Obj = rt::lean_box(0);
     let mut x_35: u8 = 0;
-    let mut x_36: Obj = rt::lean_box(0);
     let mut x_37: Obj = rt::lean_box(0);
-    let mut x_38: u32 = 0;
-    let mut x_39: Obj = rt::lean_box(0);
+    let mut x_38: Obj = rt::lean_box(0);
+    let mut x_39: u8 = 0;
     let mut x_40: Obj = rt::lean_box(0);
     let mut x_41: Obj = rt::lean_box(0);
-    let mut x_42: Obj = rt::lean_box(0);
+    let mut x_42: u32 = 0;
+    let mut x_43: Obj = rt::lean_box(0);
     let mut x_44: Obj = rt::lean_box(0);
-    let mut x_45: u8 = 0;
+    let mut x_45: Obj = rt::lean_box(0);
+    let mut x_46: Obj = rt::lean_box(0);
     let mut x_47: Obj = rt::lean_box(0);
-    let mut x_48: Obj = rt::lean_box(0);
-    let mut x_49: u8 = 0;
-    let mut x_50: Obj = rt::lean_box(0);
-    let mut x_51: Obj = rt::lean_box(0);
+    let mut x_49: Obj = rt::lean_box(0);
+    let mut x_50: u8 = 0;
     let mut x_52: Obj = rt::lean_box(0);
     let mut x_53: Obj = rt::lean_box(0);
+    let mut x_54: u8 = 0;
     let mut x_55: Obj = rt::lean_box(0);
-    let mut x_56: u8 = 0;
+    let mut x_56: Obj = rt::lean_box(0);
+    let mut x_57: Obj = rt::lean_box(0);
     let mut x_58: Obj = rt::lean_box(0);
-    let mut x_59: Obj = rt::lean_box(0);
-    let mut x_60: u8 = 0;
-    let mut x_61: Obj = rt::lean_box(0);
-    let mut x_62: Obj = rt::lean_box(0);
+    let mut x_60: Obj = rt::lean_box(0);
+    let mut x_61: u8 = 0;
     let mut x_63: Obj = rt::lean_box(0);
     let mut x_64: Obj = rt::lean_box(0);
-    let mut x_65: u32 = 0;
-    let mut x_66: u8 = 0;
-    let mut x_67: u32 = 0;
-    let mut x_68: u8 = 0;
-    let mut x_69: u32 = 0;
+    let mut x_65: u8 = 0;
+    let mut x_66: Obj = rt::lean_box(0);
+    let mut x_67: Obj = rt::lean_box(0);
+    let mut x_68: Obj = rt::lean_box(0);
+    let mut x_69: Obj = rt::lean_box(0);
     let mut x_70: u32 = 0;
     let mut x_71: u8 = 0;
     let mut x_72: u32 = 0;
-    let mut x_73: u32 = 0;
-    let mut x_74: u8 = 0;
+    let mut x_73: u8 = 0;
+    let mut x_74: u32 = 0;
     let mut x_75: u32 = 0;
-    let mut x_76: u32 = 0;
-    let mut x_77: u8 = 0;
+    let mut x_76: u8 = 0;
+    let mut x_77: u32 = 0;
     let mut x_78: u32 = 0;
-    let mut x_79: u32 = 0;
-    let mut x_80: u8 = 0;
+    let mut x_79: u8 = 0;
+    let mut x_80: u32 = 0;
     let mut x_81: u32 = 0;
-    let mut x_82: u32 = 0;
-    let mut x_83: u8 = 0;
+    let mut x_82: u8 = 0;
+    let mut x_83: u32 = 0;
     let mut x_84: u32 = 0;
-    let mut x_85: u32 = 0;
-    let mut x_86: u8 = 0;
+    let mut x_85: u8 = 0;
+    let mut x_86: u32 = 0;
     let mut x_87: u32 = 0;
-    let mut x_88: u32 = 0;
-    let mut x_89: u8 = 0;
-    let mut x_90: Obj = rt::lean_box(0);
-    let mut x_91: Obj = rt::lean_box(0);
-    let mut x_93: Obj = rt::lean_box(0);
+    let mut x_88: u8 = 0;
+    let mut x_89: u32 = 0;
+    let mut x_90: u32 = 0;
+    let mut x_91: u8 = 0;
+    let mut x_92: u32 = 0;
+    let mut x_93: u32 = 0;
     let mut x_94: u8 = 0;
+    let mut x_95: Obj = rt::lean_box(0);
     let mut x_96: Obj = rt::lean_box(0);
-    let mut x_97: Obj = rt::lean_box(0);
-    let mut x_98: u8 = 0;
-    let mut x_99: Obj = rt::lean_box(0);
-    let mut x_100: Obj = rt::lean_box(0);
+    let mut x_98: Obj = rt::lean_box(0);
+    let mut x_99: u8 = 0;
     let mut x_101: Obj = rt::lean_box(0);
     let mut x_102: Obj = rt::lean_box(0);
+    let mut x_103: u8 = 0;
     let mut x_104: Obj = rt::lean_box(0);
-    let mut x_105: u8 = 0;
+    let mut x_105: Obj = rt::lean_box(0);
+    let mut x_106: Obj = rt::lean_box(0);
     let mut x_107: Obj = rt::lean_box(0);
-    let mut x_108: Obj = rt::lean_box(0);
-    let mut x_109: u8 = 0;
-    let mut x_110: Obj = rt::lean_box(0);
-    let mut x_111: Obj = rt::lean_box(0);
+    let mut x_109: Obj = rt::lean_box(0);
+    let mut x_110: u8 = 0;
     let mut x_112: Obj = rt::lean_box(0);
-    let mut x_114: u32 = 0;
+    let mut x_113: Obj = rt::lean_box(0);
+    let mut x_114: u8 = 0;
     let mut x_115: Obj = rt::lean_box(0);
     let mut x_116: Obj = rt::lean_box(0);
     let mut x_117: Obj = rt::lean_box(0);
-    let mut x_118: u8 = 0;
-    let mut x_119: Obj = rt::lean_box(0);
-    let mut x_120: u8 = 0;
+    let mut x_119: u32 = 0;
+    let mut x_120: Obj = rt::lean_box(0);
     let mut x_121: Obj = rt::lean_box(0);
-    let mut x_122: Obj = rt::lean_box(0);
-    let mut x_124: Obj = rt::lean_box(0);
-    let mut x_125: u8 = 0;
+    let mut x_123: Obj = rt::lean_box(0);
+    let mut x_124: u8 = 0;
+    let mut x_125: Obj = rt::lean_box(0);
+    let mut x_126: u8 = 0;
     let mut x_127: Obj = rt::lean_box(0);
     let mut x_128: Obj = rt::lean_box(0);
     let mut x_129: u8 = 0;
     let mut x_130: Obj = rt::lean_box(0);
-    let mut x_131: Obj = rt::lean_box(0);
+    let mut x_131: u8 = 0;
     let mut x_132: Obj = rt::lean_box(0);
     let mut x_133: Obj = rt::lean_box(0);
     let mut x_135: Obj = rt::lean_box(0);
@@ -135509,132 +136327,141 @@ pub(crate) unsafe fn l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseStr
     let mut x_152: Obj = rt::lean_box(0);
     let mut x_153: Obj = rt::lean_box(0);
     let mut x_154: Obj = rt::lean_box(0);
-    let mut x_155: u8 = 0;
-    let mut x_156: Obj = rt::lean_box(0);
-    let mut x_157: u8 = 0;
-    let mut x_158: Obj = rt::lean_box(0);
-    let mut x_159: Obj = rt::lean_box(0);
+    let mut x_155: Obj = rt::lean_box(0);
+    let mut x_157: Obj = rt::lean_box(0);
+    let mut x_158: u8 = 0;
     let mut x_160: Obj = rt::lean_box(0);
     let mut x_161: Obj = rt::lean_box(0);
-    let mut x_162: Obj = rt::lean_box(0);
+    let mut x_162: u8 = 0;
     let mut x_163: Obj = rt::lean_box(0);
     let mut x_164: Obj = rt::lean_box(0);
-    let mut x_165: u32 = 0;
-    let mut x_166: Obj = rt::lean_box(0);
+    let mut x_165: Obj = rt::lean_box(0);
+    let mut x_166: u8 = 0;
     let mut x_167: Obj = rt::lean_box(0);
-    let mut x_168: Obj = rt::lean_box(0);
+    let mut x_168: u8 = 0;
     let mut x_169: Obj = rt::lean_box(0);
+    let mut x_170: Obj = rt::lean_box(0);
     let mut x_171: Obj = rt::lean_box(0);
-    let mut x_172: u8 = 0;
+    let mut x_172: Obj = rt::lean_box(0);
+    let mut x_173: Obj = rt::lean_box(0);
     let mut x_174: Obj = rt::lean_box(0);
     let mut x_175: Obj = rt::lean_box(0);
-    let mut x_176: u8 = 0;
+    let mut x_176: u32 = 0;
     let mut x_177: Obj = rt::lean_box(0);
     let mut x_178: Obj = rt::lean_box(0);
-    let mut x_179: u32 = 0;
+    let mut x_179: Obj = rt::lean_box(0);
     let mut x_180: Obj = rt::lean_box(0);
-    let mut x_181: Obj = rt::lean_box(0);
     let mut x_182: Obj = rt::lean_box(0);
-    let mut x_183: Obj = rt::lean_box(0);
+    let mut x_183: u8 = 0;
     let mut x_185: Obj = rt::lean_box(0);
-    let mut x_186: u8 = 0;
+    let mut x_186: Obj = rt::lean_box(0);
+    let mut x_187: u8 = 0;
     let mut x_188: Obj = rt::lean_box(0);
     let mut x_189: Obj = rt::lean_box(0);
-    let mut x_190: u8 = 0;
+    let mut x_190: u32 = 0;
     let mut x_191: Obj = rt::lean_box(0);
     let mut x_192: Obj = rt::lean_box(0);
-    let mut x_193: u32 = 0;
+    let mut x_193: Obj = rt::lean_box(0);
     let mut x_194: Obj = rt::lean_box(0);
-    let mut x_195: Obj = rt::lean_box(0);
     let mut x_196: Obj = rt::lean_box(0);
-    let mut x_197: Obj = rt::lean_box(0);
+    let mut x_197: u8 = 0;
     let mut x_199: Obj = rt::lean_box(0);
-    let mut x_200: u8 = 0;
+    let mut x_200: Obj = rt::lean_box(0);
+    let mut x_201: u8 = 0;
     let mut x_202: Obj = rt::lean_box(0);
     let mut x_203: Obj = rt::lean_box(0);
-    let mut x_204: u8 = 0;
+    let mut x_204: u32 = 0;
     let mut x_205: Obj = rt::lean_box(0);
     let mut x_206: Obj = rt::lean_box(0);
-    let mut x_207: u32 = 0;
+    let mut x_207: Obj = rt::lean_box(0);
     let mut x_208: Obj = rt::lean_box(0);
-    let mut x_209: Obj = rt::lean_box(0);
     let mut x_210: Obj = rt::lean_box(0);
-    let mut x_211: Obj = rt::lean_box(0);
+    let mut x_211: u8 = 0;
     let mut x_213: Obj = rt::lean_box(0);
-    let mut x_214: u8 = 0;
+    let mut x_214: Obj = rt::lean_box(0);
+    let mut x_215: u8 = 0;
     let mut x_216: Obj = rt::lean_box(0);
     let mut x_217: Obj = rt::lean_box(0);
-    let mut x_218: u8 = 0;
+    let mut x_218: u32 = 0;
     let mut x_219: Obj = rt::lean_box(0);
     let mut x_220: Obj = rt::lean_box(0);
-    let mut x_221: u32 = 0;
+    let mut x_221: Obj = rt::lean_box(0);
     let mut x_222: Obj = rt::lean_box(0);
-    let mut x_223: Obj = rt::lean_box(0);
     let mut x_224: Obj = rt::lean_box(0);
-    let mut x_225: Obj = rt::lean_box(0);
+    let mut x_225: u8 = 0;
     let mut x_227: Obj = rt::lean_box(0);
-    let mut x_228: u8 = 0;
+    let mut x_228: Obj = rt::lean_box(0);
+    let mut x_229: u8 = 0;
     let mut x_230: Obj = rt::lean_box(0);
     let mut x_231: Obj = rt::lean_box(0);
-    let mut x_232: u8 = 0;
+    let mut x_232: u32 = 0;
     let mut x_233: Obj = rt::lean_box(0);
     let mut x_234: Obj = rt::lean_box(0);
-    let mut x_235: u32 = 0;
+    let mut x_235: Obj = rt::lean_box(0);
     let mut x_236: Obj = rt::lean_box(0);
-    let mut x_237: Obj = rt::lean_box(0);
     let mut x_238: Obj = rt::lean_box(0);
-    let mut x_239: Obj = rt::lean_box(0);
+    let mut x_239: u8 = 0;
     let mut x_241: Obj = rt::lean_box(0);
-    let mut x_242: u8 = 0;
+    let mut x_242: Obj = rt::lean_box(0);
+    let mut x_243: u8 = 0;
     let mut x_244: Obj = rt::lean_box(0);
     let mut x_245: Obj = rt::lean_box(0);
-    let mut x_246: u8 = 0;
+    let mut x_246: u32 = 0;
     let mut x_247: Obj = rt::lean_box(0);
     let mut x_248: Obj = rt::lean_box(0);
     let mut x_249: Obj = rt::lean_box(0);
     let mut x_250: Obj = rt::lean_box(0);
-    let mut x_251: Obj = rt::lean_box(0);
     let mut x_252: Obj = rt::lean_box(0);
-    let mut x_254: Obj = rt::lean_box(0);
-    let mut x_255: u8 = 0;
-    let mut x_257: Obj = rt::lean_box(0);
+    let mut x_253: u8 = 0;
+    let mut x_255: Obj = rt::lean_box(0);
+    let mut x_256: Obj = rt::lean_box(0);
+    let mut x_257: u8 = 0;
     let mut x_258: Obj = rt::lean_box(0);
-    let mut x_259: u8 = 0;
+    let mut x_259: Obj = rt::lean_box(0);
     let mut x_260: Obj = rt::lean_box(0);
     let mut x_261: Obj = rt::lean_box(0);
     let mut x_262: Obj = rt::lean_box(0);
     let mut x_263: Obj = rt::lean_box(0);
-    let mut x_264: Obj = rt::lean_box(0);
     let mut x_265: Obj = rt::lean_box(0);
-    let mut x_267: Obj = rt::lean_box(0);
-    let mut x_268: u8 = 0;
-    let mut x_270: Obj = rt::lean_box(0);
+    let mut x_266: u8 = 0;
+    let mut x_268: Obj = rt::lean_box(0);
+    let mut x_269: Obj = rt::lean_box(0);
+    let mut x_270: u8 = 0;
     let mut x_271: Obj = rt::lean_box(0);
-    let mut x_272: u8 = 0;
+    let mut x_272: Obj = rt::lean_box(0);
     let mut x_273: Obj = rt::lean_box(0);
     let mut x_274: Obj = rt::lean_box(0);
     let mut x_275: Obj = rt::lean_box(0);
     let mut x_276: Obj = rt::lean_box(0);
-    let mut x_277: Obj = rt::lean_box(0);
     let mut x_278: Obj = rt::lean_box(0);
-    let mut x_280: Obj = rt::lean_box(0);
-    let mut x_281: u8 = 0;
-    let mut x_283: Obj = rt::lean_box(0);
+    let mut x_279: u8 = 0;
+    let mut x_281: Obj = rt::lean_box(0);
+    let mut x_282: Obj = rt::lean_box(0);
+    let mut x_283: u8 = 0;
     let mut x_284: Obj = rt::lean_box(0);
-    let mut x_285: u8 = 0;
+    let mut x_285: Obj = rt::lean_box(0);
     let mut x_286: Obj = rt::lean_box(0);
+    let mut x_287: Obj = rt::lean_box(0);
     let mut x_288: Obj = rt::lean_box(0);
-    let mut x_289: u8 = 0;
-    let mut x_290: Obj = rt::lean_box(0);
-    let mut x_292: Obj = rt::lean_box(0);
-    let mut x_293: u8 = 0;
+    let mut x_289: Obj = rt::lean_box(0);
+    let mut x_291: Obj = rt::lean_box(0);
+    let mut x_292: u8 = 0;
+    let mut x_294: Obj = rt::lean_box(0);
     let mut x_295: Obj = rt::lean_box(0);
+    let mut x_296: u8 = 0;
     let mut x_297: Obj = rt::lean_box(0);
-    let mut x_298: Obj = rt::lean_box(0);
     let mut x_299: Obj = rt::lean_box(0);
     let mut x_300: u8 = 0;
     let mut x_301: Obj = rt::lean_box(0);
-    let mut x_302: u8 = 0;
+    let mut x_303: Obj = rt::lean_box(0);
+    let mut x_304: u8 = 0;
+    let mut x_306: Obj = rt::lean_box(0);
+    let mut x_308: Obj = rt::lean_box(0);
+    let mut x_309: Obj = rt::lean_box(0);
+    let mut x_310: Obj = rt::lean_box(0);
+    let mut x_311: u8 = 0;
+    let mut x_312: Obj = rt::lean_box(0);
+    let mut x_313: u8 = 0;
     let mut __blk: u32 = 0;
     'body: loop {
         match __blk {
@@ -135720,43 +136547,74 @@ pub(crate) unsafe fn l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseStr
                                         rt::check_pending_panic();
                                         match x_26 as u32 {
                                             0 => {
-                                                __frame.transfer(x_19);
-                                                x_27 = l_Ritsuryo_Cli_Json_advance(x_19);
-                                                __frame.own(x_27, 1);
+                                                x_27 = rt::lean_unbox_uint32(x_20);
+                                                x_28 = rt::lean_uint32_to_nat(x_27);
+                                                __frame.own(x_28, 1);
                                                 rt::check_pending_panic();
-                                                match rt::lean_obj_tag(x_27) {
+                                                x_29 = rt::lean_unsigned_to_nat(32u32);
+                                                __frame.own(x_29, 1);
+                                                x_30 = rt::lean_nat_dec_lt(x_28, x_29);
+                                                rt::check_pending_panic();
+                                                __frame.transfer(x_28);
+                                                rt::lean_dec(x_28);
+                                                match x_30 as u32 {
                                                     0 => {
-                                                        __frame.transfer(x_20);
-                                                        rt::lean_dec(x_20);
-                                                        __frame.transfer(x_1);
-                                                        rt::lean_dec_ref(x_1);
-                                                        x_28 = rt::lean_ctor_get(x_27, 0);
-                                                        x_35 = (rt::spec_panics_enabled()
-                                                            || !rt::lean_is_exclusive(x_27))
-                                                            as u8;
-                                                        match x_35 as u32 {
+                                                        __frame.transfer(x_19);
+                                                        x_31 = l_Ritsuryo_Cli_Json_advance(x_19);
+                                                        __frame.own(x_31, 1);
+                                                        rt::check_pending_panic();
+                                                        match rt::lean_obj_tag(x_31) {
                                                             0 => {
-                                                                {
-                                                                    let t_0 = x_27;
-                                                                    let t_1 = x_35;
-                                                                    x_30 = t_0;
-                                                                    x_31 = t_1;
-                                                                }
-                                                                __blk = 5;
-                                                                continue 'body;
+                                                                __frame.transfer(x_20);
+                                                                rt::lean_dec(x_20);
+                                                                __frame.transfer(x_1);
+                                                                rt::lean_dec_ref(x_1);
+                                                                x_32 = rt::lean_ctor_get(x_31, 0);
+                                                                x_39 = (rt::spec_panics_enabled()
+                                                                    || !rt::lean_is_exclusive(x_31))
+                                                                    as u8;
+                                                                match x_39 as u32 {
+0 => {
+{ let t_0 = x_31; let t_1 = x_39; x_34 = t_0; x_35 = t_1; }
+__blk = 5; continue 'body;
+}
+1 => {
+rt::lean_inc(x_32);
+__frame.own(x_32, 1);
+__frame.transfer(x_31);
+rt::lean_dec(x_31);
+{ let t_0 = rt::lean_box(0); let t_1 = x_39; x_34 = t_0; x_35 = t_1; }
+__blk = 5; continue 'body;
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
                                                             }
                                                             1 => {
-                                                                rt::lean_inc(x_28);
-                                                                __frame.own(x_28, 1);
-                                                                __frame.transfer(x_27);
-                                                                rt::lean_dec(x_27);
+                                                                x_40 = rt::lean_ctor_get(x_31, 0);
+                                                                rt::lean_inc(x_40);
+                                                                __frame.own(x_40, 1);
+                                                                __frame.transfer(x_31);
+                                                                rt::lean_dec_ref(x_31);
+                                                                x_41 = rt::lean_ctor_get(x_40, 1);
+                                                                rt::lean_inc(x_41);
+                                                                __frame.own(x_41, 1);
+                                                                __frame.transfer(x_40);
+                                                                rt::lean_dec(x_40);
+                                                                x_42 = rt::lean_unbox_uint32(x_20);
+                                                                __frame.transfer(x_20);
+                                                                rt::lean_dec(x_20);
+                                                                __frame.transfer(x_1);
+                                                                x_43 =
+                                                                    rt::lean_string_push(x_1, x_42);
+                                                                __frame.own(x_43, 1);
+                                                                rt::check_pending_panic();
                                                                 {
-                                                                    let t_0 = rt::lean_box(0);
-                                                                    let t_1 = x_35;
-                                                                    x_30 = t_0;
-                                                                    x_31 = t_1;
+                                                                    let t_0 = x_43;
+                                                                    let t_1 = x_41;
+                                                                    x_1 = t_0;
+                                                                    x_2 = t_1;
                                                                 }
-                                                                __blk = 5;
+                                                                __blk = 0;
                                                                 continue 'body;
                                                             }
                                                             _ => {
@@ -135766,31 +136624,16 @@ pub(crate) unsafe fn l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseStr
                                                         }
                                                     }
                                                     1 => {
-                                                        x_36 = rt::lean_ctor_get(x_27, 0);
-                                                        rt::lean_inc(x_36);
-                                                        __frame.own(x_36, 1);
-                                                        __frame.transfer(x_27);
-                                                        rt::lean_dec_ref(x_27);
-                                                        x_37 = rt::lean_ctor_get(x_36, 1);
-                                                        rt::lean_inc(x_37);
-                                                        __frame.own(x_37, 1);
-                                                        __frame.transfer(x_36);
-                                                        rt::lean_dec(x_36);
-                                                        x_38 = rt::lean_unbox_uint32(x_20);
                                                         __frame.transfer(x_20);
                                                         rt::lean_dec(x_20);
+                                                        __frame.transfer(x_19);
+                                                        rt::lean_dec(x_19);
                                                         __frame.transfer(x_1);
-                                                        x_39 = rt::lean_string_push(x_1, x_38);
-                                                        __frame.own(x_39, 1);
+                                                        rt::lean_dec_ref(x_1);
+                                                        x_45 = l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseString_loop___closed__7();
                                                         rt::check_pending_panic();
-                                                        {
-                                                            let t_0 = x_39;
-                                                            let t_1 = x_37;
-                                                            x_1 = t_0;
-                                                            x_2 = t_1;
-                                                        }
-                                                        __blk = 0;
-                                                        continue 'body;
+                                                        __frame.transfer(x_45);
+                                                        return x_45;
                                                     }
                                                     _ => rt::lean_internal_panic_unreachable(),
                                                 }
@@ -135799,38 +136642,38 @@ pub(crate) unsafe fn l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseStr
                                                 __frame.transfer(x_20);
                                                 rt::lean_dec(x_20);
                                                 __frame.transfer(x_19);
-                                                x_41 = l_Ritsuryo_Cli_Json_advance(x_19);
-                                                __frame.own(x_41, 1);
+                                                x_46 = l_Ritsuryo_Cli_Json_advance(x_19);
+                                                __frame.own(x_46, 1);
                                                 rt::check_pending_panic();
-                                                match rt::lean_obj_tag(x_41) {
+                                                match rt::lean_obj_tag(x_46) {
                                                     0 => {
                                                         __frame.transfer(x_1);
                                                         rt::lean_dec_ref(x_1);
-                                                        x_42 = rt::lean_ctor_get(x_41, 0);
-                                                        x_49 = (rt::spec_panics_enabled()
-                                                            || !rt::lean_is_exclusive(x_41))
+                                                        x_47 = rt::lean_ctor_get(x_46, 0);
+                                                        x_54 = (rt::spec_panics_enabled()
+                                                            || !rt::lean_is_exclusive(x_46))
                                                             as u8;
-                                                        match x_49 as u32 {
+                                                        match x_54 as u32 {
                                                             0 => {
                                                                 {
-                                                                    let t_0 = x_41;
-                                                                    let t_1 = x_49;
-                                                                    x_44 = t_0;
-                                                                    x_45 = t_1;
+                                                                    let t_0 = x_46;
+                                                                    let t_1 = x_54;
+                                                                    x_49 = t_0;
+                                                                    x_50 = t_1;
                                                                 }
                                                                 __blk = 7;
                                                                 continue 'body;
                                                             }
                                                             1 => {
-                                                                rt::lean_inc(x_42);
-                                                                __frame.own(x_42, 1);
-                                                                __frame.transfer(x_41);
-                                                                rt::lean_dec(x_41);
+                                                                rt::lean_inc(x_47);
+                                                                __frame.own(x_47, 1);
+                                                                __frame.transfer(x_46);
+                                                                rt::lean_dec(x_46);
                                                                 {
                                                                     let t_0 = rt::lean_box(0);
-                                                                    let t_1 = x_49;
-                                                                    x_44 = t_0;
-                                                                    x_45 = t_1;
+                                                                    let t_1 = x_54;
+                                                                    x_49 = t_0;
+                                                                    x_50 = t_1;
                                                                 }
                                                                 __blk = 7;
                                                                 continue 'body;
@@ -135842,281 +136685,242 @@ pub(crate) unsafe fn l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseStr
                                                         }
                                                     }
                                                     1 => {
-                                                        x_50 = rt::lean_ctor_get(x_41, 0);
-                                                        rt::lean_inc(x_50);
-                                                        __frame.own(x_50, 1);
-                                                        __frame.transfer(x_41);
-                                                        rt::lean_dec_ref(x_41);
-                                                        x_51 = rt::lean_ctor_get(x_50, 1);
-                                                        rt::lean_inc(x_51);
-                                                        __frame.own(x_51, 1);
-                                                        __frame.transfer(x_50);
-                                                        rt::lean_dec(x_50);
-                                                        __frame.transfer(x_51);
-                                                        x_52 = l_Ritsuryo_Cli_Json_peek_x3f(x_51);
-                                                        __frame.own(x_52, 1);
+                                                        x_55 = rt::lean_ctor_get(x_46, 0);
+                                                        rt::lean_inc(x_55);
+                                                        __frame.own(x_55, 1);
+                                                        __frame.transfer(x_46);
+                                                        rt::lean_dec_ref(x_46);
+                                                        x_56 = rt::lean_ctor_get(x_55, 1);
+                                                        rt::lean_inc(x_56);
+                                                        __frame.own(x_56, 1);
+                                                        __frame.transfer(x_55);
+                                                        rt::lean_dec(x_55);
+                                                        __frame.transfer(x_56);
+                                                        x_57 = l_Ritsuryo_Cli_Json_peek_x3f(x_56);
+                                                        __frame.own(x_57, 1);
                                                         rt::check_pending_panic();
-                                                        match rt::lean_obj_tag(x_52) {
+                                                        match rt::lean_obj_tag(x_57) {
                                                             0 => {
                                                                 __frame.transfer(x_1);
                                                                 rt::lean_dec_ref(x_1);
-                                                                x_53 = rt::lean_ctor_get(x_52, 0);
-                                                                x_60 = (rt::spec_panics_enabled()
-                                                                    || !rt::lean_is_exclusive(x_52))
+                                                                x_58 = rt::lean_ctor_get(x_57, 0);
+                                                                x_65 = (rt::spec_panics_enabled()
+                                                                    || !rt::lean_is_exclusive(x_57))
                                                                     as u8;
-                                                                match x_60 as u32 {
+                                                                match x_65 as u32 {
 0 => {
-{ let t_0 = x_52; let t_1 = x_60; x_55 = t_0; x_56 = t_1; }
+{ let t_0 = x_57; let t_1 = x_65; x_60 = t_0; x_61 = t_1; }
 __blk = 9; continue 'body;
 }
 1 => {
-rt::lean_inc(x_53);
-__frame.own(x_53, 1);
-__frame.transfer(x_52);
-rt::lean_dec(x_52);
-{ let t_0 = rt::lean_box(0); let t_1 = x_60; x_55 = t_0; x_56 = t_1; }
+rt::lean_inc(x_58);
+__frame.own(x_58, 1);
+__frame.transfer(x_57);
+rt::lean_dec(x_57);
+{ let t_0 = rt::lean_box(0); let t_1 = x_65; x_60 = t_0; x_61 = t_1; }
 __blk = 9; continue 'body;
 }
 _ => rt::lean_internal_panic_unreachable(),
 }
                                                             }
                                                             1 => {
-                                                                x_61 = rt::lean_ctor_get(x_52, 0);
-                                                                rt::lean_inc(x_61);
-                                                                __frame.own(x_61, 1);
-                                                                __frame.transfer(x_52);
-                                                                rt::lean_dec_ref(x_52);
-                                                                x_62 = rt::lean_ctor_get(x_61, 0);
-                                                                rt::lean_inc(x_62);
-                                                                __frame.own(x_62, 1);
-                                                                match rt::lean_obj_tag(x_62) {
+                                                                x_66 = rt::lean_ctor_get(x_57, 0);
+                                                                rt::lean_inc(x_66);
+                                                                __frame.own(x_66, 1);
+                                                                __frame.transfer(x_57);
+                                                                rt::lean_dec_ref(x_57);
+                                                                x_67 = rt::lean_ctor_get(x_66, 0);
+                                                                rt::lean_inc(x_67);
+                                                                __frame.own(x_67, 1);
+                                                                match rt::lean_obj_tag(x_67) {
                                                                     1 => {
-                                                                        x_63 = rt::lean_ctor_get(
-                                                                            x_61, 1,
+                                                                        x_68 = rt::lean_ctor_get(
+                                                                            x_66, 1,
                                                                         );
-                                                                        rt::lean_inc(x_63);
-                                                                        __frame.own(x_63, 1);
-                                                                        __frame.transfer(x_61);
-                                                                        rt::lean_dec(x_61);
-                                                                        x_64 = rt::lean_ctor_get(
-                                                                            x_62, 0,
+                                                                        rt::lean_inc(x_68);
+                                                                        __frame.own(x_68, 1);
+                                                                        __frame.transfer(x_66);
+                                                                        rt::lean_dec(x_66);
+                                                                        x_69 = rt::lean_ctor_get(
+                                                                            x_67, 0,
                                                                         );
-                                                                        rt::lean_inc(x_64);
-                                                                        __frame.own(x_64, 1);
-                                                                        __frame.transfer(x_62);
-                                                                        rt::lean_dec_ref(x_62);
-                                                                        x_65 =
+                                                                        rt::lean_inc(x_69);
+                                                                        __frame.own(x_69, 1);
+                                                                        __frame.transfer(x_67);
+                                                                        rt::lean_dec_ref(x_67);
+                                                                        x_70 =
                                                                             rt::lean_unbox_uint32(
-                                                                                x_64,
+                                                                                x_69,
                                                                             );
-                                                                        x_66 =
+                                                                        x_71 =
                                                                             rt::lean_uint32_dec_eq(
-                                                                                x_65, x_21,
+                                                                                x_70, x_21,
                                                                             );
                                                                         rt::check_pending_panic();
-                                                                        match x_66 as u32 {
+                                                                        match x_71 as u32 {
 0 => {
-x_67 = rt::lean_unbox_uint32(x_64);
-x_68 = rt::lean_uint32_dec_eq(x_67, x_24);
+x_72 = rt::lean_unbox_uint32(x_69);
+x_73 = rt::lean_uint32_dec_eq(x_72, x_24);
 rt::check_pending_panic();
-match x_68 as u32 {
+match x_73 as u32 {
 0 => {
-x_69 = 47u32;
-x_70 = rt::lean_unbox_uint32(x_64);
-x_71 = rt::lean_uint32_dec_eq(x_70, x_69);
+x_74 = 47u32;
+x_75 = rt::lean_unbox_uint32(x_69);
+x_76 = rt::lean_uint32_dec_eq(x_75, x_74);
 rt::check_pending_panic();
-match x_71 as u32 {
+match x_76 as u32 {
 0 => {
-x_72 = 98u32;
-x_73 = rt::lean_unbox_uint32(x_64);
-x_74 = rt::lean_uint32_dec_eq(x_73, x_72);
+x_77 = 98u32;
+x_78 = rt::lean_unbox_uint32(x_69);
+x_79 = rt::lean_uint32_dec_eq(x_78, x_77);
 rt::check_pending_panic();
-match x_74 as u32 {
+match x_79 as u32 {
 0 => {
-x_75 = 102u32;
-x_76 = rt::lean_unbox_uint32(x_64);
-x_77 = rt::lean_uint32_dec_eq(x_76, x_75);
+x_80 = 102u32;
+x_81 = rt::lean_unbox_uint32(x_69);
+x_82 = rt::lean_uint32_dec_eq(x_81, x_80);
 rt::check_pending_panic();
-match x_77 as u32 {
+match x_82 as u32 {
 0 => {
-x_78 = 110u32;
-x_79 = rt::lean_unbox_uint32(x_64);
-x_80 = rt::lean_uint32_dec_eq(x_79, x_78);
+x_83 = 110u32;
+x_84 = rt::lean_unbox_uint32(x_69);
+x_85 = rt::lean_uint32_dec_eq(x_84, x_83);
 rt::check_pending_panic();
-match x_80 as u32 {
+match x_85 as u32 {
 0 => {
-x_81 = 114u32;
-x_82 = rt::lean_unbox_uint32(x_64);
-x_83 = rt::lean_uint32_dec_eq(x_82, x_81);
+x_86 = 114u32;
+x_87 = rt::lean_unbox_uint32(x_69);
+x_88 = rt::lean_uint32_dec_eq(x_87, x_86);
 rt::check_pending_panic();
-match x_83 as u32 {
+match x_88 as u32 {
 0 => {
-x_84 = 116u32;
-x_85 = rt::lean_unbox_uint32(x_64);
-x_86 = rt::lean_uint32_dec_eq(x_85, x_84);
+x_89 = 116u32;
+x_90 = rt::lean_unbox_uint32(x_69);
+x_91 = rt::lean_uint32_dec_eq(x_90, x_89);
 rt::check_pending_panic();
-match x_86 as u32 {
+match x_91 as u32 {
 0 => {
-x_87 = 117u32;
-x_88 = rt::lean_unbox_uint32(x_64);
-__frame.transfer(x_64);
-rt::lean_dec(x_64);
-x_89 = rt::lean_uint32_dec_eq(x_88, x_87);
+x_92 = 117u32;
+x_93 = rt::lean_unbox_uint32(x_69);
+__frame.transfer(x_69);
+rt::lean_dec(x_69);
+x_94 = rt::lean_uint32_dec_eq(x_93, x_92);
 rt::check_pending_panic();
-match x_89 as u32 {
+match x_94 as u32 {
 0 => {
-__frame.transfer(x_63);
-rt::lean_dec(x_63);
+__frame.transfer(x_68);
+rt::lean_dec(x_68);
 __frame.transfer(x_1);
 rt::lean_dec_ref(x_1);
 { }
 __blk = 2; continue 'body;
 }
 1 => {
-__frame.transfer(x_63);
-x_90 = l_Ritsuryo_Cli_Json_advance(x_63);
-__frame.own(x_90, 1);
+__frame.transfer(x_68);
+x_95 = l_Ritsuryo_Cli_Json_advance(x_68);
+__frame.own(x_95, 1);
 rt::check_pending_panic();
-match rt::lean_obj_tag(x_90) {
+match rt::lean_obj_tag(x_95) {
 0 => {
 __frame.transfer(x_1);
 rt::lean_dec_ref(x_1);
-x_91 = rt::lean_ctor_get(x_90, 0);
-x_98 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_90)) as u8;
-match x_98 as u32 {
+x_96 = rt::lean_ctor_get(x_95, 0);
+x_103 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_95)) as u8;
+match x_103 as u32 {
 0 => {
-{ let t_0 = x_90; let t_1 = x_98; x_93 = t_0; x_94 = t_1; }
+{ let t_0 = x_95; let t_1 = x_103; x_98 = t_0; x_99 = t_1; }
 __blk = 11; continue 'body;
 }
 1 => {
-rt::lean_inc(x_91);
-__frame.own(x_91, 1);
-__frame.transfer(x_90);
-rt::lean_dec(x_90);
-{ let t_0 = rt::lean_box(0); let t_1 = x_98; x_93 = t_0; x_94 = t_1; }
+rt::lean_inc(x_96);
+__frame.own(x_96, 1);
+__frame.transfer(x_95);
+rt::lean_dec(x_95);
+{ let t_0 = rt::lean_box(0); let t_1 = x_103; x_98 = t_0; x_99 = t_1; }
 __blk = 11; continue 'body;
 }
 _ => rt::lean_internal_panic_unreachable(),
 }
 }
 1 => {
-x_99 = rt::lean_ctor_get(x_90, 0);
-rt::lean_inc(x_99);
-__frame.own(x_99, 1);
-__frame.transfer(x_90);
-rt::lean_dec_ref(x_90);
-x_100 = rt::lean_ctor_get(x_99, 1);
-rt::lean_inc(x_100);
-__frame.own(x_100, 1);
-__frame.transfer(x_99);
-rt::lean_dec(x_99);
-__frame.transfer(x_100);
-x_101 = l_Ritsuryo_Cli_Json_hex4(x_100);
-__frame.own(x_101, 1);
+x_104 = rt::lean_ctor_get(x_95, 0);
+rt::lean_inc(x_104);
+__frame.own(x_104, 1);
+__frame.transfer(x_95);
+rt::lean_dec_ref(x_95);
+x_105 = rt::lean_ctor_get(x_104, 1);
+rt::lean_inc(x_105);
+__frame.own(x_105, 1);
+__frame.transfer(x_104);
+rt::lean_dec(x_104);
+__frame.transfer(x_105);
+x_106 = l_Ritsuryo_Cli_Json_hex4(x_105);
+__frame.own(x_106, 1);
 rt::check_pending_panic();
-match rt::lean_obj_tag(x_101) {
+match rt::lean_obj_tag(x_106) {
 0 => {
 __frame.transfer(x_1);
 rt::lean_dec_ref(x_1);
-x_102 = rt::lean_ctor_get(x_101, 0);
-x_109 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_101)) as u8;
-match x_109 as u32 {
+x_107 = rt::lean_ctor_get(x_106, 0);
+x_114 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_106)) as u8;
+match x_114 as u32 {
 0 => {
-{ let t_0 = x_101; let t_1 = x_109; x_104 = t_0; x_105 = t_1; }
+{ let t_0 = x_106; let t_1 = x_114; x_109 = t_0; x_110 = t_1; }
 __blk = 13; continue 'body;
 }
 1 => {
-rt::lean_inc(x_102);
-__frame.own(x_102, 1);
-__frame.transfer(x_101);
-rt::lean_dec(x_101);
-{ let t_0 = rt::lean_box(0); let t_1 = x_109; x_104 = t_0; x_105 = t_1; }
+rt::lean_inc(x_107);
+__frame.own(x_107, 1);
+__frame.transfer(x_106);
+rt::lean_dec(x_106);
+{ let t_0 = rt::lean_box(0); let t_1 = x_114; x_109 = t_0; x_110 = t_1; }
 __blk = 13; continue 'body;
 }
 _ => rt::lean_internal_panic_unreachable(),
 }
 }
 1 => {
-x_110 = rt::lean_ctor_get(x_101, 0);
-rt::lean_inc(x_110);
-__frame.own(x_110, 1);
-__frame.transfer(x_101);
-rt::lean_dec_ref(x_101);
-x_111 = rt::lean_ctor_get(x_110, 0);
-rt::lean_inc(x_111);
-__frame.own(x_111, 1);
-x_112 = rt::lean_ctor_get(x_110, 1);
-rt::lean_inc(x_112);
-__frame.own(x_112, 1);
-__frame.transfer(x_110);
-rt::lean_dec(x_110);
-x_117 = rt::lean_unsigned_to_nat(55296u32);
+x_115 = rt::lean_ctor_get(x_106, 0);
+rt::lean_inc(x_115);
+__frame.own(x_115, 1);
+__frame.transfer(x_106);
+rt::lean_dec_ref(x_106);
+x_116 = rt::lean_ctor_get(x_115, 0);
+rt::lean_inc(x_116);
+__frame.own(x_116, 1);
+x_117 = rt::lean_ctor_get(x_115, 1);
+rt::lean_inc(x_117);
 __frame.own(x_117, 1);
-x_118 = rt::lean_nat_dec_le(x_117, x_111);
+__frame.transfer(x_115);
+rt::lean_dec(x_115);
+x_128 = rt::lean_unsigned_to_nat(55296u32);
+__frame.own(x_128, 1);
+x_129 = rt::lean_nat_dec_le(x_128, x_116);
 rt::check_pending_panic();
-match x_118 as u32 {
-0 => {
-{ }
-__blk = 15; continue 'body;
-}
-1 => {
-x_119 = rt::lean_unsigned_to_nat(56320u32);
-__frame.own(x_119, 1);
-x_120 = rt::lean_nat_dec_lt(x_111, x_119);
-rt::check_pending_panic();
-match x_120 as u32 {
-0 => {
-{ }
-__blk = 15; continue 'body;
-}
-1 => {
-__frame.transfer(x_112);
-x_121 = l_Ritsuryo_Cli_Json_expect(x_24, x_112);
-__frame.own(x_121, 1);
-rt::check_pending_panic();
-match rt::lean_obj_tag(x_121) {
-0 => {
-__frame.transfer(x_111);
-rt::lean_dec(x_111);
-__frame.transfer(x_1);
-rt::lean_dec_ref(x_1);
-x_122 = rt::lean_ctor_get(x_121, 0);
-x_129 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_121)) as u8;
 match x_129 as u32 {
 0 => {
-{ let t_0 = x_121; let t_1 = x_129; x_124 = t_0; x_125 = t_1; }
+{ }
 __blk = 16; continue 'body;
 }
 1 => {
-rt::lean_inc(x_122);
-__frame.own(x_122, 1);
-__frame.transfer(x_121);
-rt::lean_dec(x_121);
-{ let t_0 = rt::lean_box(0); let t_1 = x_129; x_124 = t_0; x_125 = t_1; }
-__blk = 16; continue 'body;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-1 => {
-x_130 = rt::lean_ctor_get(x_121, 0);
-rt::lean_inc(x_130);
+x_130 = rt::lean_unsigned_to_nat(56320u32);
 __frame.own(x_130, 1);
-__frame.transfer(x_121);
-rt::lean_dec_ref(x_121);
-x_131 = rt::lean_ctor_get(x_130, 1);
-rt::lean_inc(x_131);
-__frame.own(x_131, 1);
-__frame.transfer(x_130);
-rt::lean_dec(x_130);
-__frame.transfer(x_131);
-x_132 = l_Ritsuryo_Cli_Json_expect(x_87, x_131);
+x_131 = rt::lean_nat_dec_lt(x_116, x_130);
+rt::check_pending_panic();
+match x_131 as u32 {
+0 => {
+{ }
+__blk = 16; continue 'body;
+}
+1 => {
+__frame.transfer(x_117);
+x_132 = l_Ritsuryo_Cli_Json_expect(x_24, x_117);
 __frame.own(x_132, 1);
 rt::check_pending_panic();
 match rt::lean_obj_tag(x_132) {
 0 => {
-__frame.transfer(x_111);
-rt::lean_dec(x_111);
+__frame.transfer(x_116);
+rt::lean_dec(x_116);
 __frame.transfer(x_1);
 rt::lean_dec_ref(x_1);
 x_133 = rt::lean_ctor_get(x_132, 0);
@@ -136124,7 +136928,7 @@ x_140 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_132)) as u8;
 match x_140 as u32 {
 0 => {
 { let t_0 = x_132; let t_1 = x_140; x_135 = t_0; x_136 = t_1; }
-__blk = 18; continue 'body;
+__blk = 17; continue 'body;
 }
 1 => {
 rt::lean_inc(x_133);
@@ -136132,7 +136936,7 @@ __frame.own(x_133, 1);
 __frame.transfer(x_132);
 rt::lean_dec(x_132);
 { let t_0 = rt::lean_box(0); let t_1 = x_140; x_135 = t_0; x_136 = t_1; }
-__blk = 18; continue 'body;
+__blk = 17; continue 'body;
 }
 _ => rt::lean_internal_panic_unreachable(),
 }
@@ -136149,13 +136953,13 @@ __frame.own(x_142, 1);
 __frame.transfer(x_141);
 rt::lean_dec(x_141);
 __frame.transfer(x_142);
-x_143 = l_Ritsuryo_Cli_Json_hex4(x_142);
+x_143 = l_Ritsuryo_Cli_Json_expect(x_92, x_142);
 __frame.own(x_143, 1);
 rt::check_pending_panic();
 match rt::lean_obj_tag(x_143) {
 0 => {
-__frame.transfer(x_111);
-rt::lean_dec(x_111);
+__frame.transfer(x_116);
+rt::lean_dec(x_116);
 __frame.transfer(x_1);
 rt::lean_dec_ref(x_1);
 x_144 = rt::lean_ctor_get(x_143, 0);
@@ -136163,7 +136967,7 @@ x_151 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_143)) as u8;
 match x_151 as u32 {
 0 => {
 { let t_0 = x_143; let t_1 = x_151; x_146 = t_0; x_147 = t_1; }
-__blk = 20; continue 'body;
+__blk = 19; continue 'body;
 }
 1 => {
 rt::lean_inc(x_144);
@@ -136171,7 +136975,7 @@ __frame.own(x_144, 1);
 __frame.transfer(x_143);
 rt::lean_dec(x_143);
 { let t_0 = rt::lean_box(0); let t_1 = x_151; x_146 = t_0; x_147 = t_1; }
-__blk = 20; continue 'body;
+__blk = 19; continue 'body;
 }
 _ => rt::lean_internal_panic_unreachable(),
 }
@@ -136182,382 +136986,367 @@ rt::lean_inc(x_152);
 __frame.own(x_152, 1);
 __frame.transfer(x_143);
 rt::lean_dec_ref(x_143);
-x_153 = rt::lean_ctor_get(x_152, 0);
+x_153 = rt::lean_ctor_get(x_152, 1);
 rt::lean_inc(x_153);
 __frame.own(x_153, 1);
-x_154 = rt::lean_ctor_get(x_152, 1);
-rt::lean_inc(x_154);
-__frame.own(x_154, 1);
 __frame.transfer(x_152);
 rt::lean_dec(x_152);
-x_155 = rt::lean_nat_dec_le(x_119, x_153);
-rt::check_pending_panic();
-match x_155 as u32 {
-0 => {
-__frame.transfer(x_154);
-rt::lean_dec(x_154);
 __frame.transfer(x_153);
-rt::lean_dec(x_153);
-__frame.transfer(x_111);
-rt::lean_dec(x_111);
+x_154 = l_Ritsuryo_Cli_Json_hex4(x_153);
+__frame.own(x_154, 1);
+rt::check_pending_panic();
+match rt::lean_obj_tag(x_154) {
+0 => {
+__frame.transfer(x_116);
+rt::lean_dec(x_116);
 __frame.transfer(x_1);
 rt::lean_dec_ref(x_1);
-{ }
-__blk = 1; continue 'body;
+x_155 = rt::lean_ctor_get(x_154, 0);
+x_162 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_154)) as u8;
+match x_162 as u32 {
+0 => {
+{ let t_0 = x_154; let t_1 = x_162; x_157 = t_0; x_158 = t_1; }
+__blk = 21; continue 'body;
 }
 1 => {
-x_156 = rt::lean_unsigned_to_nat(57344u32);
-__frame.own(x_156, 1);
-x_157 = rt::lean_nat_dec_lt(x_153, x_156);
-rt::check_pending_panic();
-match x_157 as u32 {
-0 => {
+rt::lean_inc(x_155);
+__frame.own(x_155, 1);
 __frame.transfer(x_154);
 rt::lean_dec(x_154);
-__frame.transfer(x_153);
-rt::lean_dec(x_153);
-__frame.transfer(x_111);
-rt::lean_dec(x_111);
-__frame.transfer(x_1);
-rt::lean_dec_ref(x_1);
-{ }
-__blk = 1; continue 'body;
+{ let t_0 = rt::lean_box(0); let t_1 = x_162; x_157 = t_0; x_158 = t_1; }
+__blk = 21; continue 'body;
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
 }
 1 => {
-x_158 = rt::lean_unsigned_to_nat(65536u32);
-__frame.own(x_158, 1);
-x_159 = rt::lean_nat_sub(x_111, x_117);
-__frame.own(x_159, 1);
-rt::check_pending_panic();
-__frame.transfer(x_111);
-rt::lean_dec(x_111);
-x_160 = rt::lean_unsigned_to_nat(1024u32);
-__frame.own(x_160, 1);
-x_161 = rt::lean_nat_mul(x_159, x_160);
-__frame.own(x_161, 1);
-rt::check_pending_panic();
-__frame.transfer(x_159);
-rt::lean_dec(x_159);
-x_162 = rt::lean_nat_add(x_158, x_161);
-__frame.own(x_162, 1);
-rt::check_pending_panic();
-__frame.transfer(x_161);
-rt::lean_dec(x_161);
-x_163 = rt::lean_nat_sub(x_153, x_119);
+x_163 = rt::lean_ctor_get(x_154, 0);
+rt::lean_inc(x_163);
 __frame.own(x_163, 1);
-rt::check_pending_panic();
-__frame.transfer(x_153);
-rt::lean_dec(x_153);
-x_164 = rt::lean_nat_add(x_162, x_163);
+__frame.transfer(x_154);
+rt::lean_dec_ref(x_154);
+x_164 = rt::lean_ctor_get(x_163, 0);
+rt::lean_inc(x_164);
 __frame.own(x_164, 1);
-rt::check_pending_panic();
+x_165 = rt::lean_ctor_get(x_163, 1);
+rt::lean_inc(x_165);
+__frame.own(x_165, 1);
 __frame.transfer(x_163);
 rt::lean_dec(x_163);
-__frame.transfer(x_162);
-rt::lean_dec(x_162);
-x_165 = l_Char_ofNat(x_164);
+x_166 = rt::lean_nat_dec_le(x_130, x_164);
+rt::check_pending_panic();
+match x_166 as u32 {
+0 => {
+__frame.transfer(x_165);
+rt::lean_dec(x_165);
+__frame.transfer(x_164);
+rt::lean_dec(x_164);
+__frame.transfer(x_116);
+rt::lean_dec(x_116);
+__frame.transfer(x_1);
+rt::lean_dec_ref(x_1);
+{ }
+__blk = 1; continue 'body;
+}
+1 => {
+x_167 = rt::lean_unsigned_to_nat(57344u32);
+__frame.own(x_167, 1);
+x_168 = rt::lean_nat_dec_lt(x_164, x_167);
+rt::check_pending_panic();
+match x_168 as u32 {
+0 => {
+__frame.transfer(x_165);
+rt::lean_dec(x_165);
+__frame.transfer(x_164);
+rt::lean_dec(x_164);
+__frame.transfer(x_116);
+rt::lean_dec(x_116);
+__frame.transfer(x_1);
+rt::lean_dec_ref(x_1);
+{ }
+__blk = 1; continue 'body;
+}
+1 => {
+x_169 = rt::lean_unsigned_to_nat(65536u32);
+__frame.own(x_169, 1);
+x_170 = rt::lean_nat_sub(x_116, x_128);
+__frame.own(x_170, 1);
+rt::check_pending_panic();
+__frame.transfer(x_116);
+rt::lean_dec(x_116);
+x_171 = rt::lean_unsigned_to_nat(1024u32);
+__frame.own(x_171, 1);
+x_172 = rt::lean_nat_mul(x_170, x_171);
+__frame.own(x_172, 1);
+rt::check_pending_panic();
+__frame.transfer(x_170);
+rt::lean_dec(x_170);
+x_173 = rt::lean_nat_add(x_169, x_172);
+__frame.own(x_173, 1);
+rt::check_pending_panic();
+__frame.transfer(x_172);
+rt::lean_dec(x_172);
+x_174 = rt::lean_nat_sub(x_164, x_130);
+__frame.own(x_174, 1);
 rt::check_pending_panic();
 __frame.transfer(x_164);
 rt::lean_dec(x_164);
-__frame.transfer(x_1);
-x_166 = rt::lean_string_push(x_1, x_165);
-__frame.own(x_166, 1);
+x_175 = rt::lean_nat_add(x_173, x_174);
+__frame.own(x_175, 1);
 rt::check_pending_panic();
-{ let t_0 = x_166; let t_1 = x_154; x_1 = t_0; x_2 = t_1; }
-__blk = 0; continue 'body;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-1 => {
-__frame.transfer(x_64);
-rt::lean_dec(x_64);
-__frame.transfer(x_63);
-x_168 = l_Ritsuryo_Cli_Json_advance(x_63);
-__frame.own(x_168, 1);
+__frame.transfer(x_174);
+rt::lean_dec(x_174);
+__frame.transfer(x_173);
+rt::lean_dec(x_173);
+x_176 = l_Char_ofNat(x_175);
 rt::check_pending_panic();
-match rt::lean_obj_tag(x_168) {
-0 => {
+__frame.transfer(x_175);
+rt::lean_dec(x_175);
 __frame.transfer(x_1);
-rt::lean_dec_ref(x_1);
-x_169 = rt::lean_ctor_get(x_168, 0);
-x_176 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_168)) as u8;
-match x_176 as u32 {
-0 => {
-{ let t_0 = x_168; let t_1 = x_176; x_171 = t_0; x_172 = t_1; }
-__blk = 22; continue 'body;
-}
-1 => {
-rt::lean_inc(x_169);
-__frame.own(x_169, 1);
-__frame.transfer(x_168);
-rt::lean_dec(x_168);
-{ let t_0 = rt::lean_box(0); let t_1 = x_176; x_171 = t_0; x_172 = t_1; }
-__blk = 22; continue 'body;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-1 => {
-x_177 = rt::lean_ctor_get(x_168, 0);
-rt::lean_inc(x_177);
+x_177 = rt::lean_string_push(x_1, x_176);
 __frame.own(x_177, 1);
-__frame.transfer(x_168);
-rt::lean_dec_ref(x_168);
-x_178 = rt::lean_ctor_get(x_177, 1);
-rt::lean_inc(x_178);
-__frame.own(x_178, 1);
-__frame.transfer(x_177);
-rt::lean_dec(x_177);
-x_179 = 9u32;
+rt::check_pending_panic();
+{ let t_0 = x_177; let t_1 = x_165; x_1 = t_0; x_2 = t_1; }
+__blk = 0; continue 'body;
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+1 => {
+__frame.transfer(x_69);
+rt::lean_dec(x_69);
+__frame.transfer(x_68);
+x_179 = l_Ritsuryo_Cli_Json_advance(x_68);
+__frame.own(x_179, 1);
+rt::check_pending_panic();
+match rt::lean_obj_tag(x_179) {
+0 => {
 __frame.transfer(x_1);
-x_180 = rt::lean_string_push(x_1, x_179);
+rt::lean_dec_ref(x_1);
+x_180 = rt::lean_ctor_get(x_179, 0);
+x_187 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_179)) as u8;
+match x_187 as u32 {
+0 => {
+{ let t_0 = x_179; let t_1 = x_187; x_182 = t_0; x_183 = t_1; }
+__blk = 23; continue 'body;
+}
+1 => {
+rt::lean_inc(x_180);
 __frame.own(x_180, 1);
-rt::check_pending_panic();
-{ let t_0 = x_180; let t_1 = x_178; x_1 = t_0; x_2 = t_1; }
-__blk = 0; continue 'body;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
+__frame.transfer(x_179);
+rt::lean_dec(x_179);
+{ let t_0 = rt::lean_box(0); let t_1 = x_187; x_182 = t_0; x_183 = t_1; }
+__blk = 23; continue 'body;
 }
 _ => rt::lean_internal_panic_unreachable(),
 }
 }
 1 => {
-__frame.transfer(x_64);
-rt::lean_dec(x_64);
-__frame.transfer(x_63);
-x_182 = l_Ritsuryo_Cli_Json_advance(x_63);
-__frame.own(x_182, 1);
-rt::check_pending_panic();
-match rt::lean_obj_tag(x_182) {
-0 => {
+x_188 = rt::lean_ctor_get(x_179, 0);
+rt::lean_inc(x_188);
+__frame.own(x_188, 1);
+__frame.transfer(x_179);
+rt::lean_dec_ref(x_179);
+x_189 = rt::lean_ctor_get(x_188, 1);
+rt::lean_inc(x_189);
+__frame.own(x_189, 1);
+__frame.transfer(x_188);
+rt::lean_dec(x_188);
+x_190 = 9u32;
 __frame.transfer(x_1);
-rt::lean_dec_ref(x_1);
-x_183 = rt::lean_ctor_get(x_182, 0);
-x_190 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_182)) as u8;
-match x_190 as u32 {
-0 => {
-{ let t_0 = x_182; let t_1 = x_190; x_185 = t_0; x_186 = t_1; }
-__blk = 24; continue 'body;
-}
-1 => {
-rt::lean_inc(x_183);
-__frame.own(x_183, 1);
-__frame.transfer(x_182);
-rt::lean_dec(x_182);
-{ let t_0 = rt::lean_box(0); let t_1 = x_190; x_185 = t_0; x_186 = t_1; }
-__blk = 24; continue 'body;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-1 => {
-x_191 = rt::lean_ctor_get(x_182, 0);
-rt::lean_inc(x_191);
+x_191 = rt::lean_string_push(x_1, x_190);
 __frame.own(x_191, 1);
-__frame.transfer(x_182);
-rt::lean_dec_ref(x_182);
-x_192 = rt::lean_ctor_get(x_191, 1);
-rt::lean_inc(x_192);
-__frame.own(x_192, 1);
-__frame.transfer(x_191);
-rt::lean_dec(x_191);
-x_193 = 13u32;
+rt::check_pending_panic();
+{ let t_0 = x_191; let t_1 = x_189; x_1 = t_0; x_2 = t_1; }
+__blk = 0; continue 'body;
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+1 => {
+__frame.transfer(x_69);
+rt::lean_dec(x_69);
+__frame.transfer(x_68);
+x_193 = l_Ritsuryo_Cli_Json_advance(x_68);
+__frame.own(x_193, 1);
+rt::check_pending_panic();
+match rt::lean_obj_tag(x_193) {
+0 => {
 __frame.transfer(x_1);
-x_194 = rt::lean_string_push(x_1, x_193);
+rt::lean_dec_ref(x_1);
+x_194 = rt::lean_ctor_get(x_193, 0);
+x_201 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_193)) as u8;
+match x_201 as u32 {
+0 => {
+{ let t_0 = x_193; let t_1 = x_201; x_196 = t_0; x_197 = t_1; }
+__blk = 25; continue 'body;
+}
+1 => {
+rt::lean_inc(x_194);
 __frame.own(x_194, 1);
-rt::check_pending_panic();
-{ let t_0 = x_194; let t_1 = x_192; x_1 = t_0; x_2 = t_1; }
-__blk = 0; continue 'body;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
+__frame.transfer(x_193);
+rt::lean_dec(x_193);
+{ let t_0 = rt::lean_box(0); let t_1 = x_201; x_196 = t_0; x_197 = t_1; }
+__blk = 25; continue 'body;
 }
 _ => rt::lean_internal_panic_unreachable(),
 }
 }
 1 => {
-__frame.transfer(x_64);
-rt::lean_dec(x_64);
-__frame.transfer(x_63);
-x_196 = l_Ritsuryo_Cli_Json_advance(x_63);
-__frame.own(x_196, 1);
-rt::check_pending_panic();
-match rt::lean_obj_tag(x_196) {
-0 => {
+x_202 = rt::lean_ctor_get(x_193, 0);
+rt::lean_inc(x_202);
+__frame.own(x_202, 1);
+__frame.transfer(x_193);
+rt::lean_dec_ref(x_193);
+x_203 = rt::lean_ctor_get(x_202, 1);
+rt::lean_inc(x_203);
+__frame.own(x_203, 1);
+__frame.transfer(x_202);
+rt::lean_dec(x_202);
+x_204 = 13u32;
 __frame.transfer(x_1);
-rt::lean_dec_ref(x_1);
-x_197 = rt::lean_ctor_get(x_196, 0);
-x_204 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_196)) as u8;
-match x_204 as u32 {
-0 => {
-{ let t_0 = x_196; let t_1 = x_204; x_199 = t_0; x_200 = t_1; }
-__blk = 26; continue 'body;
-}
-1 => {
-rt::lean_inc(x_197);
-__frame.own(x_197, 1);
-__frame.transfer(x_196);
-rt::lean_dec(x_196);
-{ let t_0 = rt::lean_box(0); let t_1 = x_204; x_199 = t_0; x_200 = t_1; }
-__blk = 26; continue 'body;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-1 => {
-x_205 = rt::lean_ctor_get(x_196, 0);
-rt::lean_inc(x_205);
+x_205 = rt::lean_string_push(x_1, x_204);
 __frame.own(x_205, 1);
-__frame.transfer(x_196);
-rt::lean_dec_ref(x_196);
-x_206 = rt::lean_ctor_get(x_205, 1);
-rt::lean_inc(x_206);
-__frame.own(x_206, 1);
-__frame.transfer(x_205);
-rt::lean_dec(x_205);
-x_207 = 10u32;
+rt::check_pending_panic();
+{ let t_0 = x_205; let t_1 = x_203; x_1 = t_0; x_2 = t_1; }
+__blk = 0; continue 'body;
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+1 => {
+__frame.transfer(x_69);
+rt::lean_dec(x_69);
+__frame.transfer(x_68);
+x_207 = l_Ritsuryo_Cli_Json_advance(x_68);
+__frame.own(x_207, 1);
+rt::check_pending_panic();
+match rt::lean_obj_tag(x_207) {
+0 => {
 __frame.transfer(x_1);
-x_208 = rt::lean_string_push(x_1, x_207);
+rt::lean_dec_ref(x_1);
+x_208 = rt::lean_ctor_get(x_207, 0);
+x_215 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_207)) as u8;
+match x_215 as u32 {
+0 => {
+{ let t_0 = x_207; let t_1 = x_215; x_210 = t_0; x_211 = t_1; }
+__blk = 27; continue 'body;
+}
+1 => {
+rt::lean_inc(x_208);
 __frame.own(x_208, 1);
-rt::check_pending_panic();
-{ let t_0 = x_208; let t_1 = x_206; x_1 = t_0; x_2 = t_1; }
-__blk = 0; continue 'body;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
+__frame.transfer(x_207);
+rt::lean_dec(x_207);
+{ let t_0 = rt::lean_box(0); let t_1 = x_215; x_210 = t_0; x_211 = t_1; }
+__blk = 27; continue 'body;
 }
 _ => rt::lean_internal_panic_unreachable(),
 }
 }
 1 => {
-__frame.transfer(x_64);
-rt::lean_dec(x_64);
-__frame.transfer(x_63);
-x_210 = l_Ritsuryo_Cli_Json_advance(x_63);
-__frame.own(x_210, 1);
-rt::check_pending_panic();
-match rt::lean_obj_tag(x_210) {
-0 => {
+x_216 = rt::lean_ctor_get(x_207, 0);
+rt::lean_inc(x_216);
+__frame.own(x_216, 1);
+__frame.transfer(x_207);
+rt::lean_dec_ref(x_207);
+x_217 = rt::lean_ctor_get(x_216, 1);
+rt::lean_inc(x_217);
+__frame.own(x_217, 1);
+__frame.transfer(x_216);
+rt::lean_dec(x_216);
+x_218 = 10u32;
 __frame.transfer(x_1);
-rt::lean_dec_ref(x_1);
-x_211 = rt::lean_ctor_get(x_210, 0);
-x_218 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_210)) as u8;
-match x_218 as u32 {
-0 => {
-{ let t_0 = x_210; let t_1 = x_218; x_213 = t_0; x_214 = t_1; }
-__blk = 28; continue 'body;
-}
-1 => {
-rt::lean_inc(x_211);
-__frame.own(x_211, 1);
-__frame.transfer(x_210);
-rt::lean_dec(x_210);
-{ let t_0 = rt::lean_box(0); let t_1 = x_218; x_213 = t_0; x_214 = t_1; }
-__blk = 28; continue 'body;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-1 => {
-x_219 = rt::lean_ctor_get(x_210, 0);
-rt::lean_inc(x_219);
+x_219 = rt::lean_string_push(x_1, x_218);
 __frame.own(x_219, 1);
-__frame.transfer(x_210);
-rt::lean_dec_ref(x_210);
-x_220 = rt::lean_ctor_get(x_219, 1);
-rt::lean_inc(x_220);
-__frame.own(x_220, 1);
-__frame.transfer(x_219);
-rt::lean_dec(x_219);
-x_221 = 12u32;
+rt::check_pending_panic();
+{ let t_0 = x_219; let t_1 = x_217; x_1 = t_0; x_2 = t_1; }
+__blk = 0; continue 'body;
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+1 => {
+__frame.transfer(x_69);
+rt::lean_dec(x_69);
+__frame.transfer(x_68);
+x_221 = l_Ritsuryo_Cli_Json_advance(x_68);
+__frame.own(x_221, 1);
+rt::check_pending_panic();
+match rt::lean_obj_tag(x_221) {
+0 => {
 __frame.transfer(x_1);
-x_222 = rt::lean_string_push(x_1, x_221);
+rt::lean_dec_ref(x_1);
+x_222 = rt::lean_ctor_get(x_221, 0);
+x_229 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_221)) as u8;
+match x_229 as u32 {
+0 => {
+{ let t_0 = x_221; let t_1 = x_229; x_224 = t_0; x_225 = t_1; }
+__blk = 29; continue 'body;
+}
+1 => {
+rt::lean_inc(x_222);
 __frame.own(x_222, 1);
-rt::check_pending_panic();
-{ let t_0 = x_222; let t_1 = x_220; x_1 = t_0; x_2 = t_1; }
-__blk = 0; continue 'body;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
+__frame.transfer(x_221);
+rt::lean_dec(x_221);
+{ let t_0 = rt::lean_box(0); let t_1 = x_229; x_224 = t_0; x_225 = t_1; }
+__blk = 29; continue 'body;
 }
 _ => rt::lean_internal_panic_unreachable(),
 }
 }
 1 => {
-__frame.transfer(x_64);
-rt::lean_dec(x_64);
-__frame.transfer(x_63);
-x_224 = l_Ritsuryo_Cli_Json_advance(x_63);
-__frame.own(x_224, 1);
-rt::check_pending_panic();
-match rt::lean_obj_tag(x_224) {
-0 => {
+x_230 = rt::lean_ctor_get(x_221, 0);
+rt::lean_inc(x_230);
+__frame.own(x_230, 1);
+__frame.transfer(x_221);
+rt::lean_dec_ref(x_221);
+x_231 = rt::lean_ctor_get(x_230, 1);
+rt::lean_inc(x_231);
+__frame.own(x_231, 1);
+__frame.transfer(x_230);
+rt::lean_dec(x_230);
+x_232 = 12u32;
 __frame.transfer(x_1);
-rt::lean_dec_ref(x_1);
-x_225 = rt::lean_ctor_get(x_224, 0);
-x_232 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_224)) as u8;
-match x_232 as u32 {
-0 => {
-{ let t_0 = x_224; let t_1 = x_232; x_227 = t_0; x_228 = t_1; }
-__blk = 30; continue 'body;
-}
-1 => {
-rt::lean_inc(x_225);
-__frame.own(x_225, 1);
-__frame.transfer(x_224);
-rt::lean_dec(x_224);
-{ let t_0 = rt::lean_box(0); let t_1 = x_232; x_227 = t_0; x_228 = t_1; }
-__blk = 30; continue 'body;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-1 => {
-x_233 = rt::lean_ctor_get(x_224, 0);
-rt::lean_inc(x_233);
+x_233 = rt::lean_string_push(x_1, x_232);
 __frame.own(x_233, 1);
-__frame.transfer(x_224);
-rt::lean_dec_ref(x_224);
-x_234 = rt::lean_ctor_get(x_233, 1);
-rt::lean_inc(x_234);
-__frame.own(x_234, 1);
-__frame.transfer(x_233);
-rt::lean_dec(x_233);
-x_235 = 8u32;
-__frame.transfer(x_1);
-x_236 = rt::lean_string_push(x_1, x_235);
-__frame.own(x_236, 1);
 rt::check_pending_panic();
-{ let t_0 = x_236; let t_1 = x_234; x_1 = t_0; x_2 = t_1; }
+{ let t_0 = x_233; let t_1 = x_231; x_1 = t_0; x_2 = t_1; }
 __blk = 0; continue 'body;
 }
 _ => rt::lean_internal_panic_unreachable(),
@@ -136567,50 +137356,104 @@ _ => rt::lean_internal_panic_unreachable(),
 }
 }
 1 => {
-__frame.transfer(x_64);
-rt::lean_dec(x_64);
-__frame.transfer(x_63);
-x_238 = l_Ritsuryo_Cli_Json_advance(x_63);
-__frame.own(x_238, 1);
+__frame.transfer(x_69);
+rt::lean_dec(x_69);
+__frame.transfer(x_68);
+x_235 = l_Ritsuryo_Cli_Json_advance(x_68);
+__frame.own(x_235, 1);
 rt::check_pending_panic();
-match rt::lean_obj_tag(x_238) {
+match rt::lean_obj_tag(x_235) {
 0 => {
 __frame.transfer(x_1);
 rt::lean_dec_ref(x_1);
-x_239 = rt::lean_ctor_get(x_238, 0);
-x_246 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_238)) as u8;
-match x_246 as u32 {
+x_236 = rt::lean_ctor_get(x_235, 0);
+x_243 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_235)) as u8;
+match x_243 as u32 {
 0 => {
-{ let t_0 = x_238; let t_1 = x_246; x_241 = t_0; x_242 = t_1; }
-__blk = 32; continue 'body;
+{ let t_0 = x_235; let t_1 = x_243; x_238 = t_0; x_239 = t_1; }
+__blk = 31; continue 'body;
 }
 1 => {
-rt::lean_inc(x_239);
-__frame.own(x_239, 1);
-__frame.transfer(x_238);
-rt::lean_dec(x_238);
-{ let t_0 = rt::lean_box(0); let t_1 = x_246; x_241 = t_0; x_242 = t_1; }
-__blk = 32; continue 'body;
+rt::lean_inc(x_236);
+__frame.own(x_236, 1);
+__frame.transfer(x_235);
+rt::lean_dec(x_235);
+{ let t_0 = rt::lean_box(0); let t_1 = x_243; x_238 = t_0; x_239 = t_1; }
+__blk = 31; continue 'body;
 }
 _ => rt::lean_internal_panic_unreachable(),
 }
 }
 1 => {
-x_247 = rt::lean_ctor_get(x_238, 0);
-rt::lean_inc(x_247);
-__frame.own(x_247, 1);
-__frame.transfer(x_238);
-rt::lean_dec_ref(x_238);
-x_248 = rt::lean_ctor_get(x_247, 1);
-rt::lean_inc(x_248);
-__frame.own(x_248, 1);
-__frame.transfer(x_247);
-rt::lean_dec(x_247);
+x_244 = rt::lean_ctor_get(x_235, 0);
+rt::lean_inc(x_244);
+__frame.own(x_244, 1);
+__frame.transfer(x_235);
+rt::lean_dec_ref(x_235);
+x_245 = rt::lean_ctor_get(x_244, 1);
+rt::lean_inc(x_245);
+__frame.own(x_245, 1);
+__frame.transfer(x_244);
+rt::lean_dec(x_244);
+x_246 = 8u32;
 __frame.transfer(x_1);
-x_249 = rt::lean_string_push(x_1, x_69);
+x_247 = rt::lean_string_push(x_1, x_246);
+__frame.own(x_247, 1);
+rt::check_pending_panic();
+{ let t_0 = x_247; let t_1 = x_245; x_1 = t_0; x_2 = t_1; }
+__blk = 0; continue 'body;
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+1 => {
+__frame.transfer(x_69);
+rt::lean_dec(x_69);
+__frame.transfer(x_68);
+x_249 = l_Ritsuryo_Cli_Json_advance(x_68);
 __frame.own(x_249, 1);
 rt::check_pending_panic();
-{ let t_0 = x_249; let t_1 = x_248; x_1 = t_0; x_2 = t_1; }
+match rt::lean_obj_tag(x_249) {
+0 => {
+__frame.transfer(x_1);
+rt::lean_dec_ref(x_1);
+x_250 = rt::lean_ctor_get(x_249, 0);
+x_257 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_249)) as u8;
+match x_257 as u32 {
+0 => {
+{ let t_0 = x_249; let t_1 = x_257; x_252 = t_0; x_253 = t_1; }
+__blk = 33; continue 'body;
+}
+1 => {
+rt::lean_inc(x_250);
+__frame.own(x_250, 1);
+__frame.transfer(x_249);
+rt::lean_dec(x_249);
+{ let t_0 = rt::lean_box(0); let t_1 = x_257; x_252 = t_0; x_253 = t_1; }
+__blk = 33; continue 'body;
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+1 => {
+x_258 = rt::lean_ctor_get(x_249, 0);
+rt::lean_inc(x_258);
+__frame.own(x_258, 1);
+__frame.transfer(x_249);
+rt::lean_dec_ref(x_249);
+x_259 = rt::lean_ctor_get(x_258, 1);
+rt::lean_inc(x_259);
+__frame.own(x_259, 1);
+__frame.transfer(x_258);
+rt::lean_dec(x_258);
+__frame.transfer(x_1);
+x_260 = rt::lean_string_push(x_1, x_74);
+__frame.own(x_260, 1);
+rt::check_pending_panic();
+{ let t_0 = x_260; let t_1 = x_259; x_1 = t_0; x_2 = t_1; }
 __blk = 0; continue 'body;
 }
 _ => rt::lean_internal_panic_unreachable(),
@@ -136620,50 +137463,50 @@ _ => rt::lean_internal_panic_unreachable(),
 }
 }
 1 => {
-__frame.transfer(x_64);
-rt::lean_dec(x_64);
-__frame.transfer(x_63);
-x_251 = l_Ritsuryo_Cli_Json_advance(x_63);
-__frame.own(x_251, 1);
-rt::check_pending_panic();
-match rt::lean_obj_tag(x_251) {
-0 => {
-__frame.transfer(x_1);
-rt::lean_dec_ref(x_1);
-x_252 = rt::lean_ctor_get(x_251, 0);
-x_259 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_251)) as u8;
-match x_259 as u32 {
-0 => {
-{ let t_0 = x_251; let t_1 = x_259; x_254 = t_0; x_255 = t_1; }
-__blk = 34; continue 'body;
-}
-1 => {
-rt::lean_inc(x_252);
-__frame.own(x_252, 1);
-__frame.transfer(x_251);
-rt::lean_dec(x_251);
-{ let t_0 = rt::lean_box(0); let t_1 = x_259; x_254 = t_0; x_255 = t_1; }
-__blk = 34; continue 'body;
-}
-_ => rt::lean_internal_panic_unreachable(),
-}
-}
-1 => {
-x_260 = rt::lean_ctor_get(x_251, 0);
-rt::lean_inc(x_260);
-__frame.own(x_260, 1);
-__frame.transfer(x_251);
-rt::lean_dec_ref(x_251);
-x_261 = rt::lean_ctor_get(x_260, 1);
-rt::lean_inc(x_261);
-__frame.own(x_261, 1);
-__frame.transfer(x_260);
-rt::lean_dec(x_260);
-__frame.transfer(x_1);
-x_262 = rt::lean_string_push(x_1, x_24);
+__frame.transfer(x_69);
+rt::lean_dec(x_69);
+__frame.transfer(x_68);
+x_262 = l_Ritsuryo_Cli_Json_advance(x_68);
 __frame.own(x_262, 1);
 rt::check_pending_panic();
-{ let t_0 = x_262; let t_1 = x_261; x_1 = t_0; x_2 = t_1; }
+match rt::lean_obj_tag(x_262) {
+0 => {
+__frame.transfer(x_1);
+rt::lean_dec_ref(x_1);
+x_263 = rt::lean_ctor_get(x_262, 0);
+x_270 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_262)) as u8;
+match x_270 as u32 {
+0 => {
+{ let t_0 = x_262; let t_1 = x_270; x_265 = t_0; x_266 = t_1; }
+__blk = 35; continue 'body;
+}
+1 => {
+rt::lean_inc(x_263);
+__frame.own(x_263, 1);
+__frame.transfer(x_262);
+rt::lean_dec(x_262);
+{ let t_0 = rt::lean_box(0); let t_1 = x_270; x_265 = t_0; x_266 = t_1; }
+__blk = 35; continue 'body;
+}
+_ => rt::lean_internal_panic_unreachable(),
+}
+}
+1 => {
+x_271 = rt::lean_ctor_get(x_262, 0);
+rt::lean_inc(x_271);
+__frame.own(x_271, 1);
+__frame.transfer(x_262);
+rt::lean_dec_ref(x_262);
+x_272 = rt::lean_ctor_get(x_271, 1);
+rt::lean_inc(x_272);
+__frame.own(x_272, 1);
+__frame.transfer(x_271);
+rt::lean_dec(x_271);
+__frame.transfer(x_1);
+x_273 = rt::lean_string_push(x_1, x_24);
+__frame.own(x_273, 1);
+rt::check_pending_panic();
+{ let t_0 = x_273; let t_1 = x_272; x_1 = t_0; x_2 = t_1; }
 __blk = 0; continue 'body;
 }
 _ => rt::lean_internal_panic_unreachable(),
@@ -136673,50 +137516,50 @@ _ => rt::lean_internal_panic_unreachable(),
 }
 }
 1 => {
-__frame.transfer(x_64);
-rt::lean_dec(x_64);
-__frame.transfer(x_63);
-x_264 = l_Ritsuryo_Cli_Json_advance(x_63);
-__frame.own(x_264, 1);
+__frame.transfer(x_69);
+rt::lean_dec(x_69);
+__frame.transfer(x_68);
+x_275 = l_Ritsuryo_Cli_Json_advance(x_68);
+__frame.own(x_275, 1);
 rt::check_pending_panic();
-match rt::lean_obj_tag(x_264) {
+match rt::lean_obj_tag(x_275) {
 0 => {
 __frame.transfer(x_1);
 rt::lean_dec_ref(x_1);
-x_265 = rt::lean_ctor_get(x_264, 0);
-x_272 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_264)) as u8;
-match x_272 as u32 {
+x_276 = rt::lean_ctor_get(x_275, 0);
+x_283 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_275)) as u8;
+match x_283 as u32 {
 0 => {
-{ let t_0 = x_264; let t_1 = x_272; x_267 = t_0; x_268 = t_1; }
-__blk = 36; continue 'body;
+{ let t_0 = x_275; let t_1 = x_283; x_278 = t_0; x_279 = t_1; }
+__blk = 37; continue 'body;
 }
 1 => {
-rt::lean_inc(x_265);
-__frame.own(x_265, 1);
-__frame.transfer(x_264);
-rt::lean_dec(x_264);
-{ let t_0 = rt::lean_box(0); let t_1 = x_272; x_267 = t_0; x_268 = t_1; }
-__blk = 36; continue 'body;
+rt::lean_inc(x_276);
+__frame.own(x_276, 1);
+__frame.transfer(x_275);
+rt::lean_dec(x_275);
+{ let t_0 = rt::lean_box(0); let t_1 = x_283; x_278 = t_0; x_279 = t_1; }
+__blk = 37; continue 'body;
 }
 _ => rt::lean_internal_panic_unreachable(),
 }
 }
 1 => {
-x_273 = rt::lean_ctor_get(x_264, 0);
-rt::lean_inc(x_273);
-__frame.own(x_273, 1);
-__frame.transfer(x_264);
-rt::lean_dec_ref(x_264);
-x_274 = rt::lean_ctor_get(x_273, 1);
-rt::lean_inc(x_274);
-__frame.own(x_274, 1);
-__frame.transfer(x_273);
-rt::lean_dec(x_273);
+x_284 = rt::lean_ctor_get(x_275, 0);
+rt::lean_inc(x_284);
+__frame.own(x_284, 1);
+__frame.transfer(x_275);
+rt::lean_dec_ref(x_275);
+x_285 = rt::lean_ctor_get(x_284, 1);
+rt::lean_inc(x_285);
+__frame.own(x_285, 1);
+__frame.transfer(x_284);
+rt::lean_dec(x_284);
 __frame.transfer(x_1);
-x_275 = rt::lean_string_push(x_1, x_21);
-__frame.own(x_275, 1);
+x_286 = rt::lean_string_push(x_1, x_21);
+__frame.own(x_286, 1);
 rt::check_pending_panic();
-{ let t_0 = x_275; let t_1 = x_274; x_1 = t_0; x_2 = t_1; }
+{ let t_0 = x_286; let t_1 = x_285; x_1 = t_0; x_2 = t_1; }
 __blk = 0; continue 'body;
 }
 _ => rt::lean_internal_panic_unreachable(),
@@ -136726,10 +137569,10 @@ _ => rt::lean_internal_panic_unreachable(),
 }
                                                                     }
                                                                     _ => {
-                                                                        __frame.transfer(x_62);
-                                                                        rt::lean_dec(x_62);
-                                                                        __frame.transfer(x_61);
-                                                                        rt::lean_dec(x_61);
+                                                                        __frame.transfer(x_67);
+                                                                        rt::lean_dec(x_67);
+                                                                        __frame.transfer(x_66);
+                                                                        rt::lean_dec(x_66);
                                                                         __frame.transfer(x_1);
                                                                         rt::lean_dec_ref(x_1);
                                                                         {}
@@ -136754,73 +137597,73 @@ _ => rt::lean_internal_panic_unreachable(),
                                         __frame.transfer(x_20);
                                         rt::lean_dec(x_20);
                                         __frame.transfer(x_19);
-                                        x_277 = l_Ritsuryo_Cli_Json_advance(x_19);
-                                        __frame.own(x_277, 1);
+                                        x_288 = l_Ritsuryo_Cli_Json_advance(x_19);
+                                        __frame.own(x_288, 1);
                                         rt::check_pending_panic();
-                                        match rt::lean_obj_tag(x_277) {
+                                        match rt::lean_obj_tag(x_288) {
                                             0 => {
                                                 __frame.transfer(x_1);
                                                 rt::lean_dec_ref(x_1);
-                                                x_278 = rt::lean_ctor_get(x_277, 0);
-                                                x_285 = (rt::spec_panics_enabled()
-                                                    || !rt::lean_is_exclusive(x_277))
+                                                x_289 = rt::lean_ctor_get(x_288, 0);
+                                                x_296 = (rt::spec_panics_enabled()
+                                                    || !rt::lean_is_exclusive(x_288))
                                                     as u8;
-                                                match x_285 as u32 {
+                                                match x_296 as u32 {
                                                     0 => {
                                                         {
-                                                            let t_0 = x_277;
-                                                            let t_1 = x_285;
-                                                            x_280 = t_0;
-                                                            x_281 = t_1;
+                                                            let t_0 = x_288;
+                                                            let t_1 = x_296;
+                                                            x_291 = t_0;
+                                                            x_292 = t_1;
                                                         }
-                                                        __blk = 38;
+                                                        __blk = 39;
                                                         continue 'body;
                                                     }
                                                     1 => {
-                                                        rt::lean_inc(x_278);
-                                                        __frame.own(x_278, 1);
-                                                        __frame.transfer(x_277);
-                                                        rt::lean_dec(x_277);
+                                                        rt::lean_inc(x_289);
+                                                        __frame.own(x_289, 1);
+                                                        __frame.transfer(x_288);
+                                                        rt::lean_dec(x_288);
                                                         {
                                                             let t_0 = rt::lean_box(0);
-                                                            let t_1 = x_285;
-                                                            x_280 = t_0;
-                                                            x_281 = t_1;
+                                                            let t_1 = x_296;
+                                                            x_291 = t_0;
+                                                            x_292 = t_1;
                                                         }
-                                                        __blk = 38;
+                                                        __blk = 39;
                                                         continue 'body;
                                                     }
                                                     _ => rt::lean_internal_panic_unreachable(),
                                                 }
                                             }
                                             1 => {
-                                                x_286 = rt::lean_ctor_get(x_277, 0);
-                                                x_302 = (rt::spec_panics_enabled()
-                                                    || !rt::lean_is_exclusive(x_277))
+                                                x_297 = rt::lean_ctor_get(x_288, 0);
+                                                x_313 = (rt::spec_panics_enabled()
+                                                    || !rt::lean_is_exclusive(x_288))
                                                     as u8;
-                                                match x_302 as u32 {
+                                                match x_313 as u32 {
                                                     0 => {
                                                         {
-                                                            let t_0 = x_277;
-                                                            let t_1 = x_302;
-                                                            x_288 = t_0;
-                                                            x_289 = t_1;
+                                                            let t_0 = x_288;
+                                                            let t_1 = x_313;
+                                                            x_299 = t_0;
+                                                            x_300 = t_1;
                                                         }
-                                                        __blk = 40;
+                                                        __blk = 41;
                                                         continue 'body;
                                                     }
                                                     1 => {
-                                                        rt::lean_inc(x_286);
-                                                        __frame.own(x_286, 1);
-                                                        __frame.transfer(x_277);
-                                                        rt::lean_dec(x_277);
+                                                        rt::lean_inc(x_297);
+                                                        __frame.own(x_297, 1);
+                                                        __frame.transfer(x_288);
+                                                        rt::lean_dec(x_288);
                                                         {
                                                             let t_0 = rt::lean_box(0);
-                                                            let t_1 = x_302;
-                                                            x_288 = t_0;
-                                                            x_289 = t_1;
+                                                            let t_1 = x_313;
+                                                            x_299 = t_0;
+                                                            x_300 = t_1;
                                                         }
-                                                        __blk = 40;
+                                                        __blk = 41;
                                                         continue 'body;
                                                     }
                                                     _ => rt::lean_internal_panic_unreachable(),
@@ -136881,23 +137724,23 @@ _ => rt::lean_internal_panic_unreachable(),
                 __frame.transfer(x_13);
                 return x_13;
             }
-            5 => match x_31 as u32 {
+            5 => match x_35 as u32 {
                 0 => {
                     {
-                        let t_0 = x_30;
-                        x_33 = t_0;
+                        let t_0 = x_34;
+                        x_37 = t_0;
                     }
                     __blk = 6;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_28);
-                    x_34 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_34, 0, x_28);
-                    __frame.own(x_34, 1);
+                    __frame.transfer(x_32);
+                    x_38 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_38, 0, x_32);
+                    __frame.own(x_38, 1);
                     {
-                        let t_0 = x_34;
-                        x_33 = t_0;
+                        let t_0 = x_38;
+                        x_37 = t_0;
                     }
                     __blk = 6;
                     continue 'body;
@@ -136905,26 +137748,26 @@ _ => rt::lean_internal_panic_unreachable(),
                 _ => rt::lean_internal_panic_unreachable(),
             },
             6 => {
-                __frame.transfer(x_33);
-                return x_33;
+                __frame.transfer(x_37);
+                return x_37;
             }
-            7 => match x_45 as u32 {
+            7 => match x_50 as u32 {
                 0 => {
                     {
-                        let t_0 = x_44;
-                        x_47 = t_0;
+                        let t_0 = x_49;
+                        x_52 = t_0;
                     }
                     __blk = 8;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_42);
-                    x_48 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_48, 0, x_42);
-                    __frame.own(x_48, 1);
+                    __frame.transfer(x_47);
+                    x_53 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_53, 0, x_47);
+                    __frame.own(x_53, 1);
                     {
-                        let t_0 = x_48;
-                        x_47 = t_0;
+                        let t_0 = x_53;
+                        x_52 = t_0;
                     }
                     __blk = 8;
                     continue 'body;
@@ -136932,26 +137775,26 @@ _ => rt::lean_internal_panic_unreachable(),
                 _ => rt::lean_internal_panic_unreachable(),
             },
             8 => {
-                __frame.transfer(x_47);
-                return x_47;
+                __frame.transfer(x_52);
+                return x_52;
             }
-            9 => match x_56 as u32 {
+            9 => match x_61 as u32 {
                 0 => {
                     {
-                        let t_0 = x_55;
-                        x_58 = t_0;
+                        let t_0 = x_60;
+                        x_63 = t_0;
                     }
                     __blk = 10;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_53);
-                    x_59 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_59, 0, x_53);
-                    __frame.own(x_59, 1);
+                    __frame.transfer(x_58);
+                    x_64 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_64, 0, x_58);
+                    __frame.own(x_64, 1);
                     {
-                        let t_0 = x_59;
-                        x_58 = t_0;
+                        let t_0 = x_64;
+                        x_63 = t_0;
                     }
                     __blk = 10;
                     continue 'body;
@@ -136959,26 +137802,26 @@ _ => rt::lean_internal_panic_unreachable(),
                 _ => rt::lean_internal_panic_unreachable(),
             },
             10 => {
-                __frame.transfer(x_58);
-                return x_58;
+                __frame.transfer(x_63);
+                return x_63;
             }
-            11 => match x_94 as u32 {
+            11 => match x_99 as u32 {
                 0 => {
                     {
-                        let t_0 = x_93;
-                        x_96 = t_0;
+                        let t_0 = x_98;
+                        x_101 = t_0;
                     }
                     __blk = 12;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_91);
-                    x_97 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_97, 0, x_91);
-                    __frame.own(x_97, 1);
+                    __frame.transfer(x_96);
+                    x_102 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_102, 0, x_96);
+                    __frame.own(x_102, 1);
                     {
-                        let t_0 = x_97;
-                        x_96 = t_0;
+                        let t_0 = x_102;
+                        x_101 = t_0;
                     }
                     __blk = 12;
                     continue 'body;
@@ -136986,26 +137829,26 @@ _ => rt::lean_internal_panic_unreachable(),
                 _ => rt::lean_internal_panic_unreachable(),
             },
             12 => {
-                __frame.transfer(x_96);
-                return x_96;
+                __frame.transfer(x_101);
+                return x_101;
             }
-            13 => match x_105 as u32 {
+            13 => match x_110 as u32 {
                 0 => {
                     {
-                        let t_0 = x_104;
-                        x_107 = t_0;
+                        let t_0 = x_109;
+                        x_112 = t_0;
                     }
                     __blk = 14;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_102);
-                    x_108 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_108, 0, x_102);
-                    __frame.own(x_108, 1);
+                    __frame.transfer(x_107);
+                    x_113 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_113, 0, x_107);
+                    __frame.own(x_113, 1);
                     {
-                        let t_0 = x_108;
-                        x_107 = t_0;
+                        let t_0 = x_113;
+                        x_112 = t_0;
                     }
                     __blk = 14;
                     continue 'body;
@@ -137013,61 +137856,74 @@ _ => rt::lean_internal_panic_unreachable(),
                 _ => rt::lean_internal_panic_unreachable(),
             },
             14 => {
-                __frame.transfer(x_107);
-                return x_107;
+                __frame.transfer(x_112);
+                return x_112;
             }
             15 => {
-                x_114 = l_Char_ofNat(x_111);
+                x_119 = l_Char_ofNat(x_116);
                 rt::check_pending_panic();
-                __frame.transfer(x_111);
-                rt::lean_dec(x_111);
+                __frame.transfer(x_116);
+                rt::lean_dec(x_116);
                 __frame.transfer(x_1);
-                x_115 = rt::lean_string_push(x_1, x_114);
-                __frame.own(x_115, 1);
+                x_120 = rt::lean_string_push(x_1, x_119);
+                __frame.own(x_120, 1);
                 rt::check_pending_panic();
                 {
-                    let t_0 = x_115;
-                    let t_1 = x_112;
+                    let t_0 = x_120;
+                    let t_1 = x_117;
                     x_1 = t_0;
                     x_2 = t_1;
                 }
                 __blk = 0;
                 continue 'body;
             }
-            16 => match x_125 as u32 {
-                0 => {
-                    {
-                        let t_0 = x_124;
-                        x_127 = t_0;
+            16 => {
+                x_123 = rt::lean_unsigned_to_nat(56320u32);
+                __frame.own(x_123, 1);
+                x_124 = rt::lean_nat_dec_le(x_123, x_116);
+                rt::check_pending_panic();
+                match x_124 as u32 {
+                    0 => {
+                        {}
+                        __blk = 15;
+                        continue 'body;
                     }
-                    __blk = 17;
-                    continue 'body;
-                }
-                1 => {
-                    __frame.transfer(x_122);
-                    x_128 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_128, 0, x_122);
-                    __frame.own(x_128, 1);
-                    {
-                        let t_0 = x_128;
-                        x_127 = t_0;
+                    1 => {
+                        x_125 = rt::lean_unsigned_to_nat(57344u32);
+                        __frame.own(x_125, 1);
+                        x_126 = rt::lean_nat_dec_lt(x_116, x_125);
+                        rt::check_pending_panic();
+                        match x_126 as u32 {
+                            0 => {
+                                {}
+                                __blk = 15;
+                                continue 'body;
+                            }
+                            1 => {
+                                __frame.transfer(x_117);
+                                rt::lean_dec(x_117);
+                                __frame.transfer(x_116);
+                                rt::lean_dec(x_116);
+                                __frame.transfer(x_1);
+                                rt::lean_dec_ref(x_1);
+                                x_127 = l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseString_loop___closed__9();
+                                rt::check_pending_panic();
+                                __frame.transfer(x_127);
+                                return x_127;
+                            }
+                            _ => rt::lean_internal_panic_unreachable(),
+                        }
                     }
-                    __blk = 17;
-                    continue 'body;
+                    _ => rt::lean_internal_panic_unreachable(),
                 }
-                _ => rt::lean_internal_panic_unreachable(),
-            },
-            17 => {
-                __frame.transfer(x_127);
-                return x_127;
             }
-            18 => match x_136 as u32 {
+            17 => match x_136 as u32 {
                 0 => {
                     {
                         let t_0 = x_135;
                         x_138 = t_0;
                     }
-                    __blk = 19;
+                    __blk = 18;
                     continue 'body;
                 }
                 1 => {
@@ -137079,22 +137935,22 @@ _ => rt::lean_internal_panic_unreachable(),
                         let t_0 = x_139;
                         x_138 = t_0;
                     }
-                    __blk = 19;
+                    __blk = 18;
                     continue 'body;
                 }
                 _ => rt::lean_internal_panic_unreachable(),
             },
-            19 => {
+            18 => {
                 __frame.transfer(x_138);
                 return x_138;
             }
-            20 => match x_147 as u32 {
+            19 => match x_147 as u32 {
                 0 => {
                     {
                         let t_0 = x_146;
                         x_149 = t_0;
                     }
-                    __blk = 21;
+                    __blk = 20;
                     continue 'body;
                 }
                 1 => {
@@ -137106,347 +137962,374 @@ _ => rt::lean_internal_panic_unreachable(),
                         let t_0 = x_150;
                         x_149 = t_0;
                     }
-                    __blk = 21;
+                    __blk = 20;
                     continue 'body;
                 }
                 _ => rt::lean_internal_panic_unreachable(),
             },
-            21 => {
+            20 => {
                 __frame.transfer(x_149);
                 return x_149;
             }
-            22 => match x_172 as u32 {
+            21 => match x_158 as u32 {
                 0 => {
                     {
-                        let t_0 = x_171;
-                        x_174 = t_0;
+                        let t_0 = x_157;
+                        x_160 = t_0;
                     }
-                    __blk = 23;
+                    __blk = 22;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_169);
-                    x_175 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_175, 0, x_169);
-                    __frame.own(x_175, 1);
+                    __frame.transfer(x_155);
+                    x_161 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_161, 0, x_155);
+                    __frame.own(x_161, 1);
                     {
-                        let t_0 = x_175;
-                        x_174 = t_0;
+                        let t_0 = x_161;
+                        x_160 = t_0;
                     }
-                    __blk = 23;
+                    __blk = 22;
                     continue 'body;
                 }
                 _ => rt::lean_internal_panic_unreachable(),
             },
-            23 => {
-                __frame.transfer(x_174);
-                return x_174;
+            22 => {
+                __frame.transfer(x_160);
+                return x_160;
             }
-            24 => match x_186 as u32 {
+            23 => match x_183 as u32 {
                 0 => {
                     {
-                        let t_0 = x_185;
-                        x_188 = t_0;
+                        let t_0 = x_182;
+                        x_185 = t_0;
                     }
-                    __blk = 25;
+                    __blk = 24;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_183);
-                    x_189 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_189, 0, x_183);
-                    __frame.own(x_189, 1);
+                    __frame.transfer(x_180);
+                    x_186 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_186, 0, x_180);
+                    __frame.own(x_186, 1);
                     {
-                        let t_0 = x_189;
-                        x_188 = t_0;
+                        let t_0 = x_186;
+                        x_185 = t_0;
                     }
-                    __blk = 25;
+                    __blk = 24;
                     continue 'body;
                 }
                 _ => rt::lean_internal_panic_unreachable(),
             },
-            25 => {
-                __frame.transfer(x_188);
-                return x_188;
+            24 => {
+                __frame.transfer(x_185);
+                return x_185;
             }
-            26 => match x_200 as u32 {
+            25 => match x_197 as u32 {
                 0 => {
                     {
-                        let t_0 = x_199;
-                        x_202 = t_0;
+                        let t_0 = x_196;
+                        x_199 = t_0;
                     }
-                    __blk = 27;
+                    __blk = 26;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_197);
-                    x_203 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_203, 0, x_197);
-                    __frame.own(x_203, 1);
+                    __frame.transfer(x_194);
+                    x_200 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_200, 0, x_194);
+                    __frame.own(x_200, 1);
                     {
-                        let t_0 = x_203;
-                        x_202 = t_0;
+                        let t_0 = x_200;
+                        x_199 = t_0;
                     }
-                    __blk = 27;
+                    __blk = 26;
                     continue 'body;
                 }
                 _ => rt::lean_internal_panic_unreachable(),
             },
-            27 => {
-                __frame.transfer(x_202);
-                return x_202;
+            26 => {
+                __frame.transfer(x_199);
+                return x_199;
             }
-            28 => match x_214 as u32 {
+            27 => match x_211 as u32 {
                 0 => {
                     {
-                        let t_0 = x_213;
-                        x_216 = t_0;
+                        let t_0 = x_210;
+                        x_213 = t_0;
                     }
-                    __blk = 29;
+                    __blk = 28;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_211);
-                    x_217 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_217, 0, x_211);
-                    __frame.own(x_217, 1);
+                    __frame.transfer(x_208);
+                    x_214 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_214, 0, x_208);
+                    __frame.own(x_214, 1);
                     {
-                        let t_0 = x_217;
-                        x_216 = t_0;
+                        let t_0 = x_214;
+                        x_213 = t_0;
                     }
-                    __blk = 29;
+                    __blk = 28;
                     continue 'body;
                 }
                 _ => rt::lean_internal_panic_unreachable(),
             },
-            29 => {
-                __frame.transfer(x_216);
-                return x_216;
+            28 => {
+                __frame.transfer(x_213);
+                return x_213;
             }
-            30 => match x_228 as u32 {
+            29 => match x_225 as u32 {
                 0 => {
                     {
-                        let t_0 = x_227;
-                        x_230 = t_0;
+                        let t_0 = x_224;
+                        x_227 = t_0;
                     }
-                    __blk = 31;
+                    __blk = 30;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_225);
-                    x_231 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_231, 0, x_225);
-                    __frame.own(x_231, 1);
+                    __frame.transfer(x_222);
+                    x_228 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_228, 0, x_222);
+                    __frame.own(x_228, 1);
                     {
-                        let t_0 = x_231;
-                        x_230 = t_0;
+                        let t_0 = x_228;
+                        x_227 = t_0;
                     }
-                    __blk = 31;
+                    __blk = 30;
                     continue 'body;
                 }
                 _ => rt::lean_internal_panic_unreachable(),
             },
-            31 => {
-                __frame.transfer(x_230);
-                return x_230;
+            30 => {
+                __frame.transfer(x_227);
+                return x_227;
             }
-            32 => match x_242 as u32 {
+            31 => match x_239 as u32 {
                 0 => {
                     {
-                        let t_0 = x_241;
-                        x_244 = t_0;
+                        let t_0 = x_238;
+                        x_241 = t_0;
                     }
-                    __blk = 33;
+                    __blk = 32;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_239);
-                    x_245 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_245, 0, x_239);
-                    __frame.own(x_245, 1);
+                    __frame.transfer(x_236);
+                    x_242 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_242, 0, x_236);
+                    __frame.own(x_242, 1);
                     {
-                        let t_0 = x_245;
-                        x_244 = t_0;
+                        let t_0 = x_242;
+                        x_241 = t_0;
                     }
-                    __blk = 33;
+                    __blk = 32;
                     continue 'body;
                 }
                 _ => rt::lean_internal_panic_unreachable(),
             },
-            33 => {
-                __frame.transfer(x_244);
-                return x_244;
+            32 => {
+                __frame.transfer(x_241);
+                return x_241;
             }
-            34 => match x_255 as u32 {
+            33 => match x_253 as u32 {
                 0 => {
                     {
-                        let t_0 = x_254;
-                        x_257 = t_0;
+                        let t_0 = x_252;
+                        x_255 = t_0;
                     }
-                    __blk = 35;
+                    __blk = 34;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_252);
-                    x_258 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_258, 0, x_252);
-                    __frame.own(x_258, 1);
+                    __frame.transfer(x_250);
+                    x_256 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_256, 0, x_250);
+                    __frame.own(x_256, 1);
                     {
-                        let t_0 = x_258;
-                        x_257 = t_0;
+                        let t_0 = x_256;
+                        x_255 = t_0;
                     }
-                    __blk = 35;
+                    __blk = 34;
                     continue 'body;
                 }
                 _ => rt::lean_internal_panic_unreachable(),
             },
-            35 => {
-                __frame.transfer(x_257);
-                return x_257;
+            34 => {
+                __frame.transfer(x_255);
+                return x_255;
             }
-            36 => match x_268 as u32 {
+            35 => match x_266 as u32 {
                 0 => {
                     {
-                        let t_0 = x_267;
-                        x_270 = t_0;
+                        let t_0 = x_265;
+                        x_268 = t_0;
                     }
-                    __blk = 37;
+                    __blk = 36;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_265);
-                    x_271 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_271, 0, x_265);
-                    __frame.own(x_271, 1);
+                    __frame.transfer(x_263);
+                    x_269 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_269, 0, x_263);
+                    __frame.own(x_269, 1);
                     {
-                        let t_0 = x_271;
-                        x_270 = t_0;
+                        let t_0 = x_269;
+                        x_268 = t_0;
                     }
-                    __blk = 37;
+                    __blk = 36;
                     continue 'body;
                 }
                 _ => rt::lean_internal_panic_unreachable(),
             },
-            37 => {
-                __frame.transfer(x_270);
-                return x_270;
+            36 => {
+                __frame.transfer(x_268);
+                return x_268;
             }
-            38 => match x_281 as u32 {
+            37 => match x_279 as u32 {
                 0 => {
                     {
-                        let t_0 = x_280;
-                        x_283 = t_0;
+                        let t_0 = x_278;
+                        x_281 = t_0;
                     }
-                    __blk = 39;
+                    __blk = 38;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_278);
-                    x_284 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_284, 0, x_278);
-                    __frame.own(x_284, 1);
+                    __frame.transfer(x_276);
+                    x_282 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_282, 0, x_276);
+                    __frame.own(x_282, 1);
                     {
-                        let t_0 = x_284;
-                        x_283 = t_0;
+                        let t_0 = x_282;
+                        x_281 = t_0;
                     }
-                    __blk = 39;
+                    __blk = 38;
                     continue 'body;
                 }
                 _ => rt::lean_internal_panic_unreachable(),
             },
-            39 => {
-                __frame.transfer(x_283);
-                return x_283;
+            38 => {
+                __frame.transfer(x_281);
+                return x_281;
             }
+            39 => match x_292 as u32 {
+                0 => {
+                    {
+                        let t_0 = x_291;
+                        x_294 = t_0;
+                    }
+                    __blk = 40;
+                    continue 'body;
+                }
+                1 => {
+                    __frame.transfer(x_289);
+                    x_295 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_295, 0, x_289);
+                    __frame.own(x_295, 1);
+                    {
+                        let t_0 = x_295;
+                        x_294 = t_0;
+                    }
+                    __blk = 40;
+                    continue 'body;
+                }
+                _ => rt::lean_internal_panic_unreachable(),
+            },
             40 => {
-                x_290 = rt::lean_ctor_get(x_286, 1);
-                x_300 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_286)) as u8;
-                match x_300 as u32 {
+                __frame.transfer(x_294);
+                return x_294;
+            }
+            41 => {
+                x_301 = rt::lean_ctor_get(x_297, 1);
+                x_311 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_297)) as u8;
+                match x_311 as u32 {
                     0 => {
-                        x_301 = rt::lean_ctor_get(x_286, 0);
-                        __frame.transfer(x_301);
-                        rt::lean_dec(x_301);
+                        x_312 = rt::lean_ctor_get(x_297, 0);
+                        __frame.transfer(x_312);
+                        rt::lean_dec(x_312);
                         {
-                            let t_0 = x_286;
-                            let t_1 = x_300;
-                            x_292 = t_0;
-                            x_293 = t_1;
+                            let t_0 = x_297;
+                            let t_1 = x_311;
+                            x_303 = t_0;
+                            x_304 = t_1;
                         }
-                        __blk = 41;
+                        __blk = 42;
                         continue 'body;
                     }
                     1 => {
-                        rt::lean_inc(x_290);
-                        __frame.own(x_290, 1);
-                        __frame.transfer(x_286);
-                        rt::lean_dec(x_286);
+                        rt::lean_inc(x_301);
+                        __frame.own(x_301, 1);
+                        __frame.transfer(x_297);
+                        rt::lean_dec(x_297);
                         {
                             let t_0 = rt::lean_box(0);
-                            let t_1 = x_300;
-                            x_292 = t_0;
-                            x_293 = t_1;
+                            let t_1 = x_311;
+                            x_303 = t_0;
+                            x_304 = t_1;
                         }
-                        __blk = 41;
+                        __blk = 42;
                         continue 'body;
                     }
                     _ => rt::lean_internal_panic_unreachable(),
                 }
             }
-            41 => match x_293 as u32 {
+            42 => match x_304 as u32 {
                 0 => {
                     __frame.transfer(x_1);
-                    rt::lean_ctor_set(x_292, 0, x_1);
+                    rt::lean_ctor_set(x_303, 0, x_1);
                     {
-                        let t_0 = x_292;
-                        x_295 = t_0;
+                        let t_0 = x_303;
+                        x_306 = t_0;
                     }
-                    __blk = 42;
+                    __blk = 43;
                     continue 'body;
                 }
                 1 => {
                     __frame.transfer(x_1);
-                    __frame.transfer(x_290);
-                    x_299 = rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_299, 0, x_1);
-                    rt::lean_ctor_set(x_299, 1, x_290);
-                    __frame.own(x_299, 1);
+                    __frame.transfer(x_301);
+                    x_310 = rt::lean_alloc_ctor(0, 2, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_310, 0, x_1);
+                    rt::lean_ctor_set(x_310, 1, x_301);
+                    __frame.own(x_310, 1);
+                    {
+                        let t_0 = x_310;
+                        x_306 = t_0;
+                    }
+                    __blk = 43;
+                    continue 'body;
+                }
+                _ => rt::lean_internal_panic_unreachable(),
+            },
+            43 => match x_300 as u32 {
+                0 => {
+                    __frame.transfer(x_306);
+                    rt::lean_ctor_set(x_299, 0, x_306);
                     {
                         let t_0 = x_299;
-                        x_295 = t_0;
+                        x_308 = t_0;
                     }
-                    __blk = 42;
-                    continue 'body;
-                }
-                _ => rt::lean_internal_panic_unreachable(),
-            },
-            42 => match x_289 as u32 {
-                0 => {
-                    __frame.transfer(x_295);
-                    rt::lean_ctor_set(x_288, 0, x_295);
-                    {
-                        let t_0 = x_288;
-                        x_297 = t_0;
-                    }
-                    __blk = 43;
+                    __blk = 44;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_295);
-                    x_298 = rt::lean_alloc_ctor(1, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_298, 0, x_295);
-                    __frame.own(x_298, 1);
+                    __frame.transfer(x_306);
+                    x_309 = rt::lean_alloc_ctor(1, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_309, 0, x_306);
+                    __frame.own(x_309, 1);
                     {
-                        let t_0 = x_298;
-                        x_297 = t_0;
+                        let t_0 = x_309;
+                        x_308 = t_0;
                     }
-                    __blk = 43;
+                    __blk = 44;
                     continue 'body;
                 }
                 _ => rt::lean_internal_panic_unreachable(),
             },
-            43 => {
-                __frame.transfer(x_297);
-                return x_297;
+            44 => {
+                __frame.transfer(x_308);
+                return x_308;
             }
             _ => rt::lean_internal_panic_unreachable(),
         }
@@ -137644,6 +138527,71 @@ pub(crate) unsafe fn l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseStr
         return v;
     }
     let v = l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseString_loop___closed__4_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseString_loop___closed__7_init()
+-> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    let mut x_2: Obj = rt::lean_box(0);
+    x_1 = l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseString_loop___closed__6();
+    rt::check_pending_panic();
+    __frame.transfer(x_1);
+    x_2 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+    rt::lean_ctor_set(x_2, 0, x_1);
+    __frame.own(x_2, 1);
+    __frame.transfer(x_2);
+    return x_2;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseString_loop___closed__7()
+-> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseString_loop___closed__7_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseString_loop___closed__6_init()
+-> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    x_1 = rt::lean_mk_string_unchecked("unescaped control character in string", 37, 37);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    return x_1;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseString_loop___closed__6()
+-> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseString_loop___closed__6_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -138420,6 +139368,71 @@ pub(crate) unsafe fn l_Char_ofNat___closed__0() -> u32 {
         return v;
     }
     let v = l_Char_ofNat___closed__0_init();
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseString_loop___closed__9_init()
+-> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    let mut x_2: Obj = rt::lean_box(0);
+    x_1 = l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseString_loop___closed__8();
+    rt::check_pending_panic();
+    __frame.transfer(x_1);
+    x_2 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+    rt::lean_ctor_set(x_2, 0, x_1);
+    __frame.own(x_2, 1);
+    __frame.transfer(x_2);
+    return x_2;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseString_loop___closed__9()
+-> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseString_loop___closed__9_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseString_loop___closed__8_init()
+-> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    x_1 = rt::lean_mk_string_unchecked("unpaired low surrogate", 22, 22);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    return x_1;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseString_loop___closed__8()
+-> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l___private_Ritsuryo_Cli_Json_0__Ritsuryo_Cli_Json_parseString_loop___closed__8_init();
+    rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
 
@@ -141689,25 +142702,25 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
     let mut x_132: Obj = rt::lean_box(0);
     let mut x_133: Obj = rt::lean_box(0);
     let mut x_134: Obj = rt::lean_box(0);
-    let mut x_135: usize = 0;
+    let mut x_135: Obj = rt::lean_box(0);
     let mut x_136: usize = 0;
-    let mut x_137: Obj = rt::lean_box(0);
+    let mut x_137: usize = 0;
     let mut x_138: Obj = rt::lean_box(0);
-    let mut x_140: Obj = rt::lean_box(0);
-    let mut x_141: u8 = 0;
-    let mut x_143: Obj = rt::lean_box(0);
+    let mut x_139: Obj = rt::lean_box(0);
+    let mut x_141: Obj = rt::lean_box(0);
+    let mut x_142: u8 = 0;
     let mut x_144: Obj = rt::lean_box(0);
-    let mut x_145: u8 = 0;
-    let mut x_146: Obj = rt::lean_box(0);
-    let mut x_148: Obj = rt::lean_box(0);
-    let mut x_149: u8 = 0;
-    let mut x_151: Obj = rt::lean_box(0);
-    let mut x_153: Obj = rt::lean_box(0);
+    let mut x_145: Obj = rt::lean_box(0);
+    let mut x_146: u8 = 0;
+    let mut x_147: Obj = rt::lean_box(0);
+    let mut x_149: Obj = rt::lean_box(0);
+    let mut x_150: u8 = 0;
+    let mut x_152: Obj = rt::lean_box(0);
     let mut x_154: Obj = rt::lean_box(0);
     let mut x_155: Obj = rt::lean_box(0);
-    let mut x_156: u8 = 0;
+    let mut x_156: Obj = rt::lean_box(0);
     let mut x_157: u8 = 0;
-    let mut x_158: Obj = rt::lean_box(0);
+    let mut x_158: u8 = 0;
     let mut x_159: Obj = rt::lean_box(0);
     let mut x_160: Obj = rt::lean_box(0);
     let mut x_161: Obj = rt::lean_box(0);
@@ -141716,6 +142729,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
     let mut x_164: Obj = rt::lean_box(0);
     let mut x_165: Obj = rt::lean_box(0);
     let mut x_166: Obj = rt::lean_box(0);
+    let mut x_167: Obj = rt::lean_box(0);
     let mut __blk: u32 = 0;
     'body: loop {
         match __blk {
@@ -141734,7 +142748,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                                 0 => {
                                     __frame.transfer(x_2);
                                     rt::lean_dec_ref(x_2);
-                                    x_22 = l_Ritsuryo_Cli_checkValue___closed__0();
+                                    x_22 = l_Ritsuryo_Cli_checkValue___closed__2();
                                     rt::check_pending_panic();
                                     {
                                         let t_0 = x_22;
@@ -141763,7 +142777,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                         _ => {
                             __frame.transfer(x_2);
                             rt::lean_dec(x_2);
-                            x_24 = l_Ritsuryo_Cli_checkValue___closed__0();
+                            x_24 = l_Ritsuryo_Cli_checkValue___closed__2();
                             rt::check_pending_panic();
                             {
                                 let t_0 = x_24;
@@ -141784,7 +142798,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                                 0 => {
                                     __frame.transfer(x_2);
                                     rt::lean_dec_ref(x_2);
-                                    x_28 = l_Ritsuryo_Cli_checkValue___closed__1();
+                                    x_28 = l_Ritsuryo_Cli_checkValue___closed__3();
                                     rt::check_pending_panic();
                                     {
                                         let t_0 = x_28;
@@ -141844,7 +142858,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                         _ => {
                             __frame.transfer(x_2);
                             rt::lean_dec(x_2);
-                            x_52 = l_Ritsuryo_Cli_checkValue___closed__1();
+                            x_52 = l_Ritsuryo_Cli_checkValue___closed__3();
                             rt::check_pending_panic();
                             {
                                 let t_0 = x_52;
@@ -141872,7 +142886,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                         _ => {
                             __frame.transfer(x_2);
                             rt::lean_dec(x_2);
-                            x_54 = l_Ritsuryo_Cli_checkValue___closed__2();
+                            x_54 = l_Ritsuryo_Cli_checkValue___closed__4();
                             rt::check_pending_panic();
                             {
                                 let t_0 = x_54;
@@ -141891,7 +142905,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                                 0 => {
                                     __frame.transfer(x_2);
                                     rt::lean_dec_ref(x_2);
-                                    x_57 = l_Ritsuryo_Cli_checkValue___closed__3();
+                                    x_57 = l_Ritsuryo_Cli_checkValue___closed__5();
                                     rt::check_pending_panic();
                                     {
                                         let t_0 = x_57;
@@ -141951,7 +142965,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                         _ => {
                             __frame.transfer(x_2);
                             rt::lean_dec(x_2);
-                            x_72 = l_Ritsuryo_Cli_checkValue___closed__3();
+                            x_72 = l_Ritsuryo_Cli_checkValue___closed__5();
                             rt::check_pending_panic();
                             {
                                 let t_0 = x_72;
@@ -142007,7 +143021,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                             x_89 = l_String_intercalate(x_88, x_87);
                             __frame.own(x_89, 1);
                             rt::check_pending_panic();
-                            x_90 = l_Ritsuryo_Cli_checkValue___closed__4();
+                            x_90 = l_Ritsuryo_Cli_checkValue___closed__6();
                             rt::check_pending_panic();
                             __frame.transfer(x_89);
                             x_91 = rt::lean_string_append(x_89, x_90);
@@ -142068,7 +143082,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                             x_119 = l_String_intercalate(x_118, x_117);
                             __frame.own(x_119, 1);
                             rt::check_pending_panic();
-                            x_120 = l_Ritsuryo_Cli_checkValue___closed__5();
+                            x_120 = l_Ritsuryo_Cli_checkValue___closed__7();
                             rt::check_pending_panic();
                             __frame.transfer(x_119);
                             x_121 = rt::lean_string_append(x_119, x_120);
@@ -142090,13 +143104,13 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                             __frame.transfer(x_4);
                             rt::lean_dec_ref(x_4);
                             x_123 = rt::lean_ctor_get(x_2, 0);
-                            x_157 =
+                            x_158 =
                                 (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_2)) as u8;
-                            match x_157 as u32 {
+                            match x_158 as u32 {
                                 0 => {
                                     {
                                         let t_0 = x_2;
-                                        let t_1 = x_157;
+                                        let t_1 = x_158;
                                         x_125 = t_0;
                                         x_126 = t_1;
                                     }
@@ -142110,7 +143124,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                                     rt::lean_dec(x_2);
                                     {
                                         let t_0 = rt::lean_box(0);
-                                        let t_1 = x_157;
+                                        let t_1 = x_158;
                                         x_125 = t_0;
                                         x_126 = t_1;
                                     }
@@ -142123,42 +143137,42 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                         _ => {
                             __frame.transfer(x_2);
                             rt::lean_dec(x_2);
-                            x_158 = rt::lean_ctor_get(x_4, 0);
-                            rt::lean_inc(x_158);
-                            __frame.own(x_158, 1);
+                            x_159 = rt::lean_ctor_get(x_4, 0);
+                            rt::lean_inc(x_159);
+                            __frame.own(x_159, 1);
                             __frame.transfer(x_4);
                             rt::lean_dec_ref(x_4);
-                            x_159 = l_Ritsuryo_Cli_checkValue___closed__6();
+                            x_160 = l_Ritsuryo_Cli_checkValue___closed__8();
                             rt::check_pending_panic();
-                            x_160 = l_Ritsuryo_Cli_synopsisOf___closed__5();
+                            x_161 = l_Ritsuryo_Cli_synopsisOf___closed__5();
                             rt::check_pending_panic();
-                            x_161 = rt::lean_box(0);
-                            __frame.own(x_161, 1);
-                            __frame.transfer(x_158);
-                            __frame.transfer(x_161);
-                            x_162 = l_List_mapTR_loop___at___00Ritsuryo_Cli_checkValue_spec__2(
-                                x_158, x_161,
-                            );
+                            x_162 = rt::lean_box(0);
                             __frame.own(x_162, 1);
-                            rt::check_pending_panic();
+                            __frame.transfer(x_159);
                             __frame.transfer(x_162);
-                            x_163 = l_String_intercalate(x_160, x_162);
+                            x_163 = l_List_mapTR_loop___at___00Ritsuryo_Cli_checkValue_spec__1(
+                                x_159, x_162,
+                            );
                             __frame.own(x_163, 1);
                             rt::check_pending_panic();
-                            __frame.transfer(x_159);
-                            x_164 = rt::lean_string_append(x_159, x_163);
+                            __frame.transfer(x_163);
+                            x_164 = l_String_intercalate(x_161, x_163);
                             __frame.own(x_164, 1);
                             rt::check_pending_panic();
-                            __frame.transfer(x_163);
-                            rt::lean_dec_ref(x_163);
-                            x_165 = l_Ritsuryo_Cli_checkValue___closed__7();
+                            __frame.transfer(x_160);
+                            x_165 = rt::lean_string_append(x_160, x_164);
+                            __frame.own(x_165, 1);
                             rt::check_pending_panic();
                             __frame.transfer(x_164);
-                            x_166 = rt::lean_string_append(x_164, x_165);
-                            __frame.own(x_166, 1);
+                            rt::lean_dec_ref(x_164);
+                            x_166 = l_Ritsuryo_Cli_checkValue___closed__9();
+                            rt::check_pending_panic();
+                            __frame.transfer(x_165);
+                            x_167 = rt::lean_string_append(x_165, x_166);
+                            __frame.own(x_167, 1);
                             rt::check_pending_panic();
                             {
-                                let t_0 = x_166;
+                                let t_0 = x_167;
                                 x_6 = t_0;
                             }
                             __blk = 1;
@@ -142192,7 +143206,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                 rt::check_pending_panic();
                 __frame.transfer(x_11);
                 rt::lean_dec_ref(x_11);
-                x_13 = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00__private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__6_spec__6___closed__0();
+                x_13 = l_Ritsuryo_Cli_checkValue___closed__0();
                 rt::check_pending_panic();
                 __frame.transfer(x_12);
                 x_14 = rt::lean_string_append(x_12, x_13);
@@ -142204,7 +143218,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                 rt::check_pending_panic();
                 __frame.transfer(x_6);
                 rt::lean_dec_ref(x_6);
-                x_16 = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00__private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__6_spec__6___closed__1();
+                x_16 = l_Ritsuryo_Cli_checkValue___closed__1();
                 rt::check_pending_panic();
                 __frame.transfer(x_15);
                 x_17 = rt::lean_string_append(x_15, x_16);
@@ -142244,7 +143258,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                     0 => {
                         __frame.transfer(x_32);
                         rt::lean_del_object(x_32);
-                        x_38 = l_Ritsuryo_Cli_checkValue___closed__1();
+                        x_38 = l_Ritsuryo_Cli_checkValue___closed__3();
                         rt::check_pending_panic();
                         {
                             let t_0 = x_38;
@@ -142362,7 +143376,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                         rt::lean_del_object(x_61);
                         __frame.transfer(x_59);
                         rt::lean_dec(x_59);
-                        x_65 = l_Ritsuryo_Cli_checkValue___closed__3();
+                        x_65 = l_Ritsuryo_Cli_checkValue___closed__5();
                         rt::check_pending_panic();
                         {
                             let t_0 = x_65;
@@ -142438,7 +143452,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                         x_80 = l_String_intercalate(x_79, x_73);
                         __frame.own(x_80, 1);
                         rt::check_pending_panic();
-                        x_81 = l_Ritsuryo_Cli_checkValue___closed__4();
+                        x_81 = l_Ritsuryo_Cli_checkValue___closed__6();
                         rt::check_pending_panic();
                         __frame.transfer(x_80);
                         x_82 = rt::lean_string_append(x_80, x_81);
@@ -142631,7 +143645,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                                     x_113 = l_String_intercalate(x_112, x_92);
                                     __frame.own(x_113, 1);
                                     rt::check_pending_panic();
-                                    x_114 = l_Ritsuryo_Cli_checkValue___closed__5();
+                                    x_114 = l_Ritsuryo_Cli_checkValue___closed__7();
                                     rt::check_pending_panic();
                                     __frame.transfer(x_113);
                                     x_115 = rt::lean_string_append(x_113, x_114);
@@ -142665,7 +143679,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                 return x_110;
             }
             14 => {
-                x_127 = l_Ritsuryo_Cli_checkValue___closed__6();
+                x_127 = l_Ritsuryo_Cli_checkValue___closed__8();
                 rt::check_pending_panic();
                 x_128 = l_Ritsuryo_Cli_synopsisOf___closed__5();
                 rt::check_pending_panic();
@@ -142675,7 +143689,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                 __frame.own(x_122, 1);
                 __frame.transfer(x_122);
                 __frame.transfer(x_129);
-                x_130 = l_List_mapTR_loop___at___00Ritsuryo_Cli_checkValue_spec__2(x_122, x_129);
+                x_130 = l_List_mapTR_loop___at___00Ritsuryo_Cli_checkValue_spec__1(x_122, x_129);
                 __frame.own(x_130, 1);
                 rt::check_pending_panic();
                 __frame.transfer(x_130);
@@ -142688,52 +143702,56 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                 rt::check_pending_panic();
                 __frame.transfer(x_131);
                 rt::lean_dec_ref(x_131);
-                x_133 = l_Ritsuryo_Cli_checkValue___closed__7();
+                x_133 = l_Ritsuryo_Cli_checkValue___closed__9();
                 rt::check_pending_panic();
                 __frame.transfer(x_132);
                 x_134 = rt::lean_string_append(x_132, x_133);
                 __frame.own(x_134, 1);
                 rt::check_pending_panic();
-                x_135 = rt::lean_array_size(x_123);
+                x_135 = l_Ritsuryo_Cli_checkValue___closed__10();
                 rt::check_pending_panic();
-                x_136 = 0usize;
+                x_136 = rt::lean_array_size(x_123);
+                rt::check_pending_panic();
+                x_137 = 0usize;
+                __frame.transfer(x_135);
+                x_138 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__6(x_1, x_122, x_134, x_123, x_136, x_137, x_135);
+                __frame.own(x_138, 1);
+                rt::check_pending_panic();
                 __frame.transfer(x_123);
-                x_137 = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__6(x_122, x_1, x_134, x_135, x_136, x_123);
-                __frame.own(x_137, 1);
-                rt::check_pending_panic();
+                rt::lean_dec_ref(x_123);
                 __frame.transfer(x_134);
                 rt::lean_dec_ref(x_134);
-                __frame.transfer(x_1);
-                rt::lean_dec_ref(x_1);
                 __frame.transfer(x_122);
                 rt::lean_dec(x_122);
-                match rt::lean_obj_tag(x_137) {
+                __frame.transfer(x_1);
+                rt::lean_dec_ref(x_1);
+                match rt::lean_obj_tag(x_138) {
                     0 => {
                         __frame.transfer(x_125);
                         rt::lean_del_object(x_125);
-                        x_138 = rt::lean_ctor_get(x_137, 0);
-                        x_145 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_137)) as u8;
-                        match x_145 as u32 {
+                        x_139 = rt::lean_ctor_get(x_138, 0);
+                        x_146 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_138)) as u8;
+                        match x_146 as u32 {
                             0 => {
                                 {
-                                    let t_0 = x_137;
-                                    let t_1 = x_145;
-                                    x_140 = t_0;
-                                    x_141 = t_1;
+                                    let t_0 = x_138;
+                                    let t_1 = x_146;
+                                    x_141 = t_0;
+                                    x_142 = t_1;
                                 }
                                 __blk = 15;
                                 continue 'body;
                             }
                             1 => {
-                                rt::lean_inc(x_138);
-                                __frame.own(x_138, 1);
-                                __frame.transfer(x_137);
-                                rt::lean_dec(x_137);
+                                rt::lean_inc(x_139);
+                                __frame.own(x_139, 1);
+                                __frame.transfer(x_138);
+                                rt::lean_dec(x_138);
                                 {
                                     let t_0 = rt::lean_box(0);
-                                    let t_1 = x_145;
-                                    x_140 = t_0;
-                                    x_141 = t_1;
+                                    let t_1 = x_146;
+                                    x_141 = t_0;
+                                    x_142 = t_1;
                                 }
                                 __blk = 15;
                                 continue 'body;
@@ -142742,29 +143760,29 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                         }
                     }
                     1 => {
-                        x_146 = rt::lean_ctor_get(x_137, 0);
-                        x_156 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_137)) as u8;
-                        match x_156 as u32 {
+                        x_147 = rt::lean_ctor_get(x_138, 0);
+                        x_157 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_138)) as u8;
+                        match x_157 as u32 {
                             0 => {
                                 {
-                                    let t_0 = x_137;
-                                    let t_1 = x_156;
-                                    x_148 = t_0;
-                                    x_149 = t_1;
+                                    let t_0 = x_138;
+                                    let t_1 = x_157;
+                                    x_149 = t_0;
+                                    x_150 = t_1;
                                 }
                                 __blk = 17;
                                 continue 'body;
                             }
                             1 => {
-                                rt::lean_inc(x_146);
-                                __frame.own(x_146, 1);
-                                __frame.transfer(x_137);
-                                rt::lean_dec(x_137);
+                                rt::lean_inc(x_147);
+                                __frame.own(x_147, 1);
+                                __frame.transfer(x_138);
+                                rt::lean_dec(x_138);
                                 {
                                     let t_0 = rt::lean_box(0);
-                                    let t_1 = x_156;
-                                    x_148 = t_0;
-                                    x_149 = t_1;
+                                    let t_1 = x_157;
+                                    x_149 = t_0;
+                                    x_150 = t_1;
                                 }
                                 __blk = 17;
                                 continue 'body;
@@ -142775,23 +143793,23 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                     _ => rt::lean_internal_panic_unreachable(),
                 }
             }
-            15 => match x_141 as u32 {
+            15 => match x_142 as u32 {
                 0 => {
                     {
-                        let t_0 = x_140;
-                        x_143 = t_0;
+                        let t_0 = x_141;
+                        x_144 = t_0;
                     }
                     __blk = 16;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_138);
-                    x_144 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_144, 0, x_138);
-                    __frame.own(x_144, 1);
+                    __frame.transfer(x_139);
+                    x_145 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_145, 0, x_139);
+                    __frame.own(x_145, 1);
                     {
-                        let t_0 = x_144;
-                        x_143 = t_0;
+                        let t_0 = x_145;
+                        x_144 = t_0;
                     }
                     __blk = 16;
                     continue 'body;
@@ -142799,53 +143817,53 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                 _ => rt::lean_internal_panic_unreachable(),
             },
             16 => {
-                __frame.transfer(x_143);
-                return x_143;
+                __frame.transfer(x_144);
+                return x_144;
             }
             17 => match x_126 as u32 {
                 0 => {
-                    __frame.transfer(x_146);
-                    rt::lean_ctor_set(x_125, 0, x_146);
+                    __frame.transfer(x_147);
+                    rt::lean_ctor_set(x_125, 0, x_147);
                     {
                         let t_0 = x_125;
-                        x_151 = t_0;
+                        x_152 = t_0;
                     }
                     __blk = 18;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_146);
-                    x_155 = rt::lean_alloc_ctor(4, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_155, 0, x_146);
-                    __frame.own(x_155, 1);
+                    __frame.transfer(x_147);
+                    x_156 = rt::lean_alloc_ctor(4, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_156, 0, x_147);
+                    __frame.own(x_156, 1);
                     {
-                        let t_0 = x_155;
-                        x_151 = t_0;
+                        let t_0 = x_156;
+                        x_152 = t_0;
                     }
                     __blk = 18;
                     continue 'body;
                 }
                 _ => rt::lean_internal_panic_unreachable(),
             },
-            18 => match x_149 as u32 {
+            18 => match x_150 as u32 {
                 0 => {
-                    __frame.transfer(x_151);
-                    rt::lean_ctor_set(x_148, 0, x_151);
+                    __frame.transfer(x_152);
+                    rt::lean_ctor_set(x_149, 0, x_152);
                     {
-                        let t_0 = x_148;
-                        x_153 = t_0;
+                        let t_0 = x_149;
+                        x_154 = t_0;
                     }
                     __blk = 19;
                     continue 'body;
                 }
                 1 => {
-                    __frame.transfer(x_151);
-                    x_154 = rt::lean_alloc_ctor(1, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_154, 0, x_151);
-                    __frame.own(x_154, 1);
+                    __frame.transfer(x_152);
+                    x_155 = rt::lean_alloc_ctor(1, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_155, 0, x_152);
+                    __frame.own(x_155, 1);
                     {
-                        let t_0 = x_154;
-                        x_153 = t_0;
+                        let t_0 = x_155;
+                        x_154 = t_0;
                     }
                     __blk = 19;
                     continue 'body;
@@ -142853,8 +143871,8 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue(mut x_1: Obj, mut x_2: Obj) -> Ob
                 _ => rt::lean_internal_panic_unreachable(),
             },
             19 => {
-                __frame.transfer(x_153);
-                return x_153;
+                __frame.transfer(x_154);
+                return x_154;
             }
             _ => rt::lean_internal_panic_unreachable(),
         }
@@ -142927,8 +143945,7 @@ pub(crate) unsafe fn l_List_mapTR_loop___at___00Ritsuryo_Cli_subcommandHelp_spec
     unreachable_code,
     clippy::all
 )]
-unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00__private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__6_spec__6___closed__0_init()
--> Obj {
+unsafe fn l_Ritsuryo_Cli_checkValue___closed__0_init() -> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
     x_1 = rt::lean_mk_string_unchecked(") には ", 9, 5);
@@ -142937,13 +143954,12 @@ unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00__p
     return x_1;
 }
 #[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00__private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__6_spec__6___closed__0()
--> Obj {
+pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__0() -> Obj {
     thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
     if let Some(v) = CELL.with(|c| c.get().copied()) {
         return v;
     }
-    let v = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00__private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__6_spec__6___closed__0_init();
+    let v = l_Ritsuryo_Cli_checkValue___closed__0_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -142957,8 +143973,7 @@ pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map__
     unreachable_code,
     clippy::all
 )]
-unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00__private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__6_spec__6___closed__1_init()
--> Obj {
+unsafe fn l_Ritsuryo_Cli_checkValue___closed__1_init() -> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
     x_1 = rt::lean_mk_string_unchecked(" を渡す", 10, 4);
@@ -142967,13 +143982,12 @@ unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00__p
     return x_1;
 }
 #[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00__private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__6_spec__6___closed__1()
--> Obj {
+pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__1() -> Obj {
     thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
     if let Some(v) = CELL.with(|c| c.get().copied()) {
         return v;
     }
-    let v = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00__private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__6_spec__6___closed__1_init();
+    let v = l_Ritsuryo_Cli_checkValue___closed__1_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -143162,10 +144176,10 @@ _ => rt::lean_internal_panic_unreachable(),
                             }
                         }
                         _ => {
-                            __frame.transfer(x_7);
-                            rt::lean_dec_ref(x_7);
                             __frame.transfer(x_8);
                             rt::lean_dec(x_8);
+                            __frame.transfer(x_7);
+                            rt::lean_dec_ref(x_7);
                             __frame.transfer(x_6);
                             rt::lean_dec_ref(x_6);
                             return x_3;
@@ -143401,7 +144415,7 @@ pub(crate) unsafe fn l_String_Slice_Pos_skipWhile___at___00Ritsuryo_Cli_isDigits
     unreachable_code,
     clippy::all
 )]
-unsafe fn l_Ritsuryo_Cli_checkValue___closed__0_init() -> Obj {
+unsafe fn l_Ritsuryo_Cli_checkValue___closed__2_init() -> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
     x_1 = rt::lean_mk_string_unchecked("YYYY-MM-DD 形式の日付", 26, 16);
@@ -143410,12 +144424,12 @@ unsafe fn l_Ritsuryo_Cli_checkValue___closed__0_init() -> Obj {
     return x_1;
 }
 #[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__0() -> Obj {
+pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__2() -> Obj {
     thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
     if let Some(v) = CELL.with(|c| c.get().copied()) {
         return v;
     }
-    let v = l_Ritsuryo_Cli_checkValue___closed__0_init();
+    let v = l_Ritsuryo_Cli_checkValue___closed__2_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -143462,7 +144476,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkField___closed__0() -> Obj {
     unreachable_code,
     clippy::all
 )]
-unsafe fn l_Ritsuryo_Cli_checkValue___closed__1_init() -> Obj {
+unsafe fn l_Ritsuryo_Cli_checkValue___closed__3_init() -> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
     x_1 = rt::lean_mk_string_unchecked("0 以上の整数", 17, 7);
@@ -143471,12 +144485,12 @@ unsafe fn l_Ritsuryo_Cli_checkValue___closed__1_init() -> Obj {
     return x_1;
 }
 #[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__1() -> Obj {
+pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__3() -> Obj {
     thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
     if let Some(v) = CELL.with(|c| c.get().copied()) {
         return v;
     }
-    let v = l_Ritsuryo_Cli_checkValue___closed__1_init();
+    let v = l_Ritsuryo_Cli_checkValue___closed__3_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -143490,7 +144504,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__1() -> Obj {
     unreachable_code,
     clippy::all
 )]
-unsafe fn l_Ritsuryo_Cli_checkValue___closed__2_init() -> Obj {
+unsafe fn l_Ritsuryo_Cli_checkValue___closed__4_init() -> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
     x_1 = rt::lean_mk_string_unchecked("真偽値", 9, 3);
@@ -143499,12 +144513,12 @@ unsafe fn l_Ritsuryo_Cli_checkValue___closed__2_init() -> Obj {
     return x_1;
 }
 #[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__2() -> Obj {
+pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__4() -> Obj {
     thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
     if let Some(v) = CELL.with(|c| c.get().copied()) {
         return v;
     }
-    let v = l_Ritsuryo_Cli_checkValue___closed__2_init();
+    let v = l_Ritsuryo_Cli_checkValue___closed__4_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -143668,7 +144682,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_validDecimal(mut x_1: Obj) -> u8 {
     unreachable_code,
     clippy::all
 )]
-unsafe fn l_Ritsuryo_Cli_checkValue___closed__3_init() -> Obj {
+unsafe fn l_Ritsuryo_Cli_checkValue___closed__5_init() -> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
     x_1 = rt::lean_mk_string_unchecked("小数第1位までの数", 25, 9);
@@ -143677,12 +144691,12 @@ unsafe fn l_Ritsuryo_Cli_checkValue___closed__3_init() -> Obj {
     return x_1;
 }
 #[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__3() -> Obj {
+pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__5() -> Obj {
     thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
     if let Some(v) = CELL.with(|c| c.get().copied()) {
         return v;
     }
-    let v = l_Ritsuryo_Cli_checkValue___closed__3_init();
+    let v = l_Ritsuryo_Cli_checkValue___closed__5_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -143781,7 +144795,7 @@ pub(crate) unsafe fn l_List_mapTR_loop___at___00Ritsuryo_Cli_typeName_spec__0___
     unreachable_code,
     clippy::all
 )]
-unsafe fn l_Ritsuryo_Cli_checkValue___closed__4_init() -> Obj {
+unsafe fn l_Ritsuryo_Cli_checkValue___closed__6_init() -> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
     x_1 = rt::lean_mk_string_unchecked(" のいずれか", 16, 6);
@@ -143790,12 +144804,12 @@ unsafe fn l_Ritsuryo_Cli_checkValue___closed__4_init() -> Obj {
     return x_1;
 }
 #[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__4() -> Obj {
+pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__6() -> Obj {
     thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
     if let Some(v) = CELL.with(|c| c.get().copied()) {
         return v;
     }
-    let v = l_Ritsuryo_Cli_checkValue___closed__4_init();
+    let v = l_Ritsuryo_Cli_checkValue___closed__6_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -143893,7 +144907,7 @@ pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any__
     unreachable_code,
     clippy::all
 )]
-unsafe fn l_Ritsuryo_Cli_checkValue___closed__5_init() -> Obj {
+unsafe fn l_Ritsuryo_Cli_checkValue___closed__7_init() -> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
     x_1 = rt::lean_mk_string_unchecked(" の並び", 10, 4);
@@ -143902,12 +144916,12 @@ unsafe fn l_Ritsuryo_Cli_checkValue___closed__5_init() -> Obj {
     return x_1;
 }
 #[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__5() -> Obj {
+pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__7() -> Obj {
     thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
     if let Some(v) = CELL.with(|c| c.get().copied()) {
         return v;
     }
-    let v = l_Ritsuryo_Cli_checkValue___closed__5_init();
+    let v = l_Ritsuryo_Cli_checkValue___closed__7_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -143921,7 +144935,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__5() -> Obj {
     unreachable_code,
     clippy::all
 )]
-unsafe fn l_Ritsuryo_Cli_checkValue___closed__6_init() -> Obj {
+unsafe fn l_Ritsuryo_Cli_checkValue___closed__8_init() -> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
     x_1 = rt::lean_mk_string_unchecked("構造体（", 12, 4);
@@ -143930,12 +144944,12 @@ unsafe fn l_Ritsuryo_Cli_checkValue___closed__6_init() -> Obj {
     return x_1;
 }
 #[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__6() -> Obj {
+pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__8() -> Obj {
     thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
     if let Some(v) = CELL.with(|c| c.get().copied()) {
         return v;
     }
-    let v = l_Ritsuryo_Cli_checkValue___closed__6_init();
+    let v = l_Ritsuryo_Cli_checkValue___closed__8_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -143978,7 +144992,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_synopsisOf___closed__5() -> Obj {
     unused_unsafe,
     clippy::all
 )]
-pub(crate) unsafe fn l_List_mapTR_loop___at___00Ritsuryo_Cli_checkValue_spec__2(
+pub(crate) unsafe fn l_List_mapTR_loop___at___00Ritsuryo_Cli_checkValue_spec__1(
     mut x_1: Obj,
     mut x_2: Obj,
 ) -> Obj {
@@ -144051,7 +145065,7 @@ pub(crate) unsafe fn l_List_mapTR_loop___at___00Ritsuryo_Cli_checkValue_spec__2(
                 __frame.own(x_9, 1);
                 __frame.transfer(x_4);
                 rt::lean_dec(x_4);
-                x_10 = l_List_mapTR_loop___at___00Ritsuryo_Cli_checkValue_spec__2___closed__0();
+                x_10 = l_List_mapTR_loop___at___00Ritsuryo_Cli_checkValue_spec__1___closed__0();
                 rt::check_pending_panic();
                 __frame.transfer(x_9);
                 x_11 = rt::lean_string_append(x_9, x_10);
@@ -144112,7 +145126,7 @@ pub(crate) unsafe fn l_List_mapTR_loop___at___00Ritsuryo_Cli_checkValue_spec__2(
     unreachable_code,
     clippy::all
 )]
-unsafe fn l_List_mapTR_loop___at___00Ritsuryo_Cli_checkValue_spec__2___closed__0_init() -> Obj {
+unsafe fn l_List_mapTR_loop___at___00Ritsuryo_Cli_checkValue_spec__1___closed__0_init() -> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
     x_1 = rt::lean_mk_string_unchecked("=…", 4, 2);
@@ -144121,13 +145135,13 @@ unsafe fn l_List_mapTR_loop___at___00Ritsuryo_Cli_checkValue_spec__2___closed__0
     return x_1;
 }
 #[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_List_mapTR_loop___at___00Ritsuryo_Cli_checkValue_spec__2___closed__0() -> Obj
+pub(crate) unsafe fn l_List_mapTR_loop___at___00Ritsuryo_Cli_checkValue_spec__1___closed__0() -> Obj
 {
     thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
     if let Some(v) = CELL.with(|c| c.get().copied()) {
         return v;
     }
-    let v = l_List_mapTR_loop___at___00Ritsuryo_Cli_checkValue_spec__2___closed__0_init();
+    let v = l_List_mapTR_loop___at___00Ritsuryo_Cli_checkValue_spec__1___closed__0_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -144141,7 +145155,7 @@ pub(crate) unsafe fn l_List_mapTR_loop___at___00Ritsuryo_Cli_checkValue_spec__2_
     unreachable_code,
     clippy::all
 )]
-unsafe fn l_Ritsuryo_Cli_checkValue___closed__7_init() -> Obj {
+unsafe fn l_Ritsuryo_Cli_checkValue___closed__9_init() -> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
     x_1 = rt::lean_mk_string_unchecked("）の並び", 12, 4);
@@ -144150,12 +145164,44 @@ unsafe fn l_Ritsuryo_Cli_checkValue___closed__7_init() -> Obj {
     return x_1;
 }
 #[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__7() -> Obj {
+pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__9() -> Obj {
     thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
     if let Some(v) = CELL.with(|c| c.get().copied()) {
         return v;
     }
-    let v = l_Ritsuryo_Cli_checkValue___closed__7_init();
+    let v = l_Ritsuryo_Cli_checkValue___closed__9_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l_Ritsuryo_Cli_checkValue___closed__10_init() -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    let mut x_2: Obj = rt::lean_box(0);
+    x_1 = rt::lean_unsigned_to_nat(0u32);
+    __frame.own(x_1, 1);
+    x_2 = rt::lean_mk_empty_array_with_capacity(x_1);
+    __frame.own(x_2, 1);
+    rt::check_pending_panic();
+    __frame.transfer(x_2);
+    return x_2;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__10() -> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l_Ritsuryo_Cli_checkValue___closed__10_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -144170,360 +145216,18 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkValue___closed__7() -> Obj {
     unused_unsafe,
     clippy::all
 )]
-pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__6(
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__6(
     mut x_1: Obj,
     mut x_2: Obj,
     mut x_3: Obj,
-    mut x_4: usize,
+    mut x_4: Obj,
     mut x_5: usize,
-    mut x_6: Obj,
+    mut x_6: usize,
+    mut x_7: Obj,
 ) -> Obj {
     let mut __frame = rt::PanicFrame::new();
-    __frame.own(x_6, 1);
-    let mut x_7: u8 = 0;
-    let mut x_8: Obj = rt::lean_box(0);
-    let mut x_9: Obj = rt::lean_box(0);
-    let mut x_10: Obj = rt::lean_box(0);
-    let mut x_12: Obj = rt::lean_box(0);
-    let mut x_13: u8 = 0;
-    let mut x_14: usize = 0;
-    let mut x_15: usize = 0;
-    let mut x_16: Obj = rt::lean_box(0);
-    let mut x_17: Obj = rt::lean_box(0);
-    let mut x_18: Obj = rt::lean_box(0);
-    let mut x_19: Obj = rt::lean_box(0);
-    let mut x_20: Obj = rt::lean_box(0);
-    let mut x_22: Obj = rt::lean_box(0);
-    let mut x_23: u8 = 0;
-    let mut x_25: Obj = rt::lean_box(0);
-    let mut x_26: Obj = rt::lean_box(0);
-    let mut x_27: u8 = 0;
-    let mut x_28: Obj = rt::lean_box(0);
-    let mut x_29: Obj = rt::lean_box(0);
-    let mut x_31: Obj = rt::lean_box(0);
-    let mut x_32: usize = 0;
-    let mut x_33: usize = 0;
-    let mut x_34: Obj = rt::lean_box(0);
-    let mut x_35: Obj = rt::lean_box(0);
-    let mut x_36: Obj = rt::lean_box(0);
-    let mut x_37: u8 = 0;
-    let mut x_38: Obj = rt::lean_box(0);
-    let mut x_39: Obj = rt::lean_box(0);
-    let mut x_40: Obj = rt::lean_box(0);
-    let mut x_41: Obj = rt::lean_box(0);
-    let mut x_42: Obj = rt::lean_box(0);
-    let mut x_43: Obj = rt::lean_box(0);
-    let mut x_44: Obj = rt::lean_box(0);
-    let mut x_45: Obj = rt::lean_box(0);
-    let mut x_46: Obj = rt::lean_box(0);
-    let mut x_47: Obj = rt::lean_box(0);
-    let mut x_48: Obj = rt::lean_box(0);
-    let mut x_49: Obj = rt::lean_box(0);
-    let mut x_50: Obj = rt::lean_box(0);
-    let mut x_51: Obj = rt::lean_box(0);
-    let mut __blk: u32 = 0;
-    'body: loop {
-        match __blk {
-            0 => {
-                x_7 = rt::lean_usize_dec_lt(x_5, x_4);
-                rt::check_pending_panic();
-                match x_7 as u32 {
-                    0 => {
-                        __frame.transfer(x_6);
-                        x_8 =
-                            rt::lean_alloc_ctor(1, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                        rt::lean_ctor_set(x_8, 0, x_6);
-                        __frame.own(x_8, 1);
-                        __frame.transfer(x_8);
-                        return x_8;
-                    }
-                    1 => {
-                        x_9 = rt::lean_array_uget(x_6, x_5);
-                        __frame.own(x_9, 1);
-                        rt::check_pending_panic();
-                        match rt::lean_obj_tag(x_9) {
-                            5 => {
-                                x_10 = rt::lean_ctor_get(x_9, 0);
-                                x_37 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_9))
-                                    as u8;
-                                match x_37 as u32 {
-                                    0 => {
-                                        {
-                                            let t_0 = x_9;
-                                            let t_1 = x_37;
-                                            x_12 = t_0;
-                                            x_13 = t_1;
-                                        }
-                                        __blk = 1;
-                                        continue 'body;
-                                    }
-                                    1 => {
-                                        rt::lean_inc(x_10);
-                                        __frame.own(x_10, 1);
-                                        __frame.transfer(x_9);
-                                        rt::lean_dec(x_9);
-                                        {
-                                            let t_0 = rt::lean_box(0);
-                                            let t_1 = x_37;
-                                            x_12 = t_0;
-                                            x_13 = t_1;
-                                        }
-                                        __blk = 1;
-                                        continue 'body;
-                                    }
-                                    _ => rt::lean_internal_panic_unreachable(),
-                                }
-                            }
-                            _ => {
-                                __frame.transfer(x_9);
-                                rt::lean_dec(x_9);
-                                __frame.transfer(x_6);
-                                rt::lean_dec_ref(x_6);
-                                x_38 = rt::lean_ctor_get(x_2, 0);
-                                x_39 = l_Ritsuryo_Cli_synopsisOf___closed__2();
-                                rt::check_pending_panic();
-                                __frame.transfer(x_39);
-                                x_40 = rt::lean_string_append(x_39, x_38);
-                                __frame.own(x_40, 1);
-                                rt::check_pending_panic();
-                                x_41 = l_List_mapTR_loop___at___00Ritsuryo_Cli_subcommandHelp_spec__1___closed__1();
-                                rt::check_pending_panic();
-                                __frame.transfer(x_40);
-                                x_42 = rt::lean_string_append(x_40, x_41);
-                                __frame.own(x_42, 1);
-                                rt::check_pending_panic();
-                                x_43 = l_Ritsuryo_Cli_Param_key(x_2);
-                                __frame.own(x_43, 1);
-                                rt::check_pending_panic();
-                                __frame.transfer(x_42);
-                                x_44 = rt::lean_string_append(x_42, x_43);
-                                __frame.own(x_44, 1);
-                                rt::check_pending_panic();
-                                __frame.transfer(x_43);
-                                rt::lean_dec_ref(x_43);
-                                x_45 = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00__private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__6_spec__6___closed__0();
-                                rt::check_pending_panic();
-                                __frame.transfer(x_44);
-                                x_46 = rt::lean_string_append(x_44, x_45);
-                                __frame.own(x_46, 1);
-                                rt::check_pending_panic();
-                                __frame.transfer(x_46);
-                                x_47 = rt::lean_string_append(x_46, x_3);
-                                __frame.own(x_47, 1);
-                                rt::check_pending_panic();
-                                x_48 = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00__private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__6_spec__6___closed__1();
-                                rt::check_pending_panic();
-                                __frame.transfer(x_47);
-                                x_49 = rt::lean_string_append(x_47, x_48);
-                                __frame.own(x_49, 1);
-                                rt::check_pending_panic();
-                                __frame.transfer(x_49);
-                                x_50 = l_Ritsuryo_Cli_usageError(x_49);
-                                __frame.own(x_50, 1);
-                                rt::check_pending_panic();
-                                __frame.transfer(x_50);
-                                x_51 = rt::lean_alloc_ctor(
-                                    0,
-                                    1,
-                                    0 * core::mem::size_of::<usize>() as u32 + 0,
-                                );
-                                rt::lean_ctor_set(x_51, 0, x_50);
-                                __frame.own(x_51, 1);
-                                __frame.transfer(x_51);
-                                return x_51;
-                            }
-                        }
-                    }
-                    _ => rt::lean_internal_panic_unreachable(),
-                }
-            }
-            1 => {
-                x_14 = rt::lean_array_size(x_10);
-                rt::check_pending_panic();
-                x_15 = 0usize;
-                __frame.transfer(x_10);
-                x_16 = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__3(x_1, x_2, x_14, x_15, x_10);
-                __frame.own(x_16, 1);
-                rt::check_pending_panic();
-                match rt::lean_obj_tag(x_16) {
-                    0 => {
-                        __frame.transfer(x_12);
-                        rt::lean_del_object(x_12);
-                        __frame.transfer(x_6);
-                        rt::lean_dec_ref(x_6);
-                        __frame.transfer(x_16);
-                        return x_16;
-                    }
-                    1 => {
-                        x_17 = rt::lean_ctor_get(x_16, 0);
-                        rt::lean_inc(x_17);
-                        __frame.own(x_17, 1);
-                        __frame.transfer(x_16);
-                        rt::lean_dec_ref(x_16);
-                        x_18 = rt::lean_box(0);
-                        __frame.own(x_18, 1);
-                        __frame.transfer(x_18);
-                        x_19 =
-                            l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg(
-                                x_2, x_17, x_1, x_18,
-                            );
-                        __frame.own(x_19, 1);
-                        rt::check_pending_panic();
-                        match rt::lean_obj_tag(x_19) {
-                            0 => {
-                                __frame.transfer(x_17);
-                                rt::lean_dec(x_17);
-                                __frame.transfer(x_12);
-                                rt::lean_del_object(x_12);
-                                __frame.transfer(x_6);
-                                rt::lean_dec_ref(x_6);
-                                x_20 = rt::lean_ctor_get(x_19, 0);
-                                x_27 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_19))
-                                    as u8;
-                                match x_27 as u32 {
-                                    0 => {
-                                        {
-                                            let t_0 = x_19;
-                                            let t_1 = x_27;
-                                            x_22 = t_0;
-                                            x_23 = t_1;
-                                        }
-                                        __blk = 2;
-                                        continue 'body;
-                                    }
-                                    1 => {
-                                        rt::lean_inc(x_20);
-                                        __frame.own(x_20, 1);
-                                        __frame.transfer(x_19);
-                                        rt::lean_dec(x_19);
-                                        {
-                                            let t_0 = rt::lean_box(0);
-                                            let t_1 = x_27;
-                                            x_22 = t_0;
-                                            x_23 = t_1;
-                                        }
-                                        __blk = 2;
-                                        continue 'body;
-                                    }
-                                    _ => rt::lean_internal_panic_unreachable(),
-                                }
-                            }
-                            1 => {
-                                __frame.transfer(x_19);
-                                rt::lean_dec_ref(x_19);
-                                x_28 = rt::lean_unsigned_to_nat(0u32);
-                                __frame.own(x_28, 1);
-                                __frame.transfer(x_6);
-                                __frame.transfer(x_28);
-                                x_29 = rt::lean_array_uset(x_6, x_5, x_28);
-                                __frame.own(x_29, 1);
-                                rt::check_pending_panic();
-                                match x_13 as u32 {
-                                    0 => {
-                                        __frame.transfer(x_17);
-                                        rt::lean_ctor_set(x_12, 0, x_17);
-                                        {
-                                            let t_0 = x_12;
-                                            x_31 = t_0;
-                                        }
-                                        __blk = 4;
-                                        continue 'body;
-                                    }
-                                    1 => {
-                                        __frame.transfer(x_17);
-                                        x_36 = rt::lean_alloc_ctor(
-                                            5,
-                                            1,
-                                            0 * core::mem::size_of::<usize>() as u32 + 0,
-                                        );
-                                        rt::lean_ctor_set(x_36, 0, x_17);
-                                        __frame.own(x_36, 1);
-                                        {
-                                            let t_0 = x_36;
-                                            x_31 = t_0;
-                                        }
-                                        __blk = 4;
-                                        continue 'body;
-                                    }
-                                    _ => rt::lean_internal_panic_unreachable(),
-                                }
-                            }
-                            _ => rt::lean_internal_panic_unreachable(),
-                        }
-                    }
-                    _ => rt::lean_internal_panic_unreachable(),
-                }
-            }
-            2 => match x_23 as u32 {
-                0 => {
-                    {
-                        let t_0 = x_22;
-                        x_25 = t_0;
-                    }
-                    __blk = 3;
-                    continue 'body;
-                }
-                1 => {
-                    __frame.transfer(x_20);
-                    x_26 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_26, 0, x_20);
-                    __frame.own(x_26, 1);
-                    {
-                        let t_0 = x_26;
-                        x_25 = t_0;
-                    }
-                    __blk = 3;
-                    continue 'body;
-                }
-                _ => rt::lean_internal_panic_unreachable(),
-            },
-            3 => {
-                __frame.transfer(x_25);
-                return x_25;
-            }
-            4 => {
-                x_32 = 1usize;
-                x_33 = rt::lean_usize_add(x_5, x_32);
-                rt::check_pending_panic();
-                __frame.transfer(x_29);
-                __frame.transfer(x_31);
-                x_34 = rt::lean_array_uset(x_29, x_5, x_31);
-                __frame.own(x_34, 1);
-                rt::check_pending_panic();
-                __frame.transfer(x_34);
-                x_35 = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00__private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__6_spec__6(x_1, x_2, x_3, x_4, x_33, x_34);
-                __frame.own(x_35, 1);
-                rt::check_pending_panic();
-                __frame.transfer(x_35);
-                return x_35;
-            }
-            _ => rt::lean_internal_panic_unreachable(),
-        }
-    }
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    unused_unsafe,
-    clippy::all
-)]
-pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__3(
-    mut x_1: Obj,
-    mut x_2: Obj,
-    mut x_3: usize,
-    mut x_4: usize,
-    mut x_5: Obj,
-) -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    __frame.own(x_5, 1);
-    let mut x_6: u8 = 0;
-    let mut x_7: Obj = rt::lean_box(0);
-    let mut x_8: Obj = rt::lean_box(0);
+    __frame.own(x_7, 1);
+    let mut x_8: u8 = 0;
     let mut x_9: Obj = rt::lean_box(0);
     let mut x_10: Obj = rt::lean_box(0);
     let mut x_11: Obj = rt::lean_box(0);
@@ -144538,132 +145242,309 @@ pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map__
     let mut x_20: Obj = rt::lean_box(0);
     let mut x_21: Obj = rt::lean_box(0);
     let mut x_22: Obj = rt::lean_box(0);
-    let mut x_24: Obj = rt::lean_box(0);
-    let mut x_25: u8 = 0;
-    let mut x_26: Obj = rt::lean_box(0);
-    let mut x_28: Obj = rt::lean_box(0);
-    let mut x_29: u8 = 0;
+    let mut x_23: Obj = rt::lean_box(0);
+    let mut x_25: Obj = rt::lean_box(0);
+    let mut x_26: u8 = 0;
+    let mut x_27: Obj = rt::lean_box(0);
+    let mut x_28: usize = 0;
+    let mut x_29: usize = 0;
     let mut x_30: Obj = rt::lean_box(0);
     let mut x_31: Obj = rt::lean_box(0);
-    let mut x_32: Obj = rt::lean_box(0);
     let mut x_33: Obj = rt::lean_box(0);
-    let mut x_34: Obj = rt::lean_box(0);
-    let mut x_35: Obj = rt::lean_box(0);
+    let mut x_34: u8 = 0;
     let mut x_36: Obj = rt::lean_box(0);
     let mut x_37: Obj = rt::lean_box(0);
-    let mut x_38: Obj = rt::lean_box(0);
+    let mut x_38: u8 = 0;
     let mut x_39: Obj = rt::lean_box(0);
+    let mut x_40: Obj = rt::lean_box(0);
     let mut x_41: Obj = rt::lean_box(0);
     let mut x_42: Obj = rt::lean_box(0);
-    let mut x_43: Obj = rt::lean_box(0);
     let mut x_44: Obj = rt::lean_box(0);
-    let mut x_45: Obj = rt::lean_box(0);
+    let mut x_45: u8 = 0;
     let mut x_47: Obj = rt::lean_box(0);
-    let mut x_48: usize = 0;
-    let mut x_49: usize = 0;
-    let mut x_50: Obj = rt::lean_box(0);
+    let mut x_48: Obj = rt::lean_box(0);
+    let mut x_49: u8 = 0;
     let mut x_51: Obj = rt::lean_box(0);
     let mut x_52: Obj = rt::lean_box(0);
-    let mut x_53: u8 = 0;
-    let mut x_54: Obj = rt::lean_box(0);
-    let mut x_55: u8 = 0;
+    let mut x_53: usize = 0;
+    let mut x_54: usize = 0;
+    let mut x_55: Obj = rt::lean_box(0);
+    let mut x_56: Obj = rt::lean_box(0);
+    let mut x_57: u8 = 0;
+    let mut x_58: Obj = rt::lean_box(0);
+    let mut x_59: Obj = rt::lean_box(0);
+    let mut x_60: Obj = rt::lean_box(0);
+    let mut x_61: Obj = rt::lean_box(0);
+    let mut x_62: Obj = rt::lean_box(0);
+    let mut x_63: Obj = rt::lean_box(0);
+    let mut x_64: Obj = rt::lean_box(0);
     let mut __blk: u32 = 0;
     'body: loop {
         match __blk {
             0 => {
-                x_6 = rt::lean_usize_dec_lt(x_4, x_3);
+                x_8 = rt::lean_usize_dec_lt(x_6, x_5);
                 rt::check_pending_panic();
-                match x_6 as u32 {
+                match x_8 as u32 {
                     0 => {
-                        __frame.transfer(x_5);
-                        x_7 =
-                            rt::lean_alloc_ctor(1, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                        rt::lean_ctor_set(x_7, 0, x_5);
-                        __frame.own(x_7, 1);
                         __frame.transfer(x_7);
-                        return x_7;
+                        x_9 =
+                            rt::lean_alloc_ctor(1, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                        rt::lean_ctor_set(x_9, 0, x_7);
+                        __frame.own(x_9, 1);
+                        __frame.transfer(x_9);
+                        return x_9;
                     }
                     1 => {
-                        x_8 = rt::lean_array_uget_borrowed(x_5, x_4);
-                        rt::check_pending_panic();
-                        x_9 = rt::lean_ctor_get(x_8, 0);
-                        rt::lean_inc(x_9);
-                        __frame.own(x_9, 1);
-                        x_10 = rt::lean_ctor_get(x_8, 1);
-                        x_11 = l_List_find_x3f___at___00Ritsuryo_Cli_checkValue_spec__1(x_9, x_1);
+                        x_10 = rt::lean_ctor_get(x_1, 0);
+                        x_11 = rt::lean_array_uget(x_4, x_6);
                         __frame.own(x_11, 1);
                         rt::check_pending_panic();
+                        x_12 = l_Ritsuryo_Cli_synopsisOf___closed__2();
+                        rt::check_pending_panic();
+                        __frame.transfer(x_12);
+                        x_13 = rt::lean_string_append(x_12, x_10);
+                        __frame.own(x_13, 1);
+                        rt::check_pending_panic();
+                        x_14 = l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg___closed__0();
+                        rt::check_pending_panic();
+                        __frame.transfer(x_13);
+                        x_15 = rt::lean_string_append(x_13, x_14);
+                        __frame.own(x_15, 1);
+                        rt::check_pending_panic();
+                        x_16 = rt::lean_array_get_size(x_7);
+                        __frame.own(x_16, 1);
+                        rt::check_pending_panic();
+                        x_17 = rt::lean_unsigned_to_nat(1u32);
+                        __frame.own(x_17, 1);
+                        x_18 = rt::lean_nat_add(x_16, x_17);
+                        __frame.own(x_18, 1);
+                        rt::check_pending_panic();
+                        __frame.transfer(x_18);
+                        x_19 = l_Nat_reprFast(x_18);
+                        __frame.own(x_19, 1);
+                        rt::check_pending_panic();
+                        __frame.transfer(x_15);
+                        x_20 = rt::lean_string_append(x_15, x_19);
+                        __frame.own(x_20, 1);
+                        rt::check_pending_panic();
+                        __frame.transfer(x_19);
+                        rt::lean_dec_ref(x_19);
+                        x_21 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__6___closed__0();
+                        rt::check_pending_panic();
+                        __frame.transfer(x_20);
+                        x_22 = rt::lean_string_append(x_20, x_21);
+                        __frame.own(x_22, 1);
+                        rt::check_pending_panic();
                         match rt::lean_obj_tag(x_11) {
-                            0 => {
-                                __frame.transfer(x_5);
-                                rt::lean_dec_ref(x_5);
-                                x_12 = rt::lean_ctor_get(x_2, 0);
-                                x_13 = l_Ritsuryo_Cli_synopsisOf___closed__2();
-                                rt::check_pending_panic();
-                                __frame.transfer(x_13);
-                                x_14 = rt::lean_string_append(x_13, x_12);
-                                __frame.own(x_14, 1);
-                                rt::check_pending_panic();
-                                x_15 = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__3___closed__0();
-                                rt::check_pending_panic();
-                                __frame.transfer(x_14);
-                                x_16 = rt::lean_string_append(x_14, x_15);
-                                __frame.own(x_16, 1);
-                                rt::check_pending_panic();
-                                __frame.transfer(x_16);
-                                x_17 = rt::lean_string_append(x_16, x_9);
-                                __frame.own(x_17, 1);
-                                rt::check_pending_panic();
-                                __frame.transfer(x_9);
-                                rt::lean_dec(x_9);
-                                x_18 = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__3___closed__1();
-                                rt::check_pending_panic();
-                                __frame.transfer(x_17);
-                                x_19 = rt::lean_string_append(x_17, x_18);
-                                __frame.own(x_19, 1);
-                                rt::check_pending_panic();
-                                __frame.transfer(x_19);
-                                x_20 = l_Ritsuryo_Cli_usageError(x_19);
-                                __frame.own(x_20, 1);
-                                rt::check_pending_panic();
-                                __frame.transfer(x_20);
-                                x_21 = rt::lean_alloc_ctor(
-                                    0,
-                                    1,
-                                    0 * core::mem::size_of::<usize>() as u32 + 0,
-                                );
-                                rt::lean_ctor_set(x_21, 0, x_20);
-                                __frame.own(x_21, 1);
-                                __frame.transfer(x_21);
-                                return x_21;
-                            }
-                            1 => {
-                                x_22 = rt::lean_ctor_get(x_11, 0);
-                                x_55 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_11))
+                            5 => {
+                                x_23 = rt::lean_ctor_get(x_11, 0);
+                                x_57 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_11))
                                     as u8;
-                                match x_55 as u32 {
+                                match x_57 as u32 {
                                     0 => {
                                         {
                                             let t_0 = x_11;
-                                            let t_1 = x_55;
-                                            x_24 = t_0;
-                                            x_25 = t_1;
+                                            let t_1 = x_57;
+                                            x_25 = t_0;
+                                            x_26 = t_1;
                                         }
                                         __blk = 1;
                                         continue 'body;
                                     }
                                     1 => {
-                                        rt::lean_inc(x_22);
-                                        __frame.own(x_22, 1);
+                                        rt::lean_inc(x_23);
+                                        __frame.own(x_23, 1);
                                         __frame.transfer(x_11);
                                         rt::lean_dec(x_11);
                                         {
                                             let t_0 = rt::lean_box(0);
-                                            let t_1 = x_55;
-                                            x_24 = t_0;
-                                            x_25 = t_1;
+                                            let t_1 = x_57;
+                                            x_25 = t_0;
+                                            x_26 = t_1;
                                         }
                                         __blk = 1;
+                                        continue 'body;
+                                    }
+                                    _ => rt::lean_internal_panic_unreachable(),
+                                }
+                            }
+                            _ => {
+                                __frame.transfer(x_11);
+                                rt::lean_dec(x_11);
+                                __frame.transfer(x_7);
+                                rt::lean_dec_ref(x_7);
+                                x_58 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__6___closed__2();
+                                rt::check_pending_panic();
+                                __frame.transfer(x_22);
+                                x_59 = rt::lean_string_append(x_22, x_58);
+                                __frame.own(x_59, 1);
+                                rt::check_pending_panic();
+                                __frame.transfer(x_59);
+                                x_60 = rt::lean_string_append(x_59, x_3);
+                                __frame.own(x_60, 1);
+                                rt::check_pending_panic();
+                                x_61 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__6___closed__3();
+                                rt::check_pending_panic();
+                                __frame.transfer(x_60);
+                                x_62 = rt::lean_string_append(x_60, x_61);
+                                __frame.own(x_62, 1);
+                                rt::check_pending_panic();
+                                __frame.transfer(x_62);
+                                x_63 = l_Ritsuryo_Cli_usageError(x_62);
+                                __frame.own(x_63, 1);
+                                rt::check_pending_panic();
+                                __frame.transfer(x_63);
+                                x_64 = rt::lean_alloc_ctor(
+                                    0,
+                                    1,
+                                    0 * core::mem::size_of::<usize>() as u32 + 0,
+                                );
+                                rt::lean_ctor_set(x_64, 0, x_63);
+                                __frame.own(x_64, 1);
+                                __frame.transfer(x_64);
+                                return x_64;
+                            }
+                        }
+                    }
+                    _ => rt::lean_internal_panic_unreachable(),
+                }
+            }
+            1 => {
+                x_27 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__6___closed__1();
+                rt::check_pending_panic();
+                x_28 = rt::lean_array_size(x_23);
+                rt::check_pending_panic();
+                x_29 = 0usize;
+                rt::lean_inc_ref(x_22);
+                __frame.own(x_22, 1);
+                __frame.transfer(x_22);
+                __frame.transfer(x_27);
+                x_30 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__4(x_2, x_22, x_23, x_28, x_29, x_27);
+                __frame.own(x_30, 1);
+                rt::check_pending_panic();
+                __frame.transfer(x_23);
+                rt::lean_dec_ref(x_23);
+                match rt::lean_obj_tag(x_30) {
+                    0 => {
+                        __frame.transfer(x_25);
+                        rt::lean_del_object(x_25);
+                        __frame.transfer(x_22);
+                        rt::lean_dec_ref(x_22);
+                        __frame.transfer(x_7);
+                        rt::lean_dec_ref(x_7);
+                        x_31 = rt::lean_ctor_get(x_30, 0);
+                        x_38 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_30)) as u8;
+                        match x_38 as u32 {
+                            0 => {
+                                {
+                                    let t_0 = x_30;
+                                    let t_1 = x_38;
+                                    x_33 = t_0;
+                                    x_34 = t_1;
+                                }
+                                __blk = 2;
+                                continue 'body;
+                            }
+                            1 => {
+                                rt::lean_inc(x_31);
+                                __frame.own(x_31, 1);
+                                __frame.transfer(x_30);
+                                rt::lean_dec(x_30);
+                                {
+                                    let t_0 = rt::lean_box(0);
+                                    let t_1 = x_38;
+                                    x_33 = t_0;
+                                    x_34 = t_1;
+                                }
+                                __blk = 2;
+                                continue 'body;
+                            }
+                            _ => rt::lean_internal_panic_unreachable(),
+                        }
+                    }
+                    1 => {
+                        x_39 = rt::lean_ctor_get(x_30, 0);
+                        rt::lean_inc(x_39);
+                        __frame.own(x_39, 1);
+                        __frame.transfer(x_30);
+                        rt::lean_dec_ref(x_30);
+                        x_40 = rt::lean_box(0);
+                        __frame.own(x_40, 1);
+                        __frame.transfer(x_22);
+                        __frame.transfer(x_40);
+                        x_41 =
+                            l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg(
+                                x_22, x_39, x_2, x_40,
+                            );
+                        __frame.own(x_41, 1);
+                        rt::check_pending_panic();
+                        match rt::lean_obj_tag(x_41) {
+                            0 => {
+                                __frame.transfer(x_39);
+                                rt::lean_dec(x_39);
+                                __frame.transfer(x_25);
+                                rt::lean_del_object(x_25);
+                                __frame.transfer(x_7);
+                                rt::lean_dec_ref(x_7);
+                                x_42 = rt::lean_ctor_get(x_41, 0);
+                                x_49 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_41))
+                                    as u8;
+                                match x_49 as u32 {
+                                    0 => {
+                                        {
+                                            let t_0 = x_41;
+                                            let t_1 = x_49;
+                                            x_44 = t_0;
+                                            x_45 = t_1;
+                                        }
+                                        __blk = 4;
+                                        continue 'body;
+                                    }
+                                    1 => {
+                                        rt::lean_inc(x_42);
+                                        __frame.own(x_42, 1);
+                                        __frame.transfer(x_41);
+                                        rt::lean_dec(x_41);
+                                        {
+                                            let t_0 = rt::lean_box(0);
+                                            let t_1 = x_49;
+                                            x_44 = t_0;
+                                            x_45 = t_1;
+                                        }
+                                        __blk = 4;
+                                        continue 'body;
+                                    }
+                                    _ => rt::lean_internal_panic_unreachable(),
+                                }
+                            }
+                            1 => {
+                                __frame.transfer(x_41);
+                                rt::lean_dec_ref(x_41);
+                                match x_26 as u32 {
+                                    0 => {
+                                        __frame.transfer(x_39);
+                                        rt::lean_ctor_set(x_25, 0, x_39);
+                                        {
+                                            let t_0 = x_25;
+                                            x_51 = t_0;
+                                        }
+                                        __blk = 6;
+                                        continue 'body;
+                                    }
+                                    1 => {
+                                        __frame.transfer(x_39);
+                                        x_56 = rt::lean_alloc_ctor(
+                                            5,
+                                            1,
+                                            0 * core::mem::size_of::<usize>() as u32 + 0,
+                                        );
+                                        rt::lean_ctor_set(x_56, 0, x_39);
+                                        __frame.own(x_56, 1);
+                                        {
+                                            let t_0 = x_56;
+                                            x_51 = t_0;
+                                        }
+                                        __blk = 6;
                                         continue 'body;
                                     }
                                     _ => rt::lean_internal_panic_unreachable(),
@@ -144675,190 +145556,84 @@ pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map__
                     _ => rt::lean_internal_panic_unreachable(),
                 }
             }
-            1 => {
-                x_26 = rt::lean_ctor_get(x_22, 1);
-                x_53 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_22)) as u8;
-                match x_53 as u32 {
-                    0 => {
-                        x_54 = rt::lean_ctor_get(x_22, 0);
-                        __frame.transfer(x_54);
-                        rt::lean_dec(x_54);
-                        {
-                            let t_0 = x_22;
-                            let t_1 = x_53;
-                            x_28 = t_0;
-                            x_29 = t_1;
-                        }
-                        __blk = 2;
-                        continue 'body;
+            2 => match x_34 as u32 {
+                0 => {
+                    {
+                        let t_0 = x_33;
+                        x_36 = t_0;
                     }
-                    1 => {
-                        rt::lean_inc(x_26);
-                        __frame.own(x_26, 1);
-                        __frame.transfer(x_22);
-                        rt::lean_dec(x_22);
-                        {
-                            let t_0 = rt::lean_box(0);
-                            let t_1 = x_53;
-                            x_28 = t_0;
-                            x_29 = t_1;
-                        }
-                        __blk = 2;
-                        continue 'body;
-                    }
-                    _ => rt::lean_internal_panic_unreachable(),
+                    __blk = 3;
+                    continue 'body;
                 }
-            }
-            2 => {
-                rt::lean_inc(x_10);
-                __frame.own(x_10, 1);
-                __frame.transfer(x_26);
-                __frame.transfer(x_10);
-                x_30 = l_Ritsuryo_Cli_checkField(x_26, x_10);
-                __frame.own(x_30, 1);
-                rt::check_pending_panic();
-                match rt::lean_obj_tag(x_30) {
-                    0 => {
-                        __frame.transfer(x_28);
-                        rt::lean_del_object(x_28);
-                        __frame.transfer(x_5);
-                        rt::lean_dec_ref(x_5);
-                        x_31 = rt::lean_ctor_get(x_2, 0);
-                        x_32 = l_Ritsuryo_Cli_synopsisOf___closed__2();
-                        rt::check_pending_panic();
-                        __frame.transfer(x_32);
-                        x_33 = rt::lean_string_append(x_32, x_31);
-                        __frame.own(x_33, 1);
-                        rt::check_pending_panic();
-                        x_34 = l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg___closed__0();
-                        rt::check_pending_panic();
-                        __frame.transfer(x_33);
-                        x_35 = rt::lean_string_append(x_33, x_34);
-                        __frame.own(x_35, 1);
-                        rt::check_pending_panic();
-                        __frame.transfer(x_35);
-                        x_36 = rt::lean_string_append(x_35, x_9);
-                        __frame.own(x_36, 1);
-                        rt::check_pending_panic();
-                        __frame.transfer(x_9);
-                        rt::lean_dec(x_9);
-                        x_37 = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__3___closed__2();
-                        rt::check_pending_panic();
-                        __frame.transfer(x_36);
-                        x_38 = rt::lean_string_append(x_36, x_37);
-                        __frame.own(x_38, 1);
-                        rt::check_pending_panic();
-                        __frame.transfer(x_38);
-                        x_39 = l_Ritsuryo_Cli_usageError(x_38);
-                        __frame.own(x_39, 1);
-                        rt::check_pending_panic();
-                        match x_25 as u32 {
-                            0 => {
-                                rt::lean_ctor_set_tag(x_24, 0);
-                                __frame.transfer(x_39);
-                                rt::lean_ctor_set(x_24, 0, x_39);
-                                {
-                                    let t_0 = x_24;
-                                    x_41 = t_0;
-                                }
-                                __blk = 3;
-                                continue 'body;
-                            }
-                            1 => {
-                                __frame.transfer(x_39);
-                                x_42 = rt::lean_alloc_ctor(
-                                    0,
-                                    1,
-                                    0 * core::mem::size_of::<usize>() as u32 + 0,
-                                );
-                                rt::lean_ctor_set(x_42, 0, x_39);
-                                __frame.own(x_42, 1);
-                                {
-                                    let t_0 = x_42;
-                                    x_41 = t_0;
-                                }
-                                __blk = 3;
-                                continue 'body;
-                            }
-                            _ => rt::lean_internal_panic_unreachable(),
-                        }
+                1 => {
+                    __frame.transfer(x_31);
+                    x_37 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_37, 0, x_31);
+                    __frame.own(x_37, 1);
+                    {
+                        let t_0 = x_37;
+                        x_36 = t_0;
                     }
-                    1 => {
-                        __frame.transfer(x_24);
-                        rt::lean_del_object(x_24);
-                        x_43 = rt::lean_ctor_get(x_30, 0);
-                        rt::lean_inc(x_43);
-                        __frame.own(x_43, 1);
-                        __frame.transfer(x_30);
-                        rt::lean_dec_ref(x_30);
-                        x_44 = rt::lean_unsigned_to_nat(0u32);
-                        __frame.own(x_44, 1);
-                        __frame.transfer(x_5);
-                        __frame.transfer(x_44);
-                        x_45 = rt::lean_array_uset(x_5, x_4, x_44);
-                        __frame.own(x_45, 1);
-                        rt::check_pending_panic();
-                        match x_29 as u32 {
-                            0 => {
-                                __frame.transfer(x_43);
-                                rt::lean_ctor_set(x_28, 1, x_43);
-                                __frame.transfer(x_9);
-                                rt::lean_ctor_set(x_28, 0, x_9);
-                                {
-                                    let t_0 = x_28;
-                                    x_47 = t_0;
-                                }
-                                __blk = 4;
-                                continue 'body;
-                            }
-                            1 => {
-                                __frame.transfer(x_9);
-                                __frame.transfer(x_43);
-                                x_52 = rt::lean_alloc_ctor(
-                                    0,
-                                    2,
-                                    0 * core::mem::size_of::<usize>() as u32 + 0,
-                                );
-                                rt::lean_ctor_set(x_52, 0, x_9);
-                                rt::lean_ctor_set(x_52, 1, x_43);
-                                __frame.own(x_52, 1);
-                                {
-                                    let t_0 = x_52;
-                                    x_47 = t_0;
-                                }
-                                __blk = 4;
-                                continue 'body;
-                            }
-                            _ => rt::lean_internal_panic_unreachable(),
-                        }
-                    }
-                    _ => rt::lean_internal_panic_unreachable(),
+                    __blk = 3;
+                    continue 'body;
                 }
-            }
+                _ => rt::lean_internal_panic_unreachable(),
+            },
             3 => {
-                __frame.transfer(x_41);
-                return x_41;
+                __frame.transfer(x_36);
+                return x_36;
             }
-            4 => {
-                x_48 = 1usize;
-                x_49 = rt::lean_usize_add(x_4, x_48);
-                rt::check_pending_panic();
-                __frame.transfer(x_45);
+            4 => match x_45 as u32 {
+                0 => {
+                    {
+                        let t_0 = x_44;
+                        x_47 = t_0;
+                    }
+                    __blk = 5;
+                    continue 'body;
+                }
+                1 => {
+                    __frame.transfer(x_42);
+                    x_48 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_48, 0, x_42);
+                    __frame.own(x_48, 1);
+                    {
+                        let t_0 = x_48;
+                        x_47 = t_0;
+                    }
+                    __blk = 5;
+                    continue 'body;
+                }
+                _ => rt::lean_internal_panic_unreachable(),
+            },
+            5 => {
                 __frame.transfer(x_47);
-                x_50 = rt::lean_array_uset(x_45, x_4, x_47);
-                __frame.own(x_50, 1);
+                return x_47;
+            }
+            6 => {
+                __frame.transfer(x_7);
+                __frame.transfer(x_51);
+                x_52 = rt::lean_array_push(x_7, x_51);
+                __frame.own(x_52, 1);
+                rt::check_pending_panic();
+                x_53 = 1usize;
+                x_54 = rt::lean_usize_add(x_6, x_53);
                 rt::check_pending_panic();
                 {
                     let t_0 = x_1;
                     let t_1 = x_2;
                     let t_2 = x_3;
-                    let t_3 = x_49;
-                    let t_4 = x_50;
+                    let t_3 = x_4;
+                    let t_4 = x_5;
+                    let t_5 = x_54;
+                    let t_6 = x_52;
                     x_1 = t_0;
                     x_2 = t_1;
                     x_3 = t_2;
                     x_4 = t_3;
                     x_5 = t_4;
+                    x_6 = t_5;
+                    x_7 = t_6;
                 }
                 __blk = 0;
                 continue 'body;
@@ -144875,10 +145650,536 @@ pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map__
     unused_assignments,
     unused_variables,
     unreachable_code,
+    clippy::all
+)]
+unsafe fn l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg___closed__0_init()
+-> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    x_1 = rt::lean_mk_string_unchecked(" の ", 5, 3);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    return x_1;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg___closed__0()
+-> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v =
+        l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg___closed__0_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__6___closed__0_init()
+-> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    x_1 = rt::lean_mk_string_unchecked(" 番目", 7, 3);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    return x_1;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__6___closed__0()
+-> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__6___closed__0_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__6___closed__1_init()
+-> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    let mut x_2: Obj = rt::lean_box(0);
+    x_1 = rt::lean_unsigned_to_nat(0u32);
+    __frame.own(x_1, 1);
+    x_2 = rt::lean_mk_empty_array_with_capacity(x_1);
+    __frame.own(x_2, 1);
+    rt::check_pending_panic();
+    __frame.transfer(x_2);
+    return x_2;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__6___closed__1()
+-> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__6___closed__1_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
     unused_unsafe,
     clippy::all
 )]
-pub(crate) unsafe fn l_List_find_x3f___at___00Ritsuryo_Cli_checkValue_spec__1(
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__4(
+    mut x_1: Obj,
+    mut x_2: Obj,
+    mut x_3: Obj,
+    mut x_4: usize,
+    mut x_5: usize,
+    mut x_6: Obj,
+) -> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    __frame.own(x_2, 1);
+    __frame.own(x_6, 1);
+    let mut x_7: u8 = 0;
+    let mut x_8: Obj = rt::lean_box(0);
+    let mut x_9: Obj = rt::lean_box(0);
+    let mut x_10: Obj = rt::lean_box(0);
+    let mut x_11: Obj = rt::lean_box(0);
+    let mut x_12: Obj = rt::lean_box(0);
+    let mut x_13: Obj = rt::lean_box(0);
+    let mut x_15: Obj = rt::lean_box(0);
+    let mut x_16: u8 = 0;
+    let mut x_17: Obj = rt::lean_box(0);
+    let mut x_19: Obj = rt::lean_box(0);
+    let mut x_20: u8 = 0;
+    let mut x_21: Obj = rt::lean_box(0);
+    let mut x_23: Obj = rt::lean_box(0);
+    let mut x_24: Obj = rt::lean_box(0);
+    let mut x_26: Obj = rt::lean_box(0);
+    let mut x_27: Obj = rt::lean_box(0);
+    let mut x_28: usize = 0;
+    let mut x_29: usize = 0;
+    let mut x_30: Obj = rt::lean_box(0);
+    let mut x_31: Obj = rt::lean_box(0);
+    let mut x_32: Obj = rt::lean_box(0);
+    let mut x_33: Obj = rt::lean_box(0);
+    let mut x_34: Obj = rt::lean_box(0);
+    let mut x_35: Obj = rt::lean_box(0);
+    let mut x_36: Obj = rt::lean_box(0);
+    let mut x_38: Obj = rt::lean_box(0);
+    let mut x_39: Obj = rt::lean_box(0);
+    let mut x_40: Obj = rt::lean_box(0);
+    let mut x_41: Obj = rt::lean_box(0);
+    let mut x_42: u8 = 0;
+    let mut x_43: usize = 0;
+    let mut x_44: usize = 0;
+    let mut x_45: u8 = 0;
+    let mut x_46: Obj = rt::lean_box(0);
+    let mut x_47: Obj = rt::lean_box(0);
+    let mut x_48: Obj = rt::lean_box(0);
+    let mut x_49: Obj = rt::lean_box(0);
+    let mut x_50: Obj = rt::lean_box(0);
+    let mut x_51: Obj = rt::lean_box(0);
+    let mut x_52: u8 = 0;
+    let mut x_53: Obj = rt::lean_box(0);
+    let mut x_54: u8 = 0;
+    let mut x_55: Obj = rt::lean_box(0);
+    let mut x_56: Obj = rt::lean_box(0);
+    let mut x_57: Obj = rt::lean_box(0);
+    let mut x_58: Obj = rt::lean_box(0);
+    let mut x_59: Obj = rt::lean_box(0);
+    let mut x_60: Obj = rt::lean_box(0);
+    let mut x_61: Obj = rt::lean_box(0);
+    let mut __blk: u32 = 0;
+    'body: loop {
+        match __blk {
+            0 => {
+                x_7 = rt::lean_usize_dec_lt(x_5, x_4);
+                rt::check_pending_panic();
+                match x_7 as u32 {
+                    0 => {
+                        __frame.transfer(x_2);
+                        rt::lean_dec_ref(x_2);
+                        __frame.transfer(x_6);
+                        x_8 =
+                            rt::lean_alloc_ctor(1, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                        rt::lean_ctor_set(x_8, 0, x_6);
+                        __frame.own(x_8, 1);
+                        __frame.transfer(x_8);
+                        return x_8;
+                    }
+                    1 => {
+                        x_9 = rt::lean_array_uget_borrowed(x_3, x_5);
+                        rt::check_pending_panic();
+                        x_10 = rt::lean_ctor_get(x_9, 0);
+                        x_11 = rt::lean_ctor_get(x_9, 1);
+                        x_12 = l_List_find_x3f___at___00Ritsuryo_Cli_checkValue_spec__2(x_10, x_1);
+                        __frame.own(x_12, 1);
+                        rt::check_pending_panic();
+                        match rt::lean_obj_tag(x_12) {
+                            1 => {
+                                x_13 = rt::lean_ctor_get(x_12, 0);
+                                x_54 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_12))
+                                    as u8;
+                                match x_54 as u32 {
+                                    0 => {
+                                        {
+                                            let t_0 = x_12;
+                                            let t_1 = x_54;
+                                            x_15 = t_0;
+                                            x_16 = t_1;
+                                        }
+                                        __blk = 1;
+                                        continue 'body;
+                                    }
+                                    1 => {
+                                        rt::lean_inc(x_13);
+                                        __frame.own(x_13, 1);
+                                        __frame.transfer(x_12);
+                                        rt::lean_dec(x_12);
+                                        {
+                                            let t_0 = rt::lean_box(0);
+                                            let t_1 = x_54;
+                                            x_15 = t_0;
+                                            x_16 = t_1;
+                                        }
+                                        __blk = 1;
+                                        continue 'body;
+                                    }
+                                    _ => rt::lean_internal_panic_unreachable(),
+                                }
+                            }
+                            _ => {
+                                __frame.transfer(x_12);
+                                rt::lean_dec(x_12);
+                                __frame.transfer(x_6);
+                                rt::lean_dec_ref(x_6);
+                                x_55 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__4___closed__2();
+                                rt::check_pending_panic();
+                                __frame.transfer(x_2);
+                                x_56 = rt::lean_string_append(x_2, x_55);
+                                __frame.own(x_56, 1);
+                                rt::check_pending_panic();
+                                __frame.transfer(x_56);
+                                x_57 = rt::lean_string_append(x_56, x_10);
+                                __frame.own(x_57, 1);
+                                rt::check_pending_panic();
+                                x_58 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__4___closed__3();
+                                rt::check_pending_panic();
+                                __frame.transfer(x_57);
+                                x_59 = rt::lean_string_append(x_57, x_58);
+                                __frame.own(x_59, 1);
+                                rt::check_pending_panic();
+                                __frame.transfer(x_59);
+                                x_60 = l_Ritsuryo_Cli_usageError(x_59);
+                                __frame.own(x_60, 1);
+                                rt::check_pending_panic();
+                                __frame.transfer(x_60);
+                                x_61 = rt::lean_alloc_ctor(
+                                    0,
+                                    1,
+                                    0 * core::mem::size_of::<usize>() as u32 + 0,
+                                );
+                                rt::lean_ctor_set(x_61, 0, x_60);
+                                __frame.own(x_61, 1);
+                                __frame.transfer(x_61);
+                                return x_61;
+                            }
+                        }
+                    }
+                    _ => rt::lean_internal_panic_unreachable(),
+                }
+            }
+            1 => {
+                x_17 = rt::lean_ctor_get(x_13, 1);
+                x_52 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_13)) as u8;
+                match x_52 as u32 {
+                    0 => {
+                        x_53 = rt::lean_ctor_get(x_13, 0);
+                        __frame.transfer(x_53);
+                        rt::lean_dec(x_53);
+                        {
+                            let t_0 = x_13;
+                            let t_1 = x_52;
+                            x_19 = t_0;
+                            x_20 = t_1;
+                        }
+                        __blk = 2;
+                        continue 'body;
+                    }
+                    1 => {
+                        rt::lean_inc(x_17);
+                        __frame.own(x_17, 1);
+                        __frame.transfer(x_13);
+                        rt::lean_dec(x_13);
+                        {
+                            let t_0 = rt::lean_box(0);
+                            let t_1 = x_52;
+                            x_19 = t_0;
+                            x_20 = t_1;
+                        }
+                        __blk = 2;
+                        continue 'body;
+                    }
+                    _ => rt::lean_internal_panic_unreachable(),
+                }
+            }
+            2 => {
+                x_21 = l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg___closed__0();
+                rt::check_pending_panic();
+                x_40 = rt::lean_unsigned_to_nat(0u32);
+                __frame.own(x_40, 1);
+                x_41 = rt::lean_array_get_size(x_6);
+                __frame.own(x_41, 1);
+                rt::check_pending_panic();
+                x_42 = rt::lean_nat_dec_lt(x_40, x_41);
+                rt::check_pending_panic();
+                match x_42 as u32 {
+                    0 => {
+                        {}
+                        __blk = 3;
+                        continue 'body;
+                    }
+                    1 => match x_42 as u32 {
+                        0 => {
+                            {}
+                            __blk = 3;
+                            continue 'body;
+                        }
+                        1 => {
+                            x_43 = 0usize;
+                            x_44 = rt::lean_usize_of_nat(x_41);
+                            rt::check_pending_panic();
+                            x_45 = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Ritsuryo_Cli_checkValue_spec__3(x_10, x_6, x_43, x_44);
+                            rt::check_pending_panic();
+                            match x_45 as u32 {
+                                0 => {
+                                    {}
+                                    __blk = 3;
+                                    continue 'body;
+                                }
+                                1 => {
+                                    __frame.transfer(x_19);
+                                    rt::lean_del_object(x_19);
+                                    __frame.transfer(x_17);
+                                    rt::lean_dec(x_17);
+                                    __frame.transfer(x_15);
+                                    rt::lean_del_object(x_15);
+                                    __frame.transfer(x_6);
+                                    rt::lean_dec_ref(x_6);
+                                    __frame.transfer(x_2);
+                                    x_46 = rt::lean_string_append(x_2, x_21);
+                                    __frame.own(x_46, 1);
+                                    rt::check_pending_panic();
+                                    __frame.transfer(x_46);
+                                    x_47 = rt::lean_string_append(x_46, x_10);
+                                    __frame.own(x_47, 1);
+                                    rt::check_pending_panic();
+                                    x_48 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__4___closed__1();
+                                    rt::check_pending_panic();
+                                    __frame.transfer(x_47);
+                                    x_49 = rt::lean_string_append(x_47, x_48);
+                                    __frame.own(x_49, 1);
+                                    rt::check_pending_panic();
+                                    __frame.transfer(x_49);
+                                    x_50 = l_Ritsuryo_Cli_usageError(x_49);
+                                    __frame.own(x_50, 1);
+                                    rt::check_pending_panic();
+                                    __frame.transfer(x_50);
+                                    x_51 = rt::lean_alloc_ctor(
+                                        0,
+                                        1,
+                                        0 * core::mem::size_of::<usize>() as u32 + 0,
+                                    );
+                                    rt::lean_ctor_set(x_51, 0, x_50);
+                                    __frame.own(x_51, 1);
+                                    __frame.transfer(x_51);
+                                    return x_51;
+                                }
+                                _ => rt::lean_internal_panic_unreachable(),
+                            }
+                        }
+                        _ => rt::lean_internal_panic_unreachable(),
+                    },
+                    _ => rt::lean_internal_panic_unreachable(),
+                }
+            }
+            3 => {
+                rt::lean_inc(x_11);
+                __frame.own(x_11, 1);
+                __frame.transfer(x_17);
+                __frame.transfer(x_11);
+                x_23 = l_Ritsuryo_Cli_checkField(x_17, x_11);
+                __frame.own(x_23, 1);
+                rt::check_pending_panic();
+                match rt::lean_obj_tag(x_23) {
+                    1 => {
+                        __frame.transfer(x_15);
+                        rt::lean_del_object(x_15);
+                        x_24 = rt::lean_ctor_get(x_23, 0);
+                        rt::lean_inc(x_24);
+                        __frame.own(x_24, 1);
+                        __frame.transfer(x_23);
+                        rt::lean_dec_ref(x_23);
+                        rt::lean_inc(x_10);
+                        __frame.own(x_10, 1);
+                        match x_20 as u32 {
+                            0 => {
+                                __frame.transfer(x_24);
+                                rt::lean_ctor_set(x_19, 1, x_24);
+                                __frame.transfer(x_10);
+                                rt::lean_ctor_set(x_19, 0, x_10);
+                                {
+                                    let t_0 = x_19;
+                                    x_26 = t_0;
+                                }
+                                __blk = 4;
+                                continue 'body;
+                            }
+                            1 => {
+                                __frame.transfer(x_10);
+                                __frame.transfer(x_24);
+                                x_31 = rt::lean_alloc_ctor(
+                                    0,
+                                    2,
+                                    0 * core::mem::size_of::<usize>() as u32 + 0,
+                                );
+                                rt::lean_ctor_set(x_31, 0, x_10);
+                                rt::lean_ctor_set(x_31, 1, x_24);
+                                __frame.own(x_31, 1);
+                                {
+                                    let t_0 = x_31;
+                                    x_26 = t_0;
+                                }
+                                __blk = 4;
+                                continue 'body;
+                            }
+                            _ => rt::lean_internal_panic_unreachable(),
+                        }
+                    }
+                    _ => {
+                        __frame.transfer(x_23);
+                        rt::lean_dec(x_23);
+                        __frame.transfer(x_19);
+                        rt::lean_del_object(x_19);
+                        __frame.transfer(x_6);
+                        rt::lean_dec_ref(x_6);
+                        __frame.transfer(x_2);
+                        x_32 = rt::lean_string_append(x_2, x_21);
+                        __frame.own(x_32, 1);
+                        rt::check_pending_panic();
+                        __frame.transfer(x_32);
+                        x_33 = rt::lean_string_append(x_32, x_10);
+                        __frame.own(x_33, 1);
+                        rt::check_pending_panic();
+                        x_34 = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__4___closed__0();
+                        rt::check_pending_panic();
+                        __frame.transfer(x_33);
+                        x_35 = rt::lean_string_append(x_33, x_34);
+                        __frame.own(x_35, 1);
+                        rt::check_pending_panic();
+                        __frame.transfer(x_35);
+                        x_36 = l_Ritsuryo_Cli_usageError(x_35);
+                        __frame.own(x_36, 1);
+                        rt::check_pending_panic();
+                        match x_16 as u32 {
+                            0 => {
+                                rt::lean_ctor_set_tag(x_15, 0);
+                                __frame.transfer(x_36);
+                                rt::lean_ctor_set(x_15, 0, x_36);
+                                {
+                                    let t_0 = x_15;
+                                    x_38 = t_0;
+                                }
+                                __blk = 5;
+                                continue 'body;
+                            }
+                            1 => {
+                                __frame.transfer(x_36);
+                                x_39 = rt::lean_alloc_ctor(
+                                    0,
+                                    1,
+                                    0 * core::mem::size_of::<usize>() as u32 + 0,
+                                );
+                                rt::lean_ctor_set(x_39, 0, x_36);
+                                __frame.own(x_39, 1);
+                                {
+                                    let t_0 = x_39;
+                                    x_38 = t_0;
+                                }
+                                __blk = 5;
+                                continue 'body;
+                            }
+                            _ => rt::lean_internal_panic_unreachable(),
+                        }
+                    }
+                }
+            }
+            4 => {
+                __frame.transfer(x_6);
+                __frame.transfer(x_26);
+                x_27 = rt::lean_array_push(x_6, x_26);
+                __frame.own(x_27, 1);
+                rt::check_pending_panic();
+                x_28 = 1usize;
+                x_29 = rt::lean_usize_add(x_5, x_28);
+                rt::check_pending_panic();
+                {
+                    let t_0 = x_1;
+                    let t_1 = x_2;
+                    let t_2 = x_3;
+                    let t_3 = x_4;
+                    let t_4 = x_29;
+                    let t_5 = x_27;
+                    x_1 = t_0;
+                    x_2 = t_1;
+                    x_3 = t_2;
+                    x_4 = t_3;
+                    x_5 = t_4;
+                    x_6 = t_5;
+                }
+                __blk = 0;
+                continue 'body;
+            }
+            5 => {
+                __frame.transfer(x_38);
+                return x_38;
+            }
+            _ => rt::lean_internal_panic_unreachable(),
+        }
+    }
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    unused_unsafe,
+    clippy::all
+)]
+pub(crate) unsafe fn l_List_find_x3f___at___00Ritsuryo_Cli_checkValue_spec__2(
     mut x_1: Obj,
     mut x_2: Obj,
 ) -> Obj {
@@ -144939,66 +146240,6 @@ pub(crate) unsafe fn l_List_find_x3f___at___00Ritsuryo_Cli_checkValue_spec__1(
             _ => rt::lean_internal_panic_unreachable(),
         }
     }
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__3___closed__0_init()
--> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    x_1 = rt::lean_mk_string_unchecked(" に ", 5, 3);
-    __frame.own(x_1, 1);
-    __frame.transfer(x_1);
-    return x_1;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__3___closed__0()
--> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__3___closed__0_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__3___closed__1_init()
--> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    x_1 = rt::lean_mk_string_unchecked(" というフィールドはない", 34, 12);
-    __frame.own(x_1, 1);
-    __frame.transfer(x_1);
-    return x_1;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__3___closed__1()
--> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__3___closed__1_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
 }
 
 #[allow(
@@ -145563,38 +146804,7 @@ pub(crate) unsafe fn l_Ritsuryo_Cli_checkField(mut x_1: Obj, mut x_2: Obj) -> Ob
     unreachable_code,
     clippy::all
 )]
-unsafe fn l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg___closed__0_init()
--> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    x_1 = rt::lean_mk_string_unchecked(" の ", 5, 3);
-    __frame.own(x_1, 1);
-    __frame.transfer(x_1);
-    return x_1;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg___closed__0()
--> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v =
-        l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg___closed__0_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__3___closed__2_init()
+unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__4___closed__0_init()
 -> Obj {
     let mut __frame = rt::PanicFrame::new();
     let mut x_1: Obj = rt::lean_box(0);
@@ -145604,13 +146814,13 @@ unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Rit
     return x_1;
 }
 #[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__3___closed__2()
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__4___closed__0()
 -> Obj {
     thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
     if let Some(v) = CELL.with(|c| c.get().copied()) {
         return v;
     }
-    let v = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__3___closed__2_init();
+    let v = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__4___closed__0_init();
     rt::lean_mark_persistent(v);
     CELL.with(|c| *c.get_or_init(|| v))
 }
@@ -145625,191 +146835,7 @@ pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map__
     unused_unsafe,
     clippy::all
 )]
-pub(crate) unsafe fn l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg(
-    mut x_1: Obj,
-    mut x_2: Obj,
-    mut x_3: Obj,
-    mut x_4: Obj,
-) -> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    __frame.own(x_4, 1);
-    let mut x_5: Obj = rt::lean_box(0);
-    let mut x_6: Obj = rt::lean_box(0);
-    let mut x_7: Obj = rt::lean_box(0);
-    let mut x_8: Obj = rt::lean_box(0);
-    let mut x_10: Obj = rt::lean_box(0);
-    let mut x_11: Obj = rt::lean_box(0);
-    let mut x_12: Obj = rt::lean_box(0);
-    let mut x_13: Obj = rt::lean_box(0);
-    let mut x_14: Obj = rt::lean_box(0);
-    let mut x_15: Obj = rt::lean_box(0);
-    let mut x_16: Obj = rt::lean_box(0);
-    let mut x_17: Obj = rt::lean_box(0);
-    let mut x_18: Obj = rt::lean_box(0);
-    let mut x_19: Obj = rt::lean_box(0);
-    let mut x_20: Obj = rt::lean_box(0);
-    let mut x_21: Obj = rt::lean_box(0);
-    let mut x_22: u8 = 0;
-    let mut x_23: usize = 0;
-    let mut x_24: usize = 0;
-    let mut x_25: u8 = 0;
-    let mut x_26: Obj = rt::lean_box(0);
-    let mut x_27: Obj = rt::lean_box(0);
-    let mut __blk: u32 = 0;
-    'body: loop {
-        match __blk {
-            0 => match rt::lean_obj_tag(x_3) {
-                0 => {
-                    __frame.transfer(x_4);
-                    x_5 = rt::lean_alloc_ctor(1, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_5, 0, x_4);
-                    __frame.own(x_5, 1);
-                    __frame.transfer(x_5);
-                    return x_5;
-                }
-                1 => {
-                    x_6 = rt::lean_ctor_get(x_3, 0);
-                    x_7 = rt::lean_ctor_get(x_3, 1);
-                    x_8 = rt::lean_ctor_get(x_6, 0);
-                    x_20 = rt::lean_unsigned_to_nat(0u32);
-                    __frame.own(x_20, 1);
-                    x_21 = rt::lean_array_get_size(x_2);
-                    __frame.own(x_21, 1);
-                    rt::check_pending_panic();
-                    x_22 = rt::lean_nat_dec_lt(x_20, x_21);
-                    rt::check_pending_panic();
-                    match x_22 as u32 {
-                        0 => {
-                            {}
-                            __blk = 1;
-                            continue 'body;
-                        }
-                        1 => match x_22 as u32 {
-                            0 => {
-                                {}
-                                __blk = 1;
-                                continue 'body;
-                            }
-                            1 => {
-                                x_23 = 0usize;
-                                x_24 = rt::lean_usize_of_nat(x_21);
-                                rt::check_pending_panic();
-                                x_25 = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Ritsuryo_Cli_checkValue_spec__4(x_8, x_2, x_23, x_24);
-                                rt::check_pending_panic();
-                                match x_25 as u32 {
-                                    0 => {
-                                        {}
-                                        __blk = 1;
-                                        continue 'body;
-                                    }
-                                    1 => {
-                                        x_26 = rt::lean_box(0);
-                                        __frame.own(x_26, 1);
-                                        {
-                                            let t_0 = x_1;
-                                            let t_1 = x_2;
-                                            let t_2 = x_7;
-                                            let t_3 = x_26;
-                                            x_1 = t_0;
-                                            x_2 = t_1;
-                                            x_3 = t_2;
-                                            x_4 = t_3;
-                                        }
-                                        __blk = 0;
-                                        continue 'body;
-                                    }
-                                    _ => rt::lean_internal_panic_unreachable(),
-                                }
-                            }
-                            _ => rt::lean_internal_panic_unreachable(),
-                        },
-                        _ => rt::lean_internal_panic_unreachable(),
-                    }
-                }
-                _ => rt::lean_internal_panic_unreachable(),
-            },
-            1 => {
-                x_10 = rt::lean_ctor_get(x_1, 0);
-                x_11 = l_Ritsuryo_Cli_synopsisOf___closed__2();
-                rt::check_pending_panic();
-                __frame.transfer(x_11);
-                x_12 = rt::lean_string_append(x_11, x_10);
-                __frame.own(x_12, 1);
-                rt::check_pending_panic();
-                x_13 = l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg___closed__0();
-                rt::check_pending_panic();
-                __frame.transfer(x_12);
-                x_14 = rt::lean_string_append(x_12, x_13);
-                __frame.own(x_14, 1);
-                rt::check_pending_panic();
-                __frame.transfer(x_14);
-                x_15 = rt::lean_string_append(x_14, x_8);
-                __frame.own(x_15, 1);
-                rt::check_pending_panic();
-                x_16 = l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg___closed__1();
-                rt::check_pending_panic();
-                __frame.transfer(x_15);
-                x_17 = rt::lean_string_append(x_15, x_16);
-                __frame.own(x_17, 1);
-                rt::check_pending_panic();
-                __frame.transfer(x_17);
-                x_18 = l_Ritsuryo_Cli_usageError(x_17);
-                __frame.own(x_18, 1);
-                rt::check_pending_panic();
-                __frame.transfer(x_18);
-                x_19 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                rt::lean_ctor_set(x_19, 0, x_18);
-                __frame.own(x_19, 1);
-                __frame.transfer(x_19);
-                return x_19;
-            }
-            _ => rt::lean_internal_panic_unreachable(),
-        }
-    }
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    clippy::all
-)]
-unsafe fn l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg___closed__1_init()
--> Obj {
-    let mut __frame = rt::PanicFrame::new();
-    let mut x_1: Obj = rt::lean_box(0);
-    x_1 = rt::lean_mk_string_unchecked(" がない", 10, 4);
-    __frame.own(x_1, 1);
-    __frame.transfer(x_1);
-    return x_1;
-}
-#[allow(dead_code, non_snake_case, clippy::all)]
-pub(crate) unsafe fn l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg___closed__1()
--> Obj {
-    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
-    if let Some(v) = CELL.with(|c| c.get().copied()) {
-        return v;
-    }
-    let v =
-        l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg___closed__1_init();
-    rt::lean_mark_persistent(v);
-    CELL.with(|c| *c.get_or_init(|| v))
-}
-
-#[allow(
-    dead_code,
-    non_snake_case,
-    unused_mut,
-    unused_assignments,
-    unused_variables,
-    unreachable_code,
-    unused_unsafe,
-    clippy::all
-)]
-pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Ritsuryo_Cli_checkValue_spec__4(
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Ritsuryo_Cli_checkValue_spec__3(
     mut x_1: Obj,
     mut x_2: Obj,
     mut x_3: usize,
@@ -145880,349 +146906,324 @@ pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any__
     unused_assignments,
     unused_variables,
     unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__4___closed__1_init()
+-> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    x_1 = rt::lean_mk_string_unchecked(" が重複している", 22, 8);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    return x_1;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__4___closed__1()
+-> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__4___closed__1_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__4___closed__2_init()
+-> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    x_1 = rt::lean_mk_string_unchecked(" に ", 5, 3);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    return x_1;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__4___closed__2()
+-> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__4___closed__2_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__4___closed__3_init()
+-> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    x_1 = rt::lean_mk_string_unchecked(" というフィールドはない", 34, 12);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    return x_1;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__4___closed__3()
+-> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__4___closed__3_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
     unused_unsafe,
     clippy::all
 )]
-pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00__private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__6_spec__6(
+pub(crate) unsafe fn l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg(
     mut x_1: Obj,
     mut x_2: Obj,
     mut x_3: Obj,
-    mut x_4: usize,
-    mut x_5: usize,
-    mut x_6: Obj,
+    mut x_4: Obj,
 ) -> Obj {
     let mut __frame = rt::PanicFrame::new();
-    __frame.own(x_6, 1);
-    let mut x_7: u8 = 0;
+    __frame.own(x_1, 1);
+    __frame.own(x_4, 1);
+    let mut x_5: Obj = rt::lean_box(0);
+    let mut x_6: Obj = rt::lean_box(0);
+    let mut x_7: Obj = rt::lean_box(0);
     let mut x_8: Obj = rt::lean_box(0);
     let mut x_9: Obj = rt::lean_box(0);
-    let mut x_10: Obj = rt::lean_box(0);
+    let mut x_11: Obj = rt::lean_box(0);
     let mut x_12: Obj = rt::lean_box(0);
-    let mut x_13: u8 = 0;
-    let mut x_14: usize = 0;
-    let mut x_15: usize = 0;
+    let mut x_13: Obj = rt::lean_box(0);
+    let mut x_14: Obj = rt::lean_box(0);
+    let mut x_15: Obj = rt::lean_box(0);
     let mut x_16: Obj = rt::lean_box(0);
     let mut x_17: Obj = rt::lean_box(0);
     let mut x_18: Obj = rt::lean_box(0);
-    let mut x_19: Obj = rt::lean_box(0);
-    let mut x_20: Obj = rt::lean_box(0);
-    let mut x_22: Obj = rt::lean_box(0);
-    let mut x_23: u8 = 0;
-    let mut x_25: Obj = rt::lean_box(0);
-    let mut x_26: Obj = rt::lean_box(0);
-    let mut x_27: u8 = 0;
-    let mut x_28: Obj = rt::lean_box(0);
-    let mut x_29: Obj = rt::lean_box(0);
-    let mut x_31: Obj = rt::lean_box(0);
-    let mut x_32: usize = 0;
-    let mut x_33: usize = 0;
-    let mut x_34: Obj = rt::lean_box(0);
-    let mut x_35: Obj = rt::lean_box(0);
-    let mut x_36: Obj = rt::lean_box(0);
-    let mut x_37: u8 = 0;
-    let mut x_38: Obj = rt::lean_box(0);
-    let mut x_39: Obj = rt::lean_box(0);
-    let mut x_40: Obj = rt::lean_box(0);
-    let mut x_41: Obj = rt::lean_box(0);
-    let mut x_42: Obj = rt::lean_box(0);
-    let mut x_43: Obj = rt::lean_box(0);
-    let mut x_44: Obj = rt::lean_box(0);
-    let mut x_45: Obj = rt::lean_box(0);
-    let mut x_46: Obj = rt::lean_box(0);
-    let mut x_47: Obj = rt::lean_box(0);
-    let mut x_48: Obj = rt::lean_box(0);
-    let mut x_49: Obj = rt::lean_box(0);
-    let mut x_50: Obj = rt::lean_box(0);
-    let mut x_51: Obj = rt::lean_box(0);
+    let mut x_19: u8 = 0;
+    let mut x_20: usize = 0;
+    let mut x_21: usize = 0;
+    let mut x_22: u8 = 0;
+    let mut x_23: Obj = rt::lean_box(0);
+    let mut x_24: Obj = rt::lean_box(0);
     let mut __blk: u32 = 0;
     'body: loop {
         match __blk {
-            0 => {
-                x_7 = rt::lean_usize_dec_lt(x_5, x_4);
-                rt::check_pending_panic();
-                match x_7 as u32 {
-                    0 => {
-                        __frame.transfer(x_6);
-                        x_8 =
-                            rt::lean_alloc_ctor(1, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                        rt::lean_ctor_set(x_8, 0, x_6);
-                        __frame.own(x_8, 1);
-                        __frame.transfer(x_8);
-                        return x_8;
-                    }
-                    1 => {
-                        x_9 = rt::lean_array_uget(x_6, x_5);
-                        __frame.own(x_9, 1);
-                        rt::check_pending_panic();
-                        match rt::lean_obj_tag(x_9) {
-                            5 => {
-                                x_10 = rt::lean_ctor_get(x_9, 0);
-                                x_37 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_9))
-                                    as u8;
-                                match x_37 as u32 {
-                                    0 => {
-                                        {
-                                            let t_0 = x_9;
-                                            let t_1 = x_37;
-                                            x_12 = t_0;
-                                            x_13 = t_1;
-                                        }
-                                        __blk = 1;
-                                        continue 'body;
-                                    }
-                                    1 => {
-                                        rt::lean_inc(x_10);
-                                        __frame.own(x_10, 1);
-                                        __frame.transfer(x_9);
-                                        rt::lean_dec(x_9);
-                                        {
-                                            let t_0 = rt::lean_box(0);
-                                            let t_1 = x_37;
-                                            x_12 = t_0;
-                                            x_13 = t_1;
-                                        }
-                                        __blk = 1;
-                                        continue 'body;
-                                    }
-                                    _ => rt::lean_internal_panic_unreachable(),
-                                }
-                            }
-                            _ => {
-                                __frame.transfer(x_9);
-                                rt::lean_dec(x_9);
-                                __frame.transfer(x_6);
-                                rt::lean_dec_ref(x_6);
-                                x_38 = rt::lean_ctor_get(x_2, 0);
-                                x_39 = l_Ritsuryo_Cli_synopsisOf___closed__2();
-                                rt::check_pending_panic();
-                                __frame.transfer(x_39);
-                                x_40 = rt::lean_string_append(x_39, x_38);
-                                __frame.own(x_40, 1);
-                                rt::check_pending_panic();
-                                x_41 = l_List_mapTR_loop___at___00Ritsuryo_Cli_subcommandHelp_spec__1___closed__1();
-                                rt::check_pending_panic();
-                                __frame.transfer(x_40);
-                                x_42 = rt::lean_string_append(x_40, x_41);
-                                __frame.own(x_42, 1);
-                                rt::check_pending_panic();
-                                x_43 = l_Ritsuryo_Cli_Param_key(x_2);
-                                __frame.own(x_43, 1);
-                                rt::check_pending_panic();
-                                __frame.transfer(x_42);
-                                x_44 = rt::lean_string_append(x_42, x_43);
-                                __frame.own(x_44, 1);
-                                rt::check_pending_panic();
-                                __frame.transfer(x_43);
-                                rt::lean_dec_ref(x_43);
-                                x_45 = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00__private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__6_spec__6___closed__0();
-                                rt::check_pending_panic();
-                                __frame.transfer(x_44);
-                                x_46 = rt::lean_string_append(x_44, x_45);
-                                __frame.own(x_46, 1);
-                                rt::check_pending_panic();
-                                __frame.transfer(x_46);
-                                x_47 = rt::lean_string_append(x_46, x_3);
-                                __frame.own(x_47, 1);
-                                rt::check_pending_panic();
-                                x_48 = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00__private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__6_spec__6___closed__1();
-                                rt::check_pending_panic();
-                                __frame.transfer(x_47);
-                                x_49 = rt::lean_string_append(x_47, x_48);
-                                __frame.own(x_49, 1);
-                                rt::check_pending_panic();
-                                __frame.transfer(x_49);
-                                x_50 = l_Ritsuryo_Cli_usageError(x_49);
-                                __frame.own(x_50, 1);
-                                rt::check_pending_panic();
-                                __frame.transfer(x_50);
-                                x_51 = rt::lean_alloc_ctor(
-                                    0,
-                                    1,
-                                    0 * core::mem::size_of::<usize>() as u32 + 0,
-                                );
-                                rt::lean_ctor_set(x_51, 0, x_50);
-                                __frame.own(x_51, 1);
-                                __frame.transfer(x_51);
-                                return x_51;
-                            }
-                        }
-                    }
-                    _ => rt::lean_internal_panic_unreachable(),
+            0 => match rt::lean_obj_tag(x_3) {
+                0 => {
+                    __frame.transfer(x_1);
+                    rt::lean_dec_ref(x_1);
+                    __frame.transfer(x_4);
+                    x_5 = rt::lean_alloc_ctor(1, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                    rt::lean_ctor_set(x_5, 0, x_4);
+                    __frame.own(x_5, 1);
+                    __frame.transfer(x_5);
+                    return x_5;
                 }
-            }
-            1 => {
-                x_14 = rt::lean_array_size(x_10);
-                rt::check_pending_panic();
-                x_15 = 0usize;
-                __frame.transfer(x_10);
-                x_16 = l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map___at___00Ritsuryo_Cli_checkValue_spec__3(x_1, x_2, x_14, x_15, x_10);
-                __frame.own(x_16, 1);
-                rt::check_pending_panic();
-                match rt::lean_obj_tag(x_16) {
-                    0 => {
-                        __frame.transfer(x_12);
-                        rt::lean_del_object(x_12);
-                        __frame.transfer(x_6);
-                        rt::lean_dec_ref(x_6);
-                        __frame.transfer(x_16);
-                        return x_16;
-                    }
-                    1 => {
-                        x_17 = rt::lean_ctor_get(x_16, 0);
-                        rt::lean_inc(x_17);
-                        __frame.own(x_17, 1);
-                        __frame.transfer(x_16);
-                        rt::lean_dec_ref(x_16);
-                        x_18 = rt::lean_box(0);
-                        __frame.own(x_18, 1);
-                        __frame.transfer(x_18);
-                        x_19 =
-                            l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg(
-                                x_2, x_17, x_1, x_18,
-                            );
-                        __frame.own(x_19, 1);
-                        rt::check_pending_panic();
-                        match rt::lean_obj_tag(x_19) {
+                1 => {
+                    x_6 = rt::lean_ctor_get(x_3, 0);
+                    x_7 = rt::lean_ctor_get(x_3, 1);
+                    x_8 = rt::lean_ctor_get(x_6, 0);
+                    x_9 = l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg___closed__0();
+                    rt::check_pending_panic();
+                    x_17 = rt::lean_unsigned_to_nat(0u32);
+                    __frame.own(x_17, 1);
+                    x_18 = rt::lean_array_get_size(x_2);
+                    __frame.own(x_18, 1);
+                    rt::check_pending_panic();
+                    x_19 = rt::lean_nat_dec_lt(x_17, x_18);
+                    rt::check_pending_panic();
+                    match x_19 as u32 {
+                        0 => {
+                            {}
+                            __blk = 1;
+                            continue 'body;
+                        }
+                        1 => match x_19 as u32 {
                             0 => {
-                                __frame.transfer(x_17);
-                                rt::lean_dec(x_17);
-                                __frame.transfer(x_12);
-                                rt::lean_del_object(x_12);
-                                __frame.transfer(x_6);
-                                rt::lean_dec_ref(x_6);
-                                x_20 = rt::lean_ctor_get(x_19, 0);
-                                x_27 = (rt::spec_panics_enabled() || !rt::lean_is_exclusive(x_19))
-                                    as u8;
-                                match x_27 as u32 {
-                                    0 => {
-                                        {
-                                            let t_0 = x_19;
-                                            let t_1 = x_27;
-                                            x_22 = t_0;
-                                            x_23 = t_1;
-                                        }
-                                        __blk = 2;
-                                        continue 'body;
-                                    }
-                                    1 => {
-                                        rt::lean_inc(x_20);
-                                        __frame.own(x_20, 1);
-                                        __frame.transfer(x_19);
-                                        rt::lean_dec(x_19);
-                                        {
-                                            let t_0 = rt::lean_box(0);
-                                            let t_1 = x_27;
-                                            x_22 = t_0;
-                                            x_23 = t_1;
-                                        }
-                                        __blk = 2;
-                                        continue 'body;
-                                    }
-                                    _ => rt::lean_internal_panic_unreachable(),
-                                }
+                                {}
+                                __blk = 1;
+                                continue 'body;
                             }
                             1 => {
-                                __frame.transfer(x_19);
-                                rt::lean_dec_ref(x_19);
-                                x_28 = rt::lean_unsigned_to_nat(0u32);
-                                __frame.own(x_28, 1);
-                                __frame.transfer(x_6);
-                                __frame.transfer(x_28);
-                                x_29 = rt::lean_array_uset(x_6, x_5, x_28);
-                                __frame.own(x_29, 1);
+                                x_20 = 0usize;
+                                x_21 = rt::lean_usize_of_nat(x_18);
                                 rt::check_pending_panic();
-                                match x_13 as u32 {
+                                x_22 = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Ritsuryo_Cli_checkValue_spec__3(x_8, x_2, x_20, x_21);
+                                rt::check_pending_panic();
+                                match x_22 as u32 {
                                     0 => {
-                                        __frame.transfer(x_17);
-                                        rt::lean_ctor_set(x_12, 0, x_17);
-                                        {
-                                            let t_0 = x_12;
-                                            x_31 = t_0;
-                                        }
-                                        __blk = 4;
+                                        {}
+                                        __blk = 1;
                                         continue 'body;
                                     }
                                     1 => {
-                                        __frame.transfer(x_17);
-                                        x_36 = rt::lean_alloc_ctor(
-                                            5,
-                                            1,
-                                            0 * core::mem::size_of::<usize>() as u32 + 0,
-                                        );
-                                        rt::lean_ctor_set(x_36, 0, x_17);
-                                        __frame.own(x_36, 1);
+                                        x_23 = rt::lean_box(0);
+                                        __frame.own(x_23, 1);
                                         {
-                                            let t_0 = x_36;
-                                            x_31 = t_0;
+                                            let t_0 = x_1;
+                                            let t_1 = x_2;
+                                            let t_2 = x_7;
+                                            let t_3 = x_23;
+                                            x_1 = t_0;
+                                            x_2 = t_1;
+                                            x_3 = t_2;
+                                            x_4 = t_3;
                                         }
-                                        __blk = 4;
+                                        __blk = 0;
                                         continue 'body;
                                     }
                                     _ => rt::lean_internal_panic_unreachable(),
                                 }
                             }
                             _ => rt::lean_internal_panic_unreachable(),
-                        }
+                        },
+                        _ => rt::lean_internal_panic_unreachable(),
                     }
-                    _ => rt::lean_internal_panic_unreachable(),
-                }
-            }
-            2 => match x_23 as u32 {
-                0 => {
-                    {
-                        let t_0 = x_22;
-                        x_25 = t_0;
-                    }
-                    __blk = 3;
-                    continue 'body;
-                }
-                1 => {
-                    __frame.transfer(x_20);
-                    x_26 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
-                    rt::lean_ctor_set(x_26, 0, x_20);
-                    __frame.own(x_26, 1);
-                    {
-                        let t_0 = x_26;
-                        x_25 = t_0;
-                    }
-                    __blk = 3;
-                    continue 'body;
                 }
                 _ => rt::lean_internal_panic_unreachable(),
             },
-            3 => {
-                __frame.transfer(x_25);
-                return x_25;
-            }
-            4 => {
-                x_32 = 1usize;
-                x_33 = rt::lean_usize_add(x_5, x_32);
+            1 => {
+                __frame.transfer(x_1);
+                x_11 = rt::lean_string_append(x_1, x_9);
+                __frame.own(x_11, 1);
                 rt::check_pending_panic();
-                __frame.transfer(x_29);
-                __frame.transfer(x_31);
-                x_34 = rt::lean_array_uset(x_29, x_5, x_31);
-                __frame.own(x_34, 1);
+                __frame.transfer(x_11);
+                x_12 = rt::lean_string_append(x_11, x_8);
+                __frame.own(x_12, 1);
                 rt::check_pending_panic();
-                {
-                    let t_0 = x_1;
-                    let t_1 = x_2;
-                    let t_2 = x_3;
-                    let t_3 = x_4;
-                    let t_4 = x_33;
-                    let t_5 = x_34;
-                    x_1 = t_0;
-                    x_2 = t_1;
-                    x_3 = t_2;
-                    x_4 = t_3;
-                    x_5 = t_4;
-                    x_6 = t_5;
-                }
-                __blk = 0;
-                continue 'body;
+                x_13 = l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg___closed__1();
+                rt::check_pending_panic();
+                __frame.transfer(x_12);
+                x_14 = rt::lean_string_append(x_12, x_13);
+                __frame.own(x_14, 1);
+                rt::check_pending_panic();
+                __frame.transfer(x_14);
+                x_15 = l_Ritsuryo_Cli_usageError(x_14);
+                __frame.own(x_15, 1);
+                rt::check_pending_panic();
+                __frame.transfer(x_15);
+                x_16 = rt::lean_alloc_ctor(0, 1, 0 * core::mem::size_of::<usize>() as u32 + 0);
+                rt::lean_ctor_set(x_16, 0, x_15);
+                __frame.own(x_16, 1);
+                __frame.transfer(x_16);
+                return x_16;
             }
             _ => rt::lean_internal_panic_unreachable(),
         }
     }
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg___closed__1_init()
+-> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    x_1 = rt::lean_mk_string_unchecked(" がない", 10, 4);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    return x_1;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg___closed__1()
+-> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v =
+        l_List_forIn_x27_loop___at___00Ritsuryo_Cli_checkValue_spec__5___redArg___closed__1_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__6___closed__2_init()
+-> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    x_1 = rt::lean_mk_string_unchecked(" は ", 5, 3);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    return x_1;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__6___closed__2()
+-> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__6___closed__2_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
+}
+
+#[allow(
+    dead_code,
+    non_snake_case,
+    unused_mut,
+    unused_assignments,
+    unused_variables,
+    unreachable_code,
+    clippy::all
+)]
+unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__6___closed__3_init()
+-> Obj {
+    let mut __frame = rt::PanicFrame::new();
+    let mut x_1: Obj = rt::lean_box(0);
+    x_1 = rt::lean_mk_string_unchecked(" の要素ではない", 22, 8);
+    __frame.own(x_1, 1);
+    __frame.transfer(x_1);
+    return x_1;
+}
+#[allow(dead_code, non_snake_case, clippy::all)]
+pub(crate) unsafe fn l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__6___closed__3()
+-> Obj {
+    thread_local! { static CELL: core::cell::OnceCell<Obj> = const { core::cell::OnceCell::new() }; }
+    if let Some(v) = CELL.with(|c| c.get().copied()) {
+        return v;
+    }
+    let v = l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Ritsuryo_Cli_checkValue_spec__6___closed__3_init();
+    rt::lean_mark_persistent(v);
+    CELL.with(|c| *c.get_or_init(|| v))
 }
 
 #[allow(
@@ -154066,13 +155067,58 @@ pub(crate) unsafe fn l_RitsuryoRs_Api_incomeTax(
     return x_5;
 }
 
+#[doc = "Lean type `RitsuryoRs.Api.HolidayKind` (module `RitsuryoRs.Api`)."]
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum HolidayKind {
+    National = 0,
+    TreatedAsNational = 1,
+    SpecialLaw = 2,
+    Rest = 3,
+}
+impl HolidayKind {
+    #[doc(hidden)]
+    pub fn from_lean_tag(tag: u32) -> Self {
+        match tag {
+            0 => HolidayKind::National,
+            1 => HolidayKind::TreatedAsNational,
+            2 => HolidayKind::SpecialLaw,
+            3 => HolidayKind::Rest,
+            _ => unreachable!(),
+        }
+    }
+}
+impl rt::ToLean for HolidayKind {
+    unsafe fn to_lean(self) -> Obj {
+        rt::lean_box(self as usize)
+    }
+}
+impl rt::FromLean for HolidayKind {
+    unsafe fn from_lean(o: Obj) -> Self {
+        HolidayKind::from_lean_tag(rt::lean_unbox(o) as u32)
+    }
+}
+unsafe impl rt::LeanRepr for HolidayKind {
+    type Value = HolidayKind;
+    unsafe fn to_obj(value: HolidayKind) -> Obj {
+        rt::ToLean::to_lean(value)
+    }
+    unsafe fn from_obj(o: Obj) -> HolidayKind {
+        <HolidayKind as rt::FromLean>::from_lean(o)
+    }
+}
+unsafe impl rt::IntoLean<HolidayKind> for HolidayKind {
+    unsafe fn into_obj(self) -> Obj {
+        rt::ToLean::to_lean(self)
+    }
+}
+
 #[doc = "Lean type `RitsuryoRs.Api.HolidayEntry` (module `RitsuryoRs.Api`)."]
 #[derive(Debug, Clone, PartialEq)]
 pub struct HolidayEntry {
     pub month: rt::Nat,
     pub day: rt::Nat,
     pub name: String,
-    pub kind: String,
+    pub kind: HolidayKind,
 }
 impl rt::ToLean for HolidayEntry {
     unsafe fn to_lean(self) -> Obj {
@@ -154083,11 +155129,11 @@ impl rt::ToLean for HolidayEntry {
             kind: f3,
         } = self;
         {
-            let o = rt::lean_alloc_ctor(0, 4, 0 * core::mem::size_of::<usize>() as u32 + 0);
+            let o = rt::lean_alloc_ctor(0, 3, 0 * core::mem::size_of::<usize>() as u32 + 1);
             rt::lean_ctor_set(o, 0, rt::ToLean::to_lean(f0));
             rt::lean_ctor_set(o, 1, rt::ToLean::to_lean(f1));
             rt::lean_ctor_set(o, 2, rt::ToLean::to_lean(f2));
-            rt::lean_ctor_set(o, 3, rt::ToLean::to_lean(f3));
+            rt::lean_ctor_set_uint8(o, 3 * core::mem::size_of::<usize>() as u32 + 0, (f3) as u8);
             o
         }
     }
@@ -154098,7 +155144,9 @@ impl rt::FromLean for HolidayEntry {
             month: <rt::Nat as rt::FromLean>::from_lean(rt::lean_ctor_get(o, 0)),
             day: <rt::Nat as rt::FromLean>::from_lean(rt::lean_ctor_get(o, 1)),
             name: <String as rt::FromLean>::from_lean(rt::lean_ctor_get(o, 2)),
-            kind: <String as rt::FromLean>::from_lean(rt::lean_ctor_get(o, 3)),
+            kind: HolidayKind::from_lean_tag(
+                (rt::lean_ctor_get_uint8(o, 3 * core::mem::size_of::<usize>() as u32 + 0)) as u32,
+            ),
         }
     }
 }
