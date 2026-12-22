@@ -1,4 +1,5 @@
 //! The `ritsuryo` crate for JavaScript, through wasm-bindgen.
+#![forbid(unsafe_code)]
 
 use wasm_bindgen::prelude::*;
 
@@ -16,12 +17,9 @@ pub fn invoke(
     params_json: &str,
     output: &str,
 ) -> Result<String, JsValue> {
-    let output = match output {
-        "json" => ritsuryo::Output::Json,
-        "text" => ritsuryo::Output::Text,
-        "table" => ritsuryo::Output::Table,
-        _ => return Err(failure(252, "output には json | text | table を渡す")),
-    };
+    let output = output
+        .parse::<ritsuryo::Output>()
+        .map_err(|e| failure(e.code, &e.message))?;
     ritsuryo::invoke_rendered(command, subcommand, params_json, output)
         .map_err(|e| failure(e.code, &e.message))
 }

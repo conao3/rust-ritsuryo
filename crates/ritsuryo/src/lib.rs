@@ -1,14 +1,17 @@
 #![doc = include_str!("../README.md")]
+#![deny(unsafe_code)]
 
+#[allow(unsafe_code)]
 mod generated;
 
 use std::fmt;
+use std::str::FromStr;
 
 use generated::ritsuryo_rs_api as api;
 use leanfran::{Int, Nat};
 
 /// The format of the output of [`invoke_rendered`], as the CLI's `--output` takes it.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Output {
     Json,
     Text,
@@ -16,7 +19,8 @@ pub enum Output {
 }
 
 impl Output {
-    fn as_str(self) -> &'static str {
+    /// Returns the CLI `--output` flag value (`"json"`, `"text"`, or `"table"`).
+    pub const fn as_str(self) -> &'static str {
         match self {
             Output::Json => "json",
             Output::Text => "text",
@@ -25,10 +29,32 @@ impl Output {
     }
 }
 
+impl fmt::Display for Output {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl FromStr for Output {
+    type Err = Error;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "json" => Ok(Output::Json),
+            "text" => Ok(Output::Text),
+            "table" => Ok(Output::Table),
+            _ => Err(Error {
+                code: 252,
+                message: format!("--output には json | text | table を渡す（{s} は使えない）"),
+            }),
+        }
+    }
+}
+
 /// A failed computation, with the exit code the `ritsuryo` CLI gives it: 252 for a wrong
 /// command or parameter, 254 for an input outside the range the computation handles (a date that
 /// does not exist, a year outside the holiday table), 255 for other failures.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct Error {
     pub code: u32,
     pub message: String,
@@ -102,8 +128,8 @@ pub fn describe() -> String {
     api::describe()
 }
 
-fn to_u64(n: Nat) -> u64 {
-    u64::try_from(n).expect("the value fits in u64")
+fn to_u32(n: Nat) -> u32 {
+    u32::try_from(n).expect("the value fits in u32")
 }
 
 /// The holidays of 国民の祝日に関する法律, from the table of the Cabinet Office.
@@ -111,7 +137,7 @@ pub mod holiday {
     use super::*;
 
     /// The kind of a row of the holiday table.
-    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
     pub enum Kind {
         /// 国民の祝日 of 第2条.
         National,
@@ -124,7 +150,7 @@ pub mod holiday {
     }
 
     /// A row of the holiday table.
-    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq, Hash)]
     pub struct Holiday {
         pub month: u32,
         pub day: u32,
@@ -148,15 +174,14 @@ pub mod holiday {
         api::holidays(Int::from(year))
             .into_iter()
             .map(|e| Holiday {
-                month: to_u64(e.month) as u32,
-                day: to_u64(e.day) as u32,
+                month: to_u32(e.month),
+                day: to_u32(e.day),
                 name: e.name,
-                kind: match e.kind.as_str() {
-                    "national" => Kind::National,
-                    "treated-as-national" => Kind::TreatedAsNational,
-                    "special-law" => Kind::SpecialLaw,
-                    "rest" => Kind::Rest,
-                    k => unreachable!("unknown holiday kind {k}"),
+                kind: match e.kind {
+                    api::HolidayKind::National => Kind::National,
+                    api::HolidayKind::TreatedAsNational => Kind::TreatedAsNational,
+                    api::HolidayKind::SpecialLaw => Kind::SpecialLaw,
+                    api::HolidayKind::Rest => Kind::Rest,
                 },
             })
             .collect()
@@ -168,7 +193,7 @@ pub mod income_tax {
     use super::*;
 
     /// The income tax on taxable incomes, in yen.
-    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
     pub struct IncomeTax {
         /// The taxable ordinary income, rounded down to 1,000 yen.
         pub ordinary_base: u64,
