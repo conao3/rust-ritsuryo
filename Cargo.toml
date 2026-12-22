@@ -9,5 +9,5 @@ license = "Apache-2.0"
 repository = "https://github.com/conao3/rust-ritsuryo"
 
 [workspace.dependencies]
-leanfran = { version = "0.23.0", default-features = false }
+leanfran = { version = "0.26.0", default-features = false }
 serde_json = { version = "1", features = ["arbitrary_precision"] }

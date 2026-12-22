@@ -49,7 +49,20 @@
             cargo = rust;
             rustc = rust;
           };
-          src = pkgs.lib.cleanSource ./.;
+          src = pkgs.lib.fileset.toSource {
+            root = ./.;
+            fileset = pkgs.lib.fileset.unions [
+              ./Cargo.toml
+              ./Cargo.lock
+              ./Makefile
+              ./crates
+              ./web/index.html
+              ./web/app.js
+              ./web/form-logic.js
+              ./web/style.css
+              ./web/test.mjs
+            ];
+          };
         in
         {
           _module.args.pkgs = pkgs;
@@ -64,13 +77,19 @@
               pkgs.binaryen
               pkgs.gnumake
             ];
+            nativeCheckInputs = [ pkgs.nodejs ];
             buildPhase = ''
               runHook preBuild
               make web-dist WEB_DIST=$out
               runHook postBuild
             '';
+            doCheck = true;
+            checkPhase = ''
+              runHook preCheck
+              node web/test.mjs
+              runHook postCheck
+            '';
             installPhase = "true";
-            doCheck = false;
           };
 
           packages.default = pkgs.writeShellApplication {

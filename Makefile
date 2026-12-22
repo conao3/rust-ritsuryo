@@ -8,17 +8,22 @@ all: check
 # Build the Lean package (proofs included) and regenerate crates/ritsuryo/src/generated/.
 .PHONY: generate
 generate:
-	cd lean && lake build
+	lake -d lean build --wfail
 	$(LEANFRAN) generate --output text
 	rustfmt --edition 2024 crates/ritsuryo/src/generated/mod.rs
 
 .PHONY: check-generated
 check-generated: generate
 	git diff --exit-code -- crates/ritsuryo/src/generated
+	test -z "$$(git ls-files --others --exclude-standard -- crates/ritsuryo/src/generated)"
 
 .PHONY: fmt-check
 fmt-check:
 	nix fmt -- --ci
+
+.PHONY: check-versions
+check-versions:
+	./scripts/check-versions.sh
 
 .PHONY: lint
 lint:
@@ -38,7 +43,8 @@ test:
 wasm:
 	cargo build -p ritsuryo-wasm --target wasm32-unknown-unknown --release
 	wasm-bindgen --target web --out-dir web/pkg --no-typescript $(WASM_TARGET)
-	wasm-opt -Oz --enable-bulk-memory --enable-nontrapping-float-to-int -o web/pkg/ritsuryo_wasm_bg.wasm web/pkg/ritsuryo_wasm_bg.wasm
+	wasm-opt -Oz --enable-bulk-memory --enable-nontrapping-float-to-int -o web/pkg/ritsuryo_wasm_bg.wasm.tmp web/pkg/ritsuryo_wasm_bg.wasm
+	mv web/pkg/ritsuryo_wasm_bg.wasm.tmp web/pkg/ritsuryo_wasm_bg.wasm
 
 .PHONY: test-wasm
 test-wasm: wasm
@@ -61,4 +67,4 @@ audit:
 	leankeel --output text source check-source --config leankeel.toml --paths audit/Audit
 
 .PHONY: check
-check: fmt-check prove lint test test-wasm
+check: fmt-check check-versions prove lint test test-wasm
