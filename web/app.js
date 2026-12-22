@@ -1,3 +1,14 @@
+import {
+  COPY_DISABLED_REASON,
+  DATE_MAX,
+  DATE_MIN,
+  LAST_ROW_DISABLED_REASON,
+  buildSubmission,
+  dateValidityMessage,
+  formatCliCommand,
+  parseInvokeError,
+} from "./form-logic.js";
+
 const $ = (id) => document.getElementById(id);
 
 const commandSelect = $("command");
@@ -29,6 +40,12 @@ function el(tag, attrs = {}, children = []) {
   return e;
 }
 
+function setCopyEnabled(enabled) {
+  copyButton.disabled = !enabled;
+  if (enabled) copyButton.removeAttribute("title");
+  else copyButton.title = COPY_DISABLED_REASON;
+}
+
 function today() {
   const d = new Date();
   const p = (n) => String(n).padStart(2, "0");
@@ -43,42 +60,69 @@ function currentSubcommand() {
   return currentCommand()?.Subcommands.find((s) => s.Name === subcommandSelect.value);
 }
 
-function scalarInput(type, name, required) {
+function scalarInput(type, field, required) {
   switch (type.Kind) {
     case "date": {
-      const input = el("input", { type: "date", name, required, value: required ? today() : undefined });
-      input.addEventListener("input", () => {
-        input.setCustomValidity(input.value && !/^\d{4}-\d{2}-\d{2}$/.test(input.value)
-          ? "年は西暦4桁で入力してください。" : "");
+      const input = el("input", {
+        type: "date",
+        "data-field": field,
+        min: DATE_MIN,
+        max: DATE_MAX,
+        required,
+        value: required ? today() : undefined,
       });
+      const syncDateValidity = () => {
+        input.setCustomValidity(dateValidityMessage(input.value));
+      };
+      input.addEventListener("input", syncDateValidity);
+      input.addEventListener("change", syncDateValidity);
       return input;
     }
     case "nat":
-      return el("input", { type: "text", name, inputmode: "numeric", pattern: "[0-9]+",
-        title: "0以上の整数を半角数字で入力してください。", required });
+      return el("input", {
+        type: "text",
+        "data-field": field,
+        inputmode: "numeric",
+        pattern: "[0-9]+",
+        title: "0以上の整数を半角数字で入力してください。",
+        required,
+      });
     case "decimal":
-      return el("input", { type: "text", name, inputmode: "decimal", pattern: "[0-9]+(\\.[0-9])?",
-        title: "小数第1位までの数を半角数字で入力してください。", required });
+      return el("input", {
+        type: "text",
+        "data-field": field,
+        inputmode: "decimal",
+        pattern: "[0-9]+(\\.[0-9])?",
+        title: "小数第1位までの数を半角数字で入力してください。",
+        required,
+      });
     case "enum": {
-      const s = el("select", { name, required });
+      const s = el("select", { "data-field": field, required });
       if (!required) s.append(el("option", { value: "", text: "（指定しない）" }));
       for (const v of type.Values) s.append(el("option", { value: v, text: v }));
       return s;
     }
     default:
-      return el("input", { type: "text", name, required });
+      return el("input", { type: "text", "data-field": field, required });
   }
 }
 
 function structRow(fields, onRemove) {
   const row = el("div", { class: "struct-row" });
   for (const f of fields) {
-    row.append(el("label", {}, [
-      el("span", { text: f.Name }),
-      scalarInput(f.Type, f.Name, true),
-    ]));
+    row.append(
+      el("label", {}, [
+        el("span", { text: f.Name }),
+        scalarInput(f.Type, f.Name, true),
+      ]),
+    );
   }
-  const remove = el("button", { type: "button", class: "ghost", text: "削除", "aria-label": "この行を削除" });
+  const remove = el("button", {
+    type: "button",
+    class: "ghost",
+    text: "削除",
+    "aria-label": "この行を削除",
+  });
   remove.addEventListener("click", () => onRemove(row));
   row.append(remove);
   return row;
@@ -97,7 +141,12 @@ function paramField(p) {
 
   switch (p.Type.Kind) {
     case "flag": {
-      const input = el("select", { id, required: p.Required, "aria-describedby": helpId });
+      const input = el("select", {
+        id,
+        "data-field": p.Key,
+        required: p.Required,
+        "aria-describedby": helpId,
+      });
       input.append(
         el("option", { value: "", text: "（既定値）" }),
         el("option", { value: "true", text: "有効" }),
@@ -108,8 +157,17 @@ function paramField(p) {
     }
     case "enum-list": {
       const box = el("div", { class: "choices" });
+      const syncEnumListValidity = () => {
+        if (!p.Required) return;
+        const first = box.querySelector("input");
+        if (first && box.querySelector("input:checked")) {
+          first.setCustomValidity("");
+        }
+      };
       for (const v of p.Type.Values) {
-        box.append(el("label", { class: "check" }, [el("input", { type: "checkbox", value: v }), v]));
+        const checkbox = el("input", { type: "checkbox", "data-field": p.Key, value: v });
+        checkbox.addEventListener("change", syncEnumListValidity);
+        box.append(el("label", { class: "check" }, [checkbox, v]));
       }
       wrap.setAttribute("aria-describedby", helpId);
       wrap.append(el("legend", {}, [label]), box, help);
@@ -119,8 +177,11 @@ function paramField(p) {
       const rows = el("div", { class: "struct-rows" });
       const add = el("button", { type: "button", class: "ghost", text: "行を足す" });
       function updateRemoveButtons() {
+        const locked = p.Required && rows.children.length === 1;
         for (const button of rows.querySelectorAll("button")) {
-          button.disabled = p.Required && rows.children.length === 1;
+          button.disabled = locked;
+          if (locked) button.title = LAST_ROW_DISABLED_REASON;
+          else button.removeAttribute("title");
         }
       }
       function removeRow(row) {
@@ -154,54 +215,40 @@ function paramField(p) {
 }
 
 function collect() {
-  const params = {};
-  const output = form.elements.output.value;
-  const argv = [commandSelect.value, subcommandSelect.value, "--output", output];
-  for (const [i, p] of currentSubcommand().Params.entries()) {
+  const sub = currentSubcommand();
+  const rawValues = {};
+  for (const [i, p] of sub.Params.entries()) {
     const wrap = paramsBox.children[i];
-    const option = `--${p.Name}`;
     switch (p.Type.Kind) {
-      case "flag": {
-        const value = wrap.querySelector("select").value;
-        if (value !== "") {
-          params[p.Key] = value === "true";
-          argv.push(params[p.Key] ? option : `--no-${p.Name}`);
-        }
+      case "flag":
+        rawValues[p.Key] = wrap.querySelector("select").value;
         break;
-      }
-      case "enum-list": {
-        const values = [...wrap.querySelectorAll("input:checked")].map((input) => input.value);
-        if (values.length) {
-          params[p.Key] = values;
-          argv.push(option, ...values);
-        }
-        break;
-      }
-      case "struct-list": {
-        const rows = [...wrap.querySelectorAll(".struct-row")].map((row) =>
-          Object.fromEntries(p.Type.Fields.map((f) => [f.Name, row.querySelector(`[name="${f.Name}"]`).value])),
+      case "enum-list":
+        rawValues[p.Key] = [...wrap.querySelectorAll("input:checked")].map(
+          (input) => input.value,
         );
-        if (rows.length) {
-          params[p.Key] = rows;
-          argv.push(option, ...rows.map((r) => Object.entries(r).map(([k, v]) => `${k}=${v}`).join(",")));
-        }
         break;
-      }
-      default: {
-        // Lean accepts digit strings, so no integer is rounded through JavaScript Number.
-        const value = wrap.querySelector("input, select").value;
-        if (value !== "") {
-          params[p.Key] = value;
-          argv.push(option, value);
-        }
-      }
+      case "struct-list":
+        rawValues[p.Key] = [...wrap.querySelectorAll(".struct-row")].map((row) =>
+          Object.fromEntries(
+            p.Type.Fields.map((f) => [
+              f.Name,
+              row.querySelector(`[data-field="${f.Name}"]`).value,
+            ]),
+          ),
+        );
+        break;
+      default:
+        rawValues[p.Key] = wrap.querySelector("input, select").value;
+        break;
     }
   }
-  return { params, argv, output };
-}
-
-function shellArgument(value) {
-  return /^[A-Za-z0-9_.,=:-]+$/.test(value) ? value : "'" + value.replaceAll("'", "'\\''") + "'";
+  return buildSubmission(
+    commandSelect.value,
+    sub,
+    rawValues,
+    form.elements.output.value,
+  );
 }
 
 function update() {
@@ -210,11 +257,11 @@ function update() {
     resultBox.hidden = true;
     resultBox.textContent = "";
     resultBox.classList.remove("error");
-    copyButton.disabled = true;
+    setCopyEnabled(false);
     statusText.textContent = readyMessage;
   }
   const { argv } = collect();
-  cliText.textContent = `ritsuryo ${argv.map(shellArgument).join(" ")}`;
+  cliText.textContent = formatCliCommand(argv);
 }
 
 function renderParams() {
@@ -250,22 +297,22 @@ function run() {
   resultBox.hidden = false;
   try {
     const started = performance.now();
-    resultBox.textContent = invoke(commandSelect.value, subcommandSelect.value, JSON.stringify(params), output);
+    resultBox.textContent = invoke(
+      commandSelect.value,
+      subcommandSelect.value,
+      JSON.stringify(params),
+      output,
+    );
     const ms = (performance.now() - started).toFixed(1);
     resultBox.classList.remove("error");
-    copyButton.disabled = false;
+    setCopyEnabled(true);
     statusText.textContent = `計算しました（${ms} ms）`;
   } catch (e) {
-    let failure;
-    try {
-      failure = JSON.parse(e);
-    } catch {
-      // Runtime errors may not use the structured CLI error format.
-    }
-    resultBox.textContent = failure?.Message ?? String(e);
+    const failure = parseInvokeError(e);
+    resultBox.textContent = failure.message;
     resultBox.classList.add("error");
-    copyButton.disabled = true;
-    statusText.textContent = `計算できませんでした（終了コード ${failure?.Code ?? 255}）`;
+    setCopyEnabled(false);
+    statusText.textContent = `計算できませんでした（終了コード ${failure.code}）`;
   }
 }
 
@@ -284,6 +331,7 @@ copyButton.addEventListener("click", async () => {
 commandSelect.addEventListener("change", renderSubcommands);
 subcommandSelect.addEventListener("change", renderParams);
 form.addEventListener("input", update);
+form.addEventListener("change", update);
 form.addEventListener("submit", (ev) => {
   ev.preventDefault();
   run();
@@ -294,7 +342,7 @@ try {
   await wasm.default();
   commands = JSON.parse(wasm.describe());
   commandSelect.replaceChildren(
-    ...commands.map((c) => el("option", { value: c.Name, text: `${c.Name} — ${c.Help}` })),
+    ...commands.map((c) => el("option", { value: c.Name, text: `${c.Name} - ${c.Help}` })),
   );
   renderSubcommands();
   invoke = wasm.invoke;

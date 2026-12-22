@@ -3,6 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
     <title>ritsuryo</title>
     <meta
       name="description"
@@ -59,7 +63,15 @@
         <div class="result-head">
           <div class="result-actions">
             <h2 id="result-title">結果</h2>
-            <button type="button" id="copy-result" class="ghost" disabled>結果をコピー</button>
+            <button
+              type="button"
+              id="copy-result"
+              class="ghost"
+              disabled
+              title="計算が成功するとコピーできます"
+            >
+              結果をコピー
+            </button>
           </div>
           <code id="cli" class="cli"></code>
         </div>

@@ -47,7 +47,7 @@ test-wasm: wasm
 .PHONY: web-dist
 web-dist: wasm
 	mkdir -p $(WEB_DIST)/pkg
-	cp web/index.html web/app.js web/style.css $(WEB_DIST)/
+	cp web/index.html web/app.js web/form-logic.js web/style.css $(WEB_DIST)/
 	cp web/pkg/ritsuryo_wasm.js web/pkg/ritsuryo_wasm_bg.wasm $(WEB_DIST)/pkg/
 
 .PHONY: audit
