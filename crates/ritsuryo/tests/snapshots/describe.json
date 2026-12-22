@@ -1,0 +1,850 @@
+[
+    {
+        "Name": "period",
+        "Help": "期間の満了日と、末日が休日のときの繰り下げ",
+        "Subcommands": [
+            {
+                "Name": "compute-expiry",
+                "Help": "日・週・月・年による期間の満了日（民法第140条〜第143条、国税通則法第10条）",
+                "Params": [
+                    {
+                        "Name": "event-date",
+                        "Key": "EventDate",
+                        "Help": "期間の起算の基準になる日（事実の発生日）",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "date"
+                        }
+                    },
+                    {
+                        "Name": "days",
+                        "Key": "Days",
+                        "Help": "日による期間の日数",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "weeks",
+                        "Key": "Weeks",
+                        "Help": "週による期間の週数（--rule civil だけ）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "months",
+                        "Key": "Months",
+                        "Help": "月による期間の月数",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "years",
+                        "Key": "Years",
+                        "Help": "年による期間の年数",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "rule",
+                        "Key": "Rule",
+                        "Help": "civil（民法第140条〜第143条。既定）または national-tax-general（国税通則法第10条第1項）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "enum",
+                            "Values": [
+                                "civil",
+                                "national-tax-general"
+                            ]
+                        }
+                    },
+                    {
+                        "Name": "start-at-midnight",
+                        "Key": "StartAtMidnight",
+                        "Help": "期間が午前零時から始まるものとして初日を算入する（既定は false）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "flag"
+                        }
+                    },
+                    {
+                        "Name": "rollover-rule",
+                        "Key": "RolloverRule",
+                        "Help": "末日が休日のときの繰り下げ。civil-142（民法第142条）、civil-procedure-95（民事訴訟法第95条第3項）、national-tax-10（国税通則法第10条第2項）、none（繰り下げない。既定）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "enum",
+                            "Values": [
+                                "none",
+                                "civil-142",
+                                "civil-procedure-95",
+                                "national-tax-10"
+                            ]
+                        }
+                    },
+                    {
+                        "Name": "holiday-classes",
+                        "Key": "HolidayClasses",
+                        "Help": "civil-142 で休日とする日の区分。既定は sunday national-holiday",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "enum-list",
+                            "Values": [
+                                "sunday",
+                                "saturday",
+                                "national-holiday",
+                                "new-year",
+                                "year-end"
+                            ]
+                        }
+                    },
+                    {
+                        "Name": "assume-no-trade-custom",
+                        "Key": "AssumeNoTradeCustom",
+                        "Help": "civil-142 で、その休日に取引をしない慣習があるものとする。ないときは繰り下げない",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "flag"
+                        }
+                    },
+                    {
+                        "Name": "new-year-general-holiday",
+                        "Key": "NewYearGeneralHoliday",
+                        "Help": "national-tax-10 で 1月2日・3日を「一般の休日」とする（既定は true。国税通則法基本通達第10条関係4）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "flag"
+                        }
+                    }
+                ]
+            },
+            {
+                "Name": "compute-rollover",
+                "Help": "日付が休日に当たるときに、休日でない日まで繰り下げる",
+                "Params": [
+                    {
+                        "Name": "date",
+                        "Key": "Date",
+                        "Help": "繰り下げる前の日",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "date"
+                        }
+                    },
+                    {
+                        "Name": "rollover-rule",
+                        "Key": "RolloverRule",
+                        "Help": "末日が休日のときの繰り下げ。civil-142（民法第142条）、civil-procedure-95（民事訴訟法第95条第3項）、national-tax-10（国税通則法第10条第2項）",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "enum",
+                            "Values": [
+                                "civil-142",
+                                "civil-procedure-95",
+                                "national-tax-10"
+                            ]
+                        }
+                    },
+                    {
+                        "Name": "holiday-classes",
+                        "Key": "HolidayClasses",
+                        "Help": "civil-142 で休日とする日の区分。既定は sunday national-holiday",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "enum-list",
+                            "Values": [
+                                "sunday",
+                                "saturday",
+                                "national-holiday",
+                                "new-year",
+                                "year-end"
+                            ]
+                        }
+                    },
+                    {
+                        "Name": "assume-no-trade-custom",
+                        "Key": "AssumeNoTradeCustom",
+                        "Help": "civil-142 で、その休日に取引をしない慣習があるものとする。ないときは繰り下げない",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "flag"
+                        }
+                    },
+                    {
+                        "Name": "new-year-general-holiday",
+                        "Key": "NewYearGeneralHoliday",
+                        "Help": "national-tax-10 で 1月2日・3日を「一般の休日」とする（既定は true。国税通則法基本通達第10条関係4）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "flag"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "Name": "age",
+        "Help": "年齢の計算（年齢計算ニ関スル法律）",
+        "Subcommands": [
+            {
+                "Name": "get-attainment-date",
+                "Help": "n 歳に達する日",
+                "Params": [
+                    {
+                        "Name": "birth-date",
+                        "Key": "BirthDate",
+                        "Help": "出生日",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "date"
+                        }
+                    },
+                    {
+                        "Name": "age",
+                        "Key": "Age",
+                        "Help": "年齢",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    }
+                ]
+            },
+            {
+                "Name": "compute-age",
+                "Help": "ある日の満年齢",
+                "Params": [
+                    {
+                        "Name": "birth-date",
+                        "Key": "BirthDate",
+                        "Help": "出生日",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "date"
+                        }
+                    },
+                    {
+                        "Name": "as-of",
+                        "Key": "AsOf",
+                        "Help": "年齢を求める日",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "date"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "Name": "holiday",
+        "Help": "国民の祝日と休日（国民の祝日に関する法律第2条・第3条）",
+        "Subcommands": [
+            {
+                "Name": "list-holidays",
+                "Help": "年の祝日と休日の一覧",
+                "Params": [
+                    {
+                        "Name": "year",
+                        "Key": "Year",
+                        "Help": "西暦年",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    }
+                ]
+            },
+            {
+                "Name": "check-holiday",
+                "Help": "日付がどの休日の区分と繰り下げの規則に当たるか",
+                "Params": [
+                    {
+                        "Name": "date",
+                        "Key": "Date",
+                        "Help": "調べる日",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "date"
+                        }
+                    },
+                    {
+                        "Name": "holiday-classes",
+                        "Key": "HolidayClasses",
+                        "Help": "civil-142 で休日とする日の区分。既定は sunday national-holiday",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "enum-list",
+                            "Values": [
+                                "sunday",
+                                "saturday",
+                                "national-holiday",
+                                "new-year",
+                                "year-end"
+                            ]
+                        }
+                    },
+                    {
+                        "Name": "new-year-general-holiday",
+                        "Key": "NewYearGeneralHoliday",
+                        "Help": "national-tax-10 で 1月2日・3日を「一般の休日」とする（既定は true）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "flag"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "Name": "deadline",
+        "Help": "個別の法律が定める期間の期限（控訴・上告・即時抗告・所得税の確定申告）",
+        "Subcommands": [
+            {
+                "Name": "compute-appeal-deadline",
+                "Help": "控訴期間の末日（民事訴訟法第285条。送達を受けた日から2週間の不変期間）",
+                "Params": [
+                    {
+                        "Name": "served-date",
+                        "Key": "ServedDate",
+                        "Help": "判決書の送達を受けた日",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "date"
+                        }
+                    }
+                ]
+            },
+            {
+                "Name": "compute-final-appeal-deadline",
+                "Help": "上告期間の末日（民事訴訟法第313条・第285条。送達を受けた日から2週間の不変期間）",
+                "Params": [
+                    {
+                        "Name": "served-date",
+                        "Key": "ServedDate",
+                        "Help": "判決書の送達を受けた日",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "date"
+                        }
+                    }
+                ]
+            },
+            {
+                "Name": "compute-immediate-appeal-deadline",
+                "Help": "即時抗告期間の末日（民事訴訟法第332条。告知を受けた日から1週間の不変期間）",
+                "Params": [
+                    {
+                        "Name": "notified-date",
+                        "Key": "NotifiedDate",
+                        "Help": "裁判の告知を受けた日",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "date"
+                        }
+                    }
+                ]
+            },
+            {
+                "Name": "get-income-tax-return-deadline",
+                "Help": "所得税の確定申告の期限（所得税法第120条第1項、国税通則法第10条第2項）",
+                "Params": [
+                    {
+                        "Name": "tax-year",
+                        "Key": "TaxYear",
+                        "Help": "所得税の年分（西暦）",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "new-year-general-holiday",
+                        "Key": "NewYearGeneralHoliday",
+                        "Help": "1月2日・3日を「一般の休日」とする（既定は true）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "flag"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "Name": "income-tax",
+        "Help": "所得税（所得税法第89条）と復興特別所得税・防衛特別所得税",
+        "Subcommands": [
+            {
+                "Name": "compute-tax",
+                "Help": "課税所得金額に対する所得税の額（速算表は第89条の積み上げと一致することを証明済み）",
+                "Params": [
+                    {
+                        "Name": "tax-year",
+                        "Key": "TaxYear",
+                        "Help": "所得税の年分（西暦、2015 以後）",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "taxable-income",
+                        "Key": "TaxableIncome",
+                        "Help": "課税総所得金額（円）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "taxable-retirement-income",
+                        "Key": "TaxableRetirementIncome",
+                        "Help": "課税退職所得金額（円）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "taxable-timber-income",
+                        "Key": "TaxableTimberIncome",
+                        "Help": "課税山林所得金額（円）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "Name": "inheritance-tax",
+        "Help": "相続税の総額（相続税法第15条・第16条）と法定相続分（民法第900条）",
+        "Subcommands": [
+            {
+                "Name": "compute-total-tax",
+                "Help": "課税価格の合計額と相続人の構成から、相続税の総額を出す",
+                "Params": [
+                    {
+                        "Name": "taxable-value-total",
+                        "Key": "TaxableValueTotal",
+                        "Help": "同一の被相続人から財産を取得した全員の課税価格の合計額（円）",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "spouse",
+                        "Key": "Spouse",
+                        "Help": "配偶者がいる（既定は false）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "flag"
+                        }
+                    },
+                    {
+                        "Name": "biological-children",
+                        "Key": "BiologicalChildren",
+                        "Help": "実子の数（特別養子・配偶者の実子である養子など相続税法第15条第3項で実子とみなす者を含む）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "adopted-children",
+                        "Key": "AdoptedChildren",
+                        "Help": "養子の数（実子とみなす者を除く）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "ascendants",
+                        "Key": "Ascendants",
+                        "Help": "直系尊属のうち親等の最も近い者の数（子がいないときに相続人になる）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "full-siblings",
+                        "Key": "FullSiblings",
+                        "Help": "父母の双方を同じくする兄弟姉妹の数（子も直系尊属もいないとき）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "half-siblings",
+                        "Key": "HalfSiblings",
+                        "Help": "父母の一方のみを同じくする兄弟姉妹の数",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    }
+                ]
+            },
+            {
+                "Name": "compute-statutory-shares",
+                "Help": "相続人の構成から法定相続分を出す（民法第900条）",
+                "Params": [
+                    {
+                        "Name": "spouse",
+                        "Key": "Spouse",
+                        "Help": "配偶者がいる（既定は false）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "flag"
+                        }
+                    },
+                    {
+                        "Name": "biological-children",
+                        "Key": "BiologicalChildren",
+                        "Help": "実子の数（特別養子・配偶者の実子である養子など相続税法第15条第3項で実子とみなす者を含む）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "adopted-children",
+                        "Key": "AdoptedChildren",
+                        "Help": "養子の数（実子とみなす者を除く）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "ascendants",
+                        "Key": "Ascendants",
+                        "Help": "直系尊属のうち親等の最も近い者の数（子がいないときに相続人になる）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "full-siblings",
+                        "Key": "FullSiblings",
+                        "Help": "父母の双方を同じくする兄弟姉妹の数（子も直系尊属もいないとき）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "half-siblings",
+                        "Key": "HalfSiblings",
+                        "Help": "父母の一方のみを同じくする兄弟姉妹の数",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "Name": "consumption-tax",
+        "Help": "消費税（消費税法第29条、地方税法第72条の83）と適格請求書の税額",
+        "Subcommands": [
+            {
+                "Name": "compute-invoice-tax",
+                "Help": "適格請求書の税率ごとの消費税額等（消費税法施行令第70条の10）",
+                "Params": [
+                    {
+                        "Name": "items",
+                        "Key": "Items",
+                        "Help": "品目の価額（円）と税率の区分。Price=1000,Rate=standard の形で空白区切りに並べる",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "struct-list",
+                            "Fields": [
+                                {
+                                    "Name": "Price",
+                                    "Type": {
+                                        "Kind": "nat"
+                                    }
+                                },
+                                {
+                                    "Name": "Rate",
+                                    "Type": {
+                                        "Kind": "enum",
+                                        "Values": [
+                                            "standard",
+                                            "reduced"
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "Name": "price-basis",
+                        "Key": "PriceBasis",
+                        "Help": "exclusive（税抜価額。既定）または inclusive（税込価額）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "enum",
+                            "Values": [
+                                "exclusive",
+                                "inclusive"
+                            ]
+                        }
+                    },
+                    {
+                        "Name": "rounding",
+                        "Key": "Rounding",
+                        "Help": "一円未満の端数の処理。floor（切捨て。既定）、ceil（切上げ）、half-up（四捨五入）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "enum",
+                            "Values": [
+                                "floor",
+                                "ceil",
+                                "half-up"
+                            ]
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "Name": "delinquency-tax",
+        "Help": "延滞税（国税通則法第60条第2項、租税特別措置法第94条）",
+        "Subcommands": [
+            {
+                "Name": "compute-tax",
+                "Help": "未納の税額と納付の日から延滞税の額を出す",
+                "Params": [
+                    {
+                        "Name": "tax",
+                        "Key": "Tax",
+                        "Help": "未納の本税の額（円）",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "legal-due-date",
+                        "Key": "LegalDueDate",
+                        "Help": "法定納期限",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "date"
+                        }
+                    },
+                    {
+                        "Name": "due-date",
+                        "Key": "DueDate",
+                        "Help": "納期限（期限後申告・修正申告は申告書を提出した日など。既定は法定納期限）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "date"
+                        }
+                    },
+                    {
+                        "Name": "payment-date",
+                        "Key": "PaymentDate",
+                        "Help": "完納する日",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "date"
+                        }
+                    },
+                    {
+                        "Name": "special-base-rates",
+                        "Key": "SpecialBaseRates",
+                        "Help": "表にない年や上書きする年の延滞税特例基準割合（%）。Year=2027,Rate=1.8 の形で並べる",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "struct-list",
+                            "Fields": [
+                                {
+                                    "Name": "Year",
+                                    "Type": {
+                                        "Kind": "nat"
+                                    }
+                                },
+                                {
+                                    "Name": "Rate",
+                                    "Type": {
+                                        "Kind": "decimal"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "Name": "interest-tax",
+        "Help": "利子税（国税通則法第64条、租税特別措置法第93条）",
+        "Subcommands": [
+            {
+                "Name": "compute-tax",
+                "Help": "延納・申告期限の延長の期間に対する利子税の額を出す",
+                "Params": [
+                    {
+                        "Name": "tax",
+                        "Key": "Tax",
+                        "Help": "利子税の計算の基礎となる税額（円）",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "from-date",
+                        "Key": "FromDate",
+                        "Help": "計算期間の初日の前日（法定納期限など）",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "date"
+                        }
+                    },
+                    {
+                        "Name": "to-date",
+                        "Key": "ToDate",
+                        "Help": "計算期間の末日（納付の日など）",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "date"
+                        }
+                    },
+                    {
+                        "Name": "special-base-rates",
+                        "Key": "SpecialBaseRates",
+                        "Help": "表にない年や上書きする年の延滞税特例基準割合（%）。Year=2027,Rate=1.8 の形で並べる",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "struct-list",
+                            "Fields": [
+                                {
+                                    "Name": "Year",
+                                    "Type": {
+                                        "Kind": "nat"
+                                    }
+                                },
+                                {
+                                    "Name": "Rate",
+                                    "Type": {
+                                        "Kind": "decimal"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "Name": "penalty-tax",
+        "Help": "加算税（国税通則法第65条〜第68条）",
+        "Subcommands": [
+            {
+                "Name": "compute-tax",
+                "Help": "過少申告加算税・無申告加算税・不納付加算税・重加算税の額",
+                "Params": [
+                    {
+                        "Name": "kind",
+                        "Key": "Kind",
+                        "Help": "underpayment（過少申告加算税）、no-return（無申告加算税）、non-withholding（不納付加算税）",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "enum",
+                            "Values": [
+                                "underpayment",
+                                "no-return",
+                                "non-withholding"
+                            ]
+                        }
+                    },
+                    {
+                        "Name": "timing",
+                        "Key": "Timing",
+                        "Help": "before-notice（調査通知の前の自主的な申告・納付）、after-notice（調査通知の後、予知の前）、after-prediction（更正・決定・告知を予知した後、または更正・決定・告知。既定）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "enum",
+                            "Values": [
+                                "before-notice",
+                                "after-notice",
+                                "after-prediction"
+                            ]
+                        }
+                    },
+                    {
+                        "Name": "tax",
+                        "Key": "Tax",
+                        "Help": "今回の申告・更正・決定・納付で納付すべき税額（円）",
+                        "Required": true,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "prior-tax",
+                        "Key": "PriorTax",
+                        "Help": "それより前の修正申告・更正などで納付すべきだった税額の合計（円）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "timely-tax",
+                        "Key": "TimelyTax",
+                        "Help": "期限内申告税額（円。過少申告加算税で使う）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "nat"
+                        }
+                    },
+                    {
+                        "Name": "fraud",
+                        "Key": "Fraud",
+                        "Help": "隠蔽・仮装があり、重加算税を課す（第68条）",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "flag"
+                        }
+                    },
+                    {
+                        "Name": "repeated",
+                        "Key": "Repeated",
+                        "Help": "過去5年以内に無申告加算税・重加算税を課されたなど、第66条第6項・第68条第4項の加重に当たる",
+                        "Required": false,
+                        "Type": {
+                            "Kind": "flag"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+]

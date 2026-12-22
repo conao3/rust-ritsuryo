@@ -44,6 +44,11 @@ wasm:
 test-wasm: wasm
 	node web/test.mjs
 
+.PHONY: test-cli-parity
+test-cli-parity: prove wasm
+	lake -d lean/.lake/packages/ritsuryo build ritsuryo
+	REQUIRE_CLI=1 RITSURYO_CLI=lean/.lake/packages/ritsuryo/.lake/build/bin/ritsuryo node web/test.mjs
+
 .PHONY: web-dist
 web-dist: wasm
 	mkdir -p $(WEB_DIST)/pkg
