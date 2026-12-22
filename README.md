@@ -85,17 +85,21 @@ for an input outside the range the computation handles, 255 otherwise. JSON resu
 integers even above the range of a Rust `u64`; use the JSON number's string representation
 when the value does not fit in a primitive type.
 
-The crate's [README](crates/ritsuryo/README.md) covers the typed modules `holiday` and
-`income_tax`.
+The crate's [README](crates/ritsuryo/README.md) covers `Output`, `Error`, and the typed modules
+`holiday` and `income_tax`.
 
 ## Layout
 
 | Path | Contents |
 | --- | --- |
-| `crates/ritsuryo` | The crate `ritsuryo`. `invoke` runs any subcommand of the `ritsuryo` CLI on JSON parameters and returns the JSON the CLI prints; `holiday` and `income_tax` call the library functions with Rust types. |
+| `crates/ritsuryo` | The crate `ritsuryo`. `invoke` and `invoke_rendered` run any subcommand of the `ritsuryo` CLI on JSON parameters; `holiday` and `income_tax` call the library functions with Rust types. |
 | `crates/ritsuryo-wasm` | The crate for JavaScript (wasm-bindgen): `invoke`, `describe`, `isHoliday`. |
-| `web/` | A page that builds a form for every subcommand from the command table and computes in WebAssembly in the browser. |
-| `lean/` | The Lean package that requires lean-ritsuryo (pinned to a commit) and defines the exported functions (`RitsuryoRs/Api.lean`). |
+| `web/` | A page that builds a form for every subcommand from the command table and computes in WebAssembly in the browser (`form-logic.js` holds pure form helpers, tested by `test.mjs`). |
+| `lean/` | The Lean package that requires lean-ritsuryo (pinned to a commit) and defines the exported functions and API theorems (`RitsuryoRs/Api.lean`). |
+| `audit/` | A separate Lake package that runs `leanassay` mutation audits against the public Lean API theorems (`Audit/Api.lean`). |
+| `scripts/` | Version management and synchronization checks (`bump-version.sh`, `check-versions.sh`). |
+| `docs/` | Documentation assets (`docs/assets/banner.png`). |
+| `images/` | Screenshots of the web page used in this README. |
 
 `make generate` writes `crates/ritsuryo/src/generated/` from the Lean package, and the repository
 commits that output, so you build the crates with cargo alone.
@@ -104,15 +108,17 @@ commits that output, so you build the crates with cargo alone.
 
 ```
 nix develop
-make check            # format, Lean proofs, leankeel, clippy, tests, the wasm module under node
-make audit            # leanassay on the theorems
+make check            # format, version sync, Lean proofs, leankeel, clippy, tests, wasm under node
+make check-versions   # verify package, leanfran, Lean toolchain, wasm-bindgen and manifest versions
+make audit            # leanassay mutation audit and leankeel check on audit/Audit/
 make generate         # build the Lean package (proofs included) and regenerate the Rust
-make check-generated  # generate, then fail if the committed Rust differs
-make web-dist         # the web page in dist/ (nix build .#web builds the same)
+make check-generated  # generate, then fail if tracked or untracked generated files differ
+make test-cli-parity  # build the pinned native Lean CLI and compare outputs with WebAssembly
+make web-dist         # the web page in dist/ (nix build .#web builds and checks the same)
 ```
 
-`make check` runs `make prove` in CI and the dev shell. It builds the Lean API with
-`--wfail` and runs [leankeel](https://github.com/conao3/rust-leankeel) on
+`make check` runs `make check-versions` and `make prove` in CI and the dev shell. `make prove`
+builds the Lean API with `--wfail` and runs [leankeel](https://github.com/conao3/rust-leankeel) on
 `lean/RitsuryoRs.lean` and `lean/RitsuryoRs/`. The six rules in `leankeel.toml`
 forbid proof holes, custom or nonstandard axioms, unsafe declarations, external
 declarations and `implemented_by` overrides.
@@ -122,16 +128,14 @@ to check that their theorems reject broken implementations. CI runs this target 
 `--wfail` and checks the audit module under `audit/Audit/` with the same leankeel policy.
 The audited properties and the serialization-only exception are listed in [AGENTS.md](AGENTS.md).
 
-To also compare the WebAssembly results against a native Lean CLI from the pinned dependency, run
-these commands in the dev shell after `make prove`:
+`make test-cli-parity` builds the native `ritsuryo` executable from the pinned dependency under
+`lean/.lake/packages/ritsuryo` and runs `web/test.mjs` with `REQUIRE_CLI=1` to verify that
+WebAssembly and native CLI outputs and exit codes match across commands.
 
-```sh
-lake -d lean/.lake/packages/ritsuryo build ritsuryo
-RITSURYO_CLI=lean/.lake/packages/ritsuryo/.lake/build/bin/ritsuryo make test-wasm
-```
-
-To follow a new lean-ritsuryo, change `rev` in `lean/lakefile.toml`, run `lake update` in `lean/`,
-and `make generate`.
+To follow a new `lean-ritsuryo` commit, update `rev` in `lean/lakefile.toml`, run
+`lake -d lean update` and `lake -d audit update` so both manifests stay synchronized, regenerate
+the Rust code with `make generate` (updating `crates/ritsuryo/tests/snapshots/describe.json` if
+the command table changed), and verify with `make audit` and `make check`.
 
 ## Release
 
@@ -139,7 +143,7 @@ and `make generate`.
 gh workflow run release.yml --ref master -f version_bump=patch
 ```
 
-The `Release` workflow bumps the version with `scripts/bump-version.sh`, verifies the crate, pushes the version commit and the `v<version>` tag, publishes `ritsuryo` to crates.io with trusted publishing, and creates the GitHub Release. Choose `minor` or `major` for a larger bump.
+The `Release` workflow bumps the version with `scripts/bump-version.sh`, verifies version sync, crate tests and `cargo publish --dry-run`, pushes the version commit and the `v<version>` tag, publishes `ritsuryo` to crates.io with trusted publishing, and creates the GitHub Release. Choose `minor` or `major` for a larger bump.
 
 ## License
 

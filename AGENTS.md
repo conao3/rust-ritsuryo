@@ -6,8 +6,13 @@
   the roots of the generated module. Helpers are `private` so that they are not exported.
 - `crates/ritsuryo/src/generated/` is the output of `make generate` (`leanfran generate` configured
   by `leanfran.toml`). Do not edit it by hand; regenerate and commit it with the Lean change.
-- `crates/ritsuryo` wraps the generated functions in a Rust API; `crates/ritsuryo-wasm` exposes
-  them to JavaScript; `web/` is the page and `web/test.mjs` its node test.
+- `crates/ritsuryo` wraps the generated functions in a safe Rust API (`#![deny(unsafe_code)]`, with
+  `unsafe` isolated to `mod generated`); `crates/ritsuryo-wasm` exposes them to JavaScript
+  (`#![forbid(unsafe_code)]`); `web/` is the page, `web/form-logic.js` holds its DOM-independent
+  form helpers, and `web/test.mjs` is its Node test.
+- `scripts/check-versions.sh` enforces version synchronization across `Cargo.toml`, `flake.nix`,
+  `README.md`, `crates/ritsuryo/README.md`, `crates/ritsuryo-wasm/Cargo.toml`, `leanfran`,
+  `lean-toolchain`, `wasm-bindgen`, and `lean-ritsuryo` manifest revisions.
 
 ## Lean and Rust
 
@@ -16,14 +21,26 @@ Rust handles API types, JSON conversion and WebAssembly integration. The depende
 `lean-ritsuryo` supplies the statutory specifications and proofs. The API theorems in
 `lean/RitsuryoRs/Api.lean` state properties of the exported functions themselves:
 
+- `invoke_invalid_output`: an output format other than `json`, `text` or `table` returns usage
+  code 252.
 - `invoke_unknown_command`: an unknown command rendered as JSON returns usage code 252.
+- `invoke_unknown_subcommand`: an unknown subcommand of a known command rendered as JSON returns
+  usage code 252.
 - `isHoliday_iff_mem_holidays`: a date is a holiday exactly when the exported list contains it.
 - `holidayYearInRange_iff`: supported years are exactly 1955 through 2027, inclusive.
 - `holidays_length`: conversion to API rows preserves the number of holiday entries.
+- `holidays_entries`: conversion to API rows preserves each entry's month, day, name and typed
+  `HolidayKind`.
 - `incomeTax_bases`: each taxable base is a multiple of 1,000 yen at most the input and less
   than 1,000 yen below it.
 - `incomeTax_ordinary_spec`: ordinary income tax agrees with the statutory progressive sum.
+- `incomeTax_retirement_spec`: retirement income tax agrees with the statutory progressive sum.
 - `incomeTax_timber_spec`: timber income tax agrees with the statutory five-part calculation.
+- `incomeTax_surtax_and_totals`: `incomeTax` sums the ordinary, retirement and timber taxes;
+  `reconstructionTax` and `defenseTax` match each year's statutory permille rates (0 and 0 through
+  2012, 21 and 0 for 2013 through 2026, 11 and 10 for 2027 through 2047, 0 and 10 from 2048);
+  `total` sums `incomeTax`, `reconstructionTax` and `defenseTax`; and `payable` rounds `total`
+  down to 100 yen.
 
 `audit/` is a separate Lake package requiring `../lean` and a pinned leanassay revision.
 It audits `invoke`, `isHoliday`, `holidayYearInRange`, `holidays` and `incomeTax`.
@@ -38,47 +55,88 @@ and 0 stillborn (failed elaboration or execution). Per function:
 | `holidays` | 2 | 2 | 0 | 0 |
 | `incomeTax` | 1 | 1 | 0 | 0 |
 
-The income tax audit projects the three upper bounds from `incomeTax_bases` and checks
-both tax specifications. The default result has zero bases, so the other six clauses
-(non-excess and divisibility) hold for it. The library proves all nine base clauses.
+The 4 equivalent mutants in `holidayYearInRange` come from `-1` / `+1` perturbations of the two
+`1` literals in `Holiday.inRange { year := year, month := 1, day := 1 }` (`(0, 1)`, `(2, 1)`,
+`(1, 0)` and `(1, 2)`). Because `Holiday.inRange` inspects only `d.year`
+(`Data.firstYear <= d.year && d.year <= Data.lastYear`), those four mutants produce identical
+results for every `year`.
 
-The year generator samples 1951–2031, covering every supported year and both boundaries;
-the natural-number generator mixes 0–32, amounts up to 50 million yen and rounding, tax-rate
-and surtax-year boundaries. The theorems quantify over all inputs; these generators control
-only the mutation audit. The audit derives `Inhabited` and `DecidableEq` for the dependency's
-`Tax.Income.Result`, enabling a constant-result mutant and output comparison. Equivalent means
-equal outputs on the inputs tried.
+The income tax audit constrains all 11 fields of `Tax.Income.Result`: it projects the three upper
+bounds from `incomeTax_bases`, checks the ordinary, retirement and timber tax specifications, and
+derives `incomeTax`, `reconstructionTax`, `defenseTax`, `total` and `payable` from the public
+`RitsuryoRs.Api` theorems. The default result has zero bases, so the other six base clauses
+(non-excess and divisibility) hold for it; the library proves all nine base clauses.
+
+The year generator samples 1951 through 2031, covering every supported year and both boundaries;
+the natural-number generator mixes 0 through 32, amounts up to 50 million yen, and rounding,
+tax-rate and surtax-year boundaries (`2012`, `2013`, `2026`, `2027`, `2047`, `2048`). The theorems
+quantify over all inputs; these generators control only the mutation audit. The audit derives
+`Inhabited` and `DecidableEq` for the dependency's `Tax.Income.Result`, enabling a constant-result
+mutant and output comparison. Equivalent means equal outputs on the inputs tried.
 
 `describe` stays outside the audit: it serializes the fixed command and parameter metadata,
 with no separate computational policy to specify beyond reproducing that table and its JSON
 layout. `#assay RitsuryoRs.Api.describe` reports `no theorem mentions` and stops before
-producing mutants. `web/test.mjs` parses its JSON and checks the command table through the
-built WebAssembly module.
+producing mutants. `crates/ritsuryo/tests/public_api.rs` snapshots `describe()` against
+`tests/snapshots/describe.json`, and `web/test.mjs` parses its JSON and exercises form collection
+for every subcommand through the built WebAssembly module.
 
 `make audit` runs `lake -d audit build --wfail` and checks `audit/Audit/` with the same
 leankeel policy in CI and the dev shell. Missing theorems, mutants that expose holes,
 vacuous hypotheses and audit warnings fail the check. Add a useful theorem and an audit
 entry with each computational API function.
 
+## Web UI Feature Map
+
+`web/index.html`, `web/app.js`, `web/form-logic.js` and `web/style.css` implement these user-facing
+states and interactions:
+
+- Command selection (`#command`): populates `#subcommand` and resets parameters and result state.
+- Subcommand selection (`#subcommand`): updates `#help`, rebuilds `#params` for the subcommand's
+  parameter schema (`date`, `nat`, `decimal`, `enum`, `flag`, `enum-list`, `struct-list`), and
+  updates the CLI preview (`#cli`).
+- Input change reset: editing any field or switching the output format (`table`, `json`, `text`)
+  hides a previous result or validation message, disables `#copy-result` with its explanatory
+  `title`, restores the ready status text, and refreshes `#cli`.
+- Calculation execution (`#form` submit / `#run`): validates fields (including 4-digit year checks
+  and clearing required `enum-list` custom validity once checked), runs WebAssembly `invoke`, and
+  renders either the formatted output with elapsed milliseconds or an error state (`.result.error`)
+  with the CLI exit code.
+- `struct-list` row management: adds rows, removes rows while restoring focus, locks the last row's
+  delete button with an explanatory `title` when the parameter is required, and omits blank rows
+  from `#cli`.
+- Result copy (`#copy-result`): enabled only while a successful result is visible; copies
+  `#result` to the clipboard and reports success or fallback instructions in `#status`.
+- Load failure state: displays a failure message in `#status` and keeps controls disabled if the
+  WebAssembly bundle fails to load.
+
 ## Verification
 
-- `nix develop --command make check`: treefmt check, Lean proofs (`lake -d lean build --wfail`),
-  leankeel on `lean/RitsuryoRs.lean` and `lean/RitsuryoRs/` with all six rules set to
-  `deny` in `leankeel.toml`, clippy for the host and for `wasm32-unknown-unknown`,
-  `cargo test`, and the wasm module under node.
-- `nix develop --command make audit`: the leanassay audit of the theorems.
+- `nix develop --command make check`: treefmt check, `make check-versions`, Lean proofs
+  (`lake -d lean build --wfail`), leankeel on `lean/RitsuryoRs.lean` and `lean/RitsuryoRs/` with
+  all six rules set to `deny` in `leankeel.toml`, clippy for the host and for
+  `wasm32-unknown-unknown`, `cargo test`, and the wasm module under node (`web/test.mjs`).
+- `nix develop --command make check-versions`: verifies that package, `leanfran`, Lean toolchain,
+  `wasm-bindgen` and `lean-ritsuryo` manifest revisions agree.
+- `nix develop --command make audit`: the leanassay mutation audit and leankeel check on
+  `audit/Audit/`.
 - `nix develop --command make check-generated`: the Lean build (proofs included) and the
-  generated Rust match the committed files.
-- `nix build` (the web page) and `nix build .#web`.
-- UI changes: serve `dist/` (`make web-dist`) and check the page in a browser, including the
-  console.
+  generated Rust match the committed files with no untracked files under
+  `crates/ritsuryo/src/generated/`.
+- `nix develop --command make test-cli-parity`: builds the pinned native `ritsuryo` CLI and checks
+  output and error parity against the WebAssembly module.
+- `nix build .#web` (builds the static web assets and runs `node web/test.mjs` in `checkPhase`) and
+  `nix build` (`.#default`, the `static-web-server` wrapper serving `.#web`).
+- UI changes: serve `dist/` (`make web-dist`) or `nix run`, exercise every item in the Web UI
+  Feature Map above in a real browser, verify there is no horizontal overflow at 390px and 1440px
+  viewport widths, and confirm 0 console or CSP errors.
 
 ## Release and deploy
 
 - `gh workflow run release.yml --ref master -f version_bump=patch` (or `minor`, `major`) releases:
-  the workflow bumps the version, verifies the crate, pushes the version commit and the
-  `v<version>` tag, publishes `ritsuryo` to crates.io, and creates the GitHub Release. Don't push
-  release tags by hand.
+  the workflow bumps the version, checks version sync, runs crate tests and `cargo publish --dry-run`,
+  pushes the version commit and the `v<version>` tag, publishes `ritsuryo` to crates.io, and
+  creates the GitHub Release. Don't push release tags by hand.
 - `gh workflow run deploy-pages.yml --ref master` builds `nix build .#web` and deploys it to
   GitHub Pages (https://conao3.github.io/rust-ritsuryo/) in the `github-pages` environment,
   which only `master` can deploy to.
