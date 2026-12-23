@@ -54,4 +54,4 @@ jobs:
         with:
           primary-key: nix-web-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock', 'Cargo.lock') }}
           restore-prefixes-first-match: nix-web-${{ runner.os }}-
-      - run: nix build --print-build-logs
+      - run: nix build
