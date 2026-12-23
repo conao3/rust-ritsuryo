@@ -43,7 +43,10 @@ Rust handles API types, JSON conversion and WebAssembly integration. The depende
   down to 100 yen.
 
 `audit/` is a separate Lake package requiring `../lean` and a pinned leanassay revision.
-It audits `invoke`, `isHoliday`, `holidayYearInRange`, `holidays` and `incomeTax`.
+It audits `invoke`, `isHoliday`, `holidayYearInRange`, `holidays` and `incomeTax`, one module per
+function so that Lake runs them in parallel; `audit/Audit/Generators.lean` holds the shared
+generators and instances. Its `packagesDir` is `lean/.lake/packages`, so both packages use one
+build of `lean-ritsuryo`; build `lean/` first and don't run the two Lake builds concurrently.
 The audit generates 14 mutants: 10 killed, 0 holes, 0 untested, 4 equivalent, 0 timed out
 and 0 stillborn (failed elaboration or execution). Per function:
 
@@ -83,8 +86,9 @@ for every subcommand through the built WebAssembly module.
 
 `make audit` runs `lake -d audit build --wfail` and checks `audit/Audit/` with the same
 leankeel policy in CI and the dev shell. Missing theorems, mutants that expose holes,
-vacuous hypotheses and audit warnings fail the check. Add a useful theorem and an audit
-entry with each computational API function.
+vacuous hypotheses and audit warnings fail the check. A mutant that times out does not, so compare
+the counts above with the log after changing the audit. Add a useful theorem and an audit
+module with each computational API function.
 
 ## Web UI Feature Map
 
@@ -112,21 +116,32 @@ states and interactions:
 
 ## Verification
 
+`make` runs independent targets in parallel (4 jobs; `make -j<n>` or `JOBS=<n>` changes it).
+
 - `nix develop --command make check`: treefmt check, `make check-versions`, Lean proofs
   (`lake -d lean build --wfail`), leankeel on `lean/RitsuryoRs.lean` and `lean/RitsuryoRs/` with
   all six rules set to `deny` in `leankeel.toml`, clippy for the host and for
-  `wasm32-unknown-unknown`, `cargo test`, and the wasm module under node (`web/test.mjs`).
+  `wasm32-unknown-unknown` (in `target/lint`), `cargo test`, and the wasm module under node
+  (`web/test.mjs`). `wasm-bindgen` and `wasm-opt` run only when the compiled module changes.
 - `nix develop --command make check-versions`: verifies that package, `leanfran`, Lean toolchain,
   `wasm-bindgen` and `lean-ritsuryo` manifest revisions agree.
 - `nix develop --command make audit`: the leanassay mutation audit and leankeel check on
   `audit/Audit/`.
 - `nix develop --command make check-generated`: the Lean build (proofs included) and the
   generated Rust match the committed files with no untracked files under
-  `crates/ritsuryo/src/generated/`.
+  `crates/ritsuryo/src/generated/`. It rewrites those files, so run it on its own.
 - `nix develop --command make test-cli-parity`: builds the pinned native `ritsuryo` CLI and checks
   output and error parity against the WebAssembly module.
-- `nix build .#web` (builds the static web assets and runs `node web/test.mjs` in `checkPhase`) and
-  `nix build` (`.#default`, the `static-web-server` wrapper serving `.#web`).
+- `nix build .#web` (builds the static web assets and runs `web/test.mjs` in `checkPhase`) and
+  `nix build` (`.#default`, the `static-web-server` wrapper serving `.#web`). Dependency crates, the
+  Rust module, the `wasm-bindgen` and `wasm-opt` output, and the page are separate derivations, so
+  an edit under `web/` does not compile Rust and an edit under `crates/` does not compile the
+  dependencies.
+- Rust tests belong in `crates/ritsuryo/tests/`: both libraries set `test = false`, because a unit
+  test harness would compile the generated module a second time.
+- CI (`ci.yml`) runs two jobs. `check` runs every `make check` target except `test-wasm`, then
+  `make audit` and `make check-generated`; `web` runs `nix build`, which includes `web/test.mjs`.
+  It caches the Nix store and the Lake builds; the release and deploy workflows build without them.
 - UI changes: serve `dist/` (`make web-dist`) or `nix run`, exercise every item in the Web UI
   Feature Map above in a real browser, verify there is no horizontal overflow at 390px and 1440px
   viewport widths, and confirm 0 console or CSP errors.

@@ -8,16 +8,50 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - uses: cachix/install-nix-action@v32.1.1
-      - run: nix develop --command make check
-      - run: nix develop --command make audit
-      - run: nix develop --command make check-generated
-      - run: nix build
+      - uses: nix-community/cache-nix-action@v7.0.2
+        with:
+          primary-key: nix-check-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock') }}
+          restore-prefixes-first-match: nix-check-${{ runner.os }}-
+      # Lake rebuilds a module when the hash of its sources, imports, options or toolchain changes.
+      - uses: actions/cache@v6.1.0
+        with:
+          path: |
+            lean/.lake
+            audit/.lake
+          key: lake-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean/**', 'audit/**') }}
+          restore-keys: lake-${{ runner.os }}-
+      # The web job runs web/test.mjs on the WebAssembly module. check-generated rewrites the
+      # generated Rust, so it runs after the targets that compile it.
+      - name: Check and audit
+        run: |
+          nix develop --command bash -c '
+            make fmt-check check-versions prove lint test audit &&
+            make check-generated
+          '
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@v32.1.1
+      - uses: nix-community/cache-nix-action@v7.0.2
+        with:
+          primary-key: nix-web-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock', 'Cargo.lock') }}
+          restore-prefixes-first-match: nix-web-${{ runner.os }}-
+      - run: nix build --print-build-logs
