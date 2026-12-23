@@ -11,6 +11,10 @@ readme = "README.md"
 keywords = ["japan", "tax", "lean", "law", "holiday"]
 categories = ["date-and-time", "finance"]
 
+# The tests in tests/ use the public API, so the generated module compiles once per profile.
+[lib]
+test = false
+
 [dependencies]
 leanfran.workspace = true
 serde_json.workspace = true

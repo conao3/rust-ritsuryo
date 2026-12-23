@@ -5,38 +5,6 @@ use ritsuryo::{Error, Output, describe, holiday, income_tax, invoke, invoke_rend
 use serde_json::{Value, json};
 
 #[test]
-fn describe_exposes_input_types_used_by_invoke() {
-    let commands: Vec<Value> = serde_json::from_str(&describe()).unwrap();
-    let invoice = commands
-        .iter()
-        .find(|command| command["Name"] == "consumption-tax")
-        .unwrap()["Subcommands"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .find(|command| command["Name"] == "compute-invoice-tax")
-        .unwrap();
-    let items = invoice["Params"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .find(|p| p["Key"] == "Items")
-        .unwrap();
-    assert_eq!(items["Name"], "items");
-    assert_eq!(items["Required"], true);
-    assert_eq!(
-        items["Type"],
-        json!({
-            "Kind": "struct-list",
-            "Fields": [
-                {"Name": "Price", "Type": {"Kind": "nat"}},
-                {"Name": "Rate", "Type": {"Kind": "enum", "Values": ["standard", "reduced"]}},
-            ]
-        })
-    );
-}
-
-#[test]
 fn describe_matches_snapshot_and_all_subcommands_handle_empty_object() {
     let raw = describe();
     assert_eq!(
@@ -364,97 +332,107 @@ fn income_tax_has_an_overflow_checked_entry_point() {
 }
 
 #[test]
-fn income_tax_surtax_boundaries_and_invoke_parity() {
-    let ordinary = 5_000_999;
-    let retirement = 3_000_500;
-    let timber = 10_000_999;
-
-    for (year, recon_permille, defense_permille) in [
-        (2012, 0_u64, 0_u64),
-        (2013, 21, 0),
-        (2026, 21, 0),
-        (2027, 11, 10),
-        (2047, 11, 10),
-        (2048, 0, 10),
+fn income_tax_matches_expected_amounts_and_invoke_at_surtax_boundaries() {
+    for (year, reconstruction_tax, defense_tax, total, payable) in [
+        (2012, 0, 0, 1_287_500, 1_287_500),
+        (2013, 27_037, 0, 1_314_537, 1_314_500),
+        (2026, 27_037, 0, 1_314_537, 1_314_500),
+        (2027, 14_162, 12_875, 1_314_537, 1_314_500),
+        (2047, 14_162, 12_875, 1_314_537, 1_314_500),
+        (2048, 0, 12_875, 1_300_375, 1_300_300),
     ] {
-        let r = income_tax::compute(year, ordinary, retirement, timber);
-        assert_eq!(r.ordinary_base, 5_000_000);
-        assert_eq!(r.retirement_base, 3_000_000);
-        assert_eq!(r.timber_base, 10_000_000);
-        assert_eq!(r.ordinary_tax, 572_500);
-        assert_eq!(r.retirement_tax, 202_500);
-        assert_eq!(r.timber_tax, 512_500);
+        let expected = income_tax::IncomeTax {
+            ordinary_base: 5_000_000,
+            retirement_base: 3_000_000,
+            timber_base: 10_000_000,
+            ordinary_tax: 572_500,
+            retirement_tax: 202_500,
+            timber_tax: 512_500,
+            income_tax: 1_287_500,
+            reconstruction_tax,
+            defense_tax,
+            total,
+            payable,
+        };
         assert_eq!(
-            r.income_tax,
-            r.ordinary_tax + r.retirement_tax + r.timber_tax
-        );
-        assert_eq!(
-            r.reconstruction_tax,
-            r.income_tax * recon_permille / 1000,
+            income_tax::compute(year, 5_000_999, 3_000_500, 10_000_999),
+            expected,
             "year {year}"
         );
-        assert_eq!(
-            r.defense_tax,
-            r.income_tax * defense_permille / 1000,
-            "year {year}"
-        );
-        assert_eq!(
-            r.total,
-            r.income_tax + r.reconstruction_tax + r.defense_tax,
-            "year {year}"
-        );
-        assert_eq!(r.payable, r.total / 100 * 100, "year {year}");
-    }
 
-    for year in [2015_u32, 2026, 2027, 2047, 2048] {
-        let typed = income_tax::compute(year, ordinary, retirement, timber);
-        let cli = invoke(
+        // The command supports tax years from 2015.
+        if year < 2015 {
+            continue;
+        }
+        let out = invoke(
             "income-tax",
             "compute-tax",
             &json!({
                 "TaxYear": year,
-                "TaxableIncome": ordinary,
-                "TaxableRetirementIncome": retirement,
-                "TaxableTimberIncome": timber,
+                "TaxableIncome": 5_000_999,
+                "TaxableRetirementIncome": 3_000_500,
+                "TaxableTimberIncome": 10_000_999,
             }),
         )
         .unwrap();
-        assert_eq!(
-            cli["Steps"]["TaxableIncome"]["Base"], typed.ordinary_base,
-            "year {year}"
-        );
-        assert_eq!(
-            cli["Steps"]["TaxableIncome"]["Tax"], typed.ordinary_tax,
-            "year {year}"
-        );
-        assert_eq!(
-            cli["Steps"]["TaxableRetirementIncome"]["Base"], typed.retirement_base,
-            "year {year}"
-        );
-        assert_eq!(
-            cli["Steps"]["TaxableRetirementIncome"]["Tax"], typed.retirement_tax,
-            "year {year}"
-        );
-        assert_eq!(
-            cli["Steps"]["TaxableTimberIncome"]["Base"], typed.timber_base,
-            "year {year}"
-        );
-        assert_eq!(
-            cli["Steps"]["TaxableTimberIncome"]["Tax"], typed.timber_tax,
-            "year {year}"
-        );
-        assert_eq!(cli["Result"]["IncomeTax"], typed.income_tax, "year {year}");
-        assert_eq!(
-            cli["Result"]["ReconstructionTax"], typed.reconstruction_tax,
-            "year {year}"
-        );
-        assert_eq!(
-            cli["Result"]["DefenseTax"], typed.defense_tax,
-            "year {year}"
-        );
-        assert_eq!(cli["Result"]["Total"], typed.total, "year {year}");
-        assert_eq!(cli["Result"]["Payable"], typed.payable, "year {year}");
+        for (step, base, tax) in [
+            ("TaxableIncome", 5_000_000, 572_500),
+            ("TaxableRetirementIncome", 3_000_000, 202_500),
+            ("TaxableTimberIncome", 10_000_000, 512_500),
+        ] {
+            assert_eq!(out["Steps"][step]["Base"], base, "{year} {step}");
+            assert_eq!(out["Steps"][step]["Tax"], tax, "{year} {step}");
+        }
+        for (key, amount) in [
+            ("IncomeTax", 1_287_500),
+            ("ReconstructionTax", reconstruction_tax),
+            ("DefenseTax", defense_tax),
+            ("Total", total),
+            ("Payable", payable),
+        ] {
+            assert_eq!(out["Result"][key], amount, "{year} {key}");
+        }
     }
+}
+
+#[test]
+fn invoke_rendered_renders_text_and_table() {
+    let params = r#"{"TaxYear":2025,"TaxableIncome":5000000}"#;
+
+    let text = invoke_rendered("income-tax", "compute-tax", params, Output::Text).unwrap();
+    assert!(text.contains("RESULT\t572500\t"), "{text}");
+
+    let table = invoke_rendered("income-tax", "compute-tax", params, Output::Table).unwrap();
+    assert!(table.contains("IncomeTax"), "{table}");
+    assert!(table.contains("572500"), "{table}");
+    assert!(table.contains('|'), "{table}");
+}
+
+#[test]
+fn holidays_decode_every_row_and_kind_in_the_table_range() {
+    let mut kinds = HashSet::new();
+    for year in 1955..=2027 {
+        assert!(holiday::year_in_range(year), "year {year}");
+        let rows = holiday::holidays(year);
+        assert!(!rows.is_empty(), "year {year}");
+        kinds.extend(rows.into_iter().map(|row| row.kind));
+    }
+    assert_eq!(
+        kinds,
+        HashSet::from([
+            holiday::Kind::National,
+            holiday::Kind::TreatedAsNational,
+            holiday::Kind::SpecialLaw,
+            holiday::Kind::Rest,
+        ])
+    );
+
+    assert!(holiday::holidays(2026).contains(&holiday::Holiday {
+        month: 11,
+        day: 23,
+        name: "勤労感謝の日".to_string(),
+        kind: holiday::Kind::National,
+    }));
 }
 
 #[test]
