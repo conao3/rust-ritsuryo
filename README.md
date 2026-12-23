@@ -96,7 +96,7 @@ The crate's [README](crates/ritsuryo/README.md) covers `Output`, `Error`, and th
 | `crates/ritsuryo-wasm` | The crate for JavaScript (wasm-bindgen): `invoke`, `describe`, `isHoliday`. |
 | `web/` | A page that builds a form for every subcommand from the command table and computes in WebAssembly in the browser (`form-logic.js` holds pure form helpers, tested by `test.mjs`). |
 | `lean/` | The Lean package that requires lean-ritsuryo (pinned to a commit) and defines the exported functions and API theorems (`RitsuryoRs/Api.lean`). |
-| `audit/` | A separate Lake package that runs `leanassay` mutation audits against the public Lean API theorems (`Audit/Api.lean`). |
+| `audit/` | A separate Lake package that runs `leanassay` mutation audits against the public Lean API theorems (`audit/Audit/`). |
 | `scripts/` | Version management and synchronization checks (`bump-version.sh`, `check-versions.sh`). |
 | `docs/` | Documentation assets (`docs/assets/banner.png`). |
 | `images/` | Screenshots of the web page used in this README. |
@@ -116,6 +116,8 @@ make check-generated  # generate, then fail if tracked or untracked generated fi
 make test-cli-parity  # build the pinned native Lean CLI and compare outputs with WebAssembly
 make web-dist         # the web page in dist/ (nix build .#web builds and checks the same)
 ```
+
+`make` runs independent targets in parallel; set the number of jobs with `make -j<n>`.
 
 `make check` runs `make check-versions` and `make prove` in CI and the dev shell. `make prove`
 builds the Lean API with `--wfail` and runs [leankeel](https://github.com/conao3/rust-leankeel) on

@@ -1,5 +1,7 @@
 name = "ritsuryo-audit"
 defaultTargets = ["Audit"]
+# Share the build of lean-ritsuryo with ../lean.
+packagesDir = "../lean/.lake/packages"
 
 [[lean_lib]]
 name = "Audit"
