@@ -1,14 +1,32 @@
 LEANFRAN ?= leanfran
-WASM_TARGET := target/wasm32-unknown-unknown/release/ritsuryo_wasm.wasm
+WASM_TARGET ?= target/wasm32-unknown-unknown/release/ritsuryo_wasm.wasm
+WASM_BINDGEN_DIR := target/wasm-bindgen
+WASM_PKG := web/pkg/ritsuryo_wasm.js web/pkg/ritsuryo_wasm_bg.wasm
 WEB_DIST ?= dist
+LEANKEEL_CHECK := leankeel --output text source check-source --config leankeel.toml --paths
+AUDIT_KEEL := $(patsubst audit/Audit/%.lean,audit-keel/%,$(wildcard audit/Audit/*.lean))
+
+# Run independent targets in parallel; `make -j<n>` overrides the number of jobs.
+JOBS ?= 4
+ifeq (,$(filter -j%,$(MAKEFLAGS)))
+MAKEFLAGS += --jobs=$(JOBS)
+endif
+MAKEFLAGS += --output-sync=target
 
 .PHONY: all
 all: check
 
-# Build the Lean package (proofs included) and regenerate crates/ritsuryo/src/generated/.
-.PHONY: generate
-generate:
+.PHONY: FORCE
+FORCE:
+
+# Build the Lean package, proofs included.
+.PHONY: lean-build
+lean-build:
 	lake -d lean build --wfail
+
+# Regenerate crates/ritsuryo/src/generated/ from the Lean package.
+.PHONY: generate
+generate: lean-build
 	$(LEANFRAN) generate --output text
 	rustfmt --edition 2024 crates/ritsuryo/src/generated/mod.rs
 
@@ -26,25 +44,38 @@ check-versions:
 	./scripts/check-versions.sh
 
 .PHONY: lint
-lint:
-	cargo clippy --workspace --all-targets -- -D warnings
-	cargo clippy -p ritsuryo-wasm --target wasm32-unknown-unknown -- -D warnings
+lint: lint-host lint-wasm
+
+# Lints use their own target directory, so they do not wait for the lock of `cargo test`.
+.PHONY: lint-host
+lint-host:
+	cargo clippy --target-dir target/lint --workspace --all-targets -- -D warnings
+
+.PHONY: lint-wasm
+lint-wasm:
+	cargo clippy --target-dir target/lint -p ritsuryo-wasm --target wasm32-unknown-unknown -- -D warnings
 
 .PHONY: prove
-prove:
-	lake -d lean build --wfail
-	leankeel --output text source check-source --config leankeel.toml --paths lean/RitsuryoRs lean/RitsuryoRs.lean
+prove: lean-build
+	$(LEANKEEL_CHECK) lean/RitsuryoRs lean/RitsuryoRs.lean
 
 .PHONY: test
 test:
 	cargo test --workspace
 
-.PHONY: wasm
-wasm:
+# Cargo decides whether the module is up to date and keeps its modification time if it is.
+$(WASM_TARGET): FORCE
 	cargo build -p ritsuryo-wasm --target wasm32-unknown-unknown --release
-	wasm-bindgen --target web --out-dir web/pkg --no-typescript $(WASM_TARGET)
-	wasm-opt -Oz --enable-bulk-memory --enable-nontrapping-float-to-int -o web/pkg/ritsuryo_wasm_bg.wasm.tmp web/pkg/ritsuryo_wasm_bg.wasm
-	mv web/pkg/ritsuryo_wasm_bg.wasm.tmp web/pkg/ritsuryo_wasm_bg.wasm
+
+$(WASM_PKG) &: $(WASM_TARGET) $(firstword $(MAKEFILE_LIST)) $(wildcard flake.lock)
+	wasm-bindgen --target web --out-dir $(WASM_BINDGEN_DIR) --out-name ritsuryo_wasm --no-typescript $(WASM_TARGET)
+	mkdir -p web/pkg
+	wasm-opt -Oz --enable-bulk-memory --enable-nontrapping-float-to-int -o $(WASM_BINDGEN_DIR)/optimized.wasm $(WASM_BINDGEN_DIR)/ritsuryo_wasm_bg.wasm
+	cp $(WASM_BINDGEN_DIR)/ritsuryo_wasm.js web/pkg/ritsuryo_wasm.js
+	cp $(WASM_BINDGEN_DIR)/optimized.wasm web/pkg/ritsuryo_wasm_bg.wasm
+
+.PHONY: wasm
+wasm: $(WASM_PKG)
 
 .PHONY: test-wasm
 test-wasm: wasm
@@ -59,12 +90,19 @@ test-cli-parity: prove wasm
 web-dist: wasm
 	mkdir -p $(WEB_DIST)/pkg
 	cp web/index.html web/app.js web/form-logic.js web/style.css $(WEB_DIST)/
-	cp web/pkg/ritsuryo_wasm.js web/pkg/ritsuryo_wasm_bg.wasm $(WEB_DIST)/pkg/
+	cp $(WASM_PKG) $(WEB_DIST)/pkg/
+
+# The audit shares lean/.lake/packages, so it builds after the Lean package.
+.PHONY: audit-build
+audit-build: lean-build
+	lake -d audit build --wfail
+
+.PHONY: $(AUDIT_KEEL)
+$(AUDIT_KEEL): audit-keel/%: audit-build
+	$(LEANKEEL_CHECK) audit/Audit/$*.lean
 
 .PHONY: audit
-audit:
-	lake -d audit build --wfail
-	leankeel --output text source check-source --config leankeel.toml --paths audit/Audit
+audit: audit-build $(AUDIT_KEEL)
 
 .PHONY: check
 check: fmt-check check-versions prove lint test test-wasm
