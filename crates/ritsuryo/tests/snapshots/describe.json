@@ -258,7 +258,9 @@
                         "Help": "西暦年",
                         "Required": true,
                         "Type": {
-                            "Kind": "nat"
+                            "Kind": "nat",
+                            "Minimum": 1955,
+                            "Maximum": 2027
                         }
                     }
                 ]
@@ -273,7 +275,9 @@
                         "Help": "調べる日",
                         "Required": true,
                         "Type": {
-                            "Kind": "date"
+                            "Kind": "date",
+                            "Minimum": "1955-01-01",
+                            "Maximum": "2027-12-31"
                         }
                     },
                     {
@@ -394,7 +398,8 @@
                         "Help": "所得税の年分（西暦、2015 以後）",
                         "Required": true,
                         "Type": {
-                            "Kind": "nat"
+                            "Kind": "nat",
+                            "Minimum": 2015
                         }
                     },
                     {
@@ -460,7 +465,8 @@
                         "Help": "実子の数（特別養子・配偶者の実子である養子など相続税法第15条第3項で実子とみなす者を含む）",
                         "Required": false,
                         "Type": {
-                            "Kind": "nat"
+                            "Kind": "nat",
+                            "Maximum": 1000
                         }
                     },
                     {
@@ -469,7 +475,8 @@
                         "Help": "養子の数（実子とみなす者を除く）",
                         "Required": false,
                         "Type": {
-                            "Kind": "nat"
+                            "Kind": "nat",
+                            "Maximum": 1000
                         }
                     },
                     {
@@ -478,7 +485,8 @@
                         "Help": "直系尊属のうち親等の最も近い者の数（子がいないときに相続人になる）",
                         "Required": false,
                         "Type": {
-                            "Kind": "nat"
+                            "Kind": "nat",
+                            "Maximum": 1000
                         }
                     },
                     {
@@ -487,7 +495,8 @@
                         "Help": "父母の双方を同じくする兄弟姉妹の数（子も直系尊属もいないとき）",
                         "Required": false,
                         "Type": {
-                            "Kind": "nat"
+                            "Kind": "nat",
+                            "Maximum": 1000
                         }
                     },
                     {
@@ -496,7 +505,8 @@
                         "Help": "父母の一方のみを同じくする兄弟姉妹の数",
                         "Required": false,
                         "Type": {
-                            "Kind": "nat"
+                            "Kind": "nat",
+                            "Maximum": 1000
                         }
                     }
                 ]
@@ -520,7 +530,8 @@
                         "Help": "実子の数（特別養子・配偶者の実子である養子など相続税法第15条第3項で実子とみなす者を含む）",
                         "Required": false,
                         "Type": {
-                            "Kind": "nat"
+                            "Kind": "nat",
+                            "Maximum": 1000
                         }
                     },
                     {
@@ -529,7 +540,8 @@
                         "Help": "養子の数（実子とみなす者を除く）",
                         "Required": false,
                         "Type": {
-                            "Kind": "nat"
+                            "Kind": "nat",
+                            "Maximum": 1000
                         }
                     },
                     {
@@ -538,7 +550,8 @@
                         "Help": "直系尊属のうち親等の最も近い者の数（子がいないときに相続人になる）",
                         "Required": false,
                         "Type": {
-                            "Kind": "nat"
+                            "Kind": "nat",
+                            "Maximum": 1000
                         }
                     },
                     {
@@ -547,7 +560,8 @@
                         "Help": "父母の双方を同じくする兄弟姉妹の数（子も直系尊属もいないとき）",
                         "Required": false,
                         "Type": {
-                            "Kind": "nat"
+                            "Kind": "nat",
+                            "Maximum": 1000
                         }
                     },
                     {
@@ -556,7 +570,8 @@
                         "Help": "父母の一方のみを同じくする兄弟姉妹の数",
                         "Required": false,
                         "Type": {
-                            "Kind": "nat"
+                            "Kind": "nat",
+                            "Maximum": 1000
                         }
                     }
                 ]

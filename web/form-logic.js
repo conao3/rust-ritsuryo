@@ -2,6 +2,7 @@
 
 export const DATE_MIN = "0001-01-01";
 export const DATE_MAX = "9999-12-31";
+export const OUTPUT_FORMATS = ["table", "json", "text"];
 export const COPY_DISABLED_REASON = "計算が成功するとコピーできます";
 export const LAST_ROW_DISABLED_REASON = "必須項目のため最後の1行は削除できません";
 
@@ -21,22 +22,59 @@ export function dateValidityMessage(value) {
     : "";
 }
 
-export function parseInvokeError(error) {
-  let failure;
-  try {
-    failure = JSON.parse(error);
-  } catch {
-    // Runtime errors may not use the structured CLI error format.
-  }
-  if (failure && typeof failure === "object" && !Array.isArray(failure)) {
-    return {
-      code: failure.Code ?? 255,
-      message: failure.Message ?? String(error),
-    };
-  }
+// The bounds of a parameter type, as help text: empty if the type has none.
+export function boundsText({ Minimum: min, Maximum: max }) {
+  if (min !== undefined && max !== undefined) return `${min} から ${max} まで`;
+  if (min !== undefined) return `${min} 以上`;
+  if (max !== undefined) return `${max} 以下`;
+  return "";
+}
+
+// Compares with BigInt, so digits beyond Number.MAX_SAFE_INTEGER are not rounded.
+export function natValidityMessage(value, type) {
+  if (!/^[0-9]+$/.test(value)) return "";
+  const n = BigInt(value);
+  const tooSmall = type.Minimum !== undefined && n < BigInt(type.Minimum);
+  const tooLarge = type.Maximum !== undefined && n > BigInt(type.Maximum);
+  return tooSmall || tooLarge ? `${boundsText(type)}の整数を入力してください。` : "";
+}
+
+export function holidayRangeText(commands) {
+  const year = commands
+    .find((c) => c.Name === "holiday")
+    ?.Subcommands.find((s) => s.Name === "list-holidays")
+    ?.Params.find((p) => p.Key === "Year")?.Type;
+  return year?.Minimum === undefined || year?.Maximum === undefined
+    ? ""
+    : `祝日表の対応範囲: ${year.Minimum}年から${year.Maximum}年`;
+}
+
+// The selection a URL query names; unknown or missing names fall back to the first choice.
+export function selectionFromQuery(search, commands) {
+  const query = new URLSearchParams(search);
+  const command = commands.find((c) => c.Name === query.get("command")) ?? commands[0];
+  const subcommand =
+    command.Subcommands.find((s) => s.Name === query.get("subcommand")) ?? command.Subcommands[0];
+  const output = query.get("output");
   return {
-    code: 255,
-    message: String(error),
+    command: command.Name,
+    subcommand: subcommand.Name,
+    output: OUTPUT_FORMATS.includes(output) ? output : OUTPUT_FORMATS[0],
+  };
+}
+
+export function selectionToQuery(search, { command, subcommand, output }) {
+  const query = new URLSearchParams(search);
+  query.set("command", command);
+  query.set("subcommand", subcommand);
+  query.set("output", output);
+  return `?${query}`;
+}
+
+export function invokeFailure(error) {
+  return {
+    code: error?.code ?? 255,
+    message: error?.message ?? String(error),
   };
 }
 

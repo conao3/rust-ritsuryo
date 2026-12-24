@@ -101,6 +101,7 @@
                 ./web/app.js
                 ./web/form-logic.js
                 ./web/style.css
+                ./web/worker.js
                 ./web/test.mjs
               ];
             };
@@ -116,7 +117,7 @@
             installPhase = ''
               runHook preInstall
               mkdir $out
-              cp -r index.html app.js form-logic.js style.css pkg $out/
+              cp -r index.html app.js form-logic.js worker.js style.css pkg $out/
               runHook postInstall
             '';
           };
