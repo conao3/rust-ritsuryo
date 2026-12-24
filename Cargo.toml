@@ -10,4 +10,5 @@ repository = "https://github.com/conao3/rust-ritsuryo"
 
 [workspace.dependencies]
 leanfran = { version = "0.26.0", default-features = false }
+serde_core = { version = "1", default-features = false }
 serde_json = { version = "1", features = ["arbitrary_precision"] }

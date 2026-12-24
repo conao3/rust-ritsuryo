@@ -7,14 +7,29 @@ import {
   DATE_MAX,
   DATE_MIN,
   LAST_ROW_DISABLED_REASON,
+  OUTPUT_FORMATS,
+  boundsText,
   buildSubmission,
   dateValidityMessage,
   defaultParamValues,
   formatCliCommand,
-  parseInvokeError,
+  holidayRangeText,
+  invokeFailure,
+  natValidityMessage,
+  selectionFromQuery,
+  selectionToQuery,
   shellArgument,
 } from "./form-logic.js";
-import { initSync, describe, invoke, isHoliday } from "./pkg/ritsuryo_wasm.js";
+import {
+  describe,
+  holidays,
+  incomeTax,
+  initSync,
+  invoke,
+  isHoliday,
+  tryIsHoliday,
+  yearInRange,
+} from "./pkg/ritsuryo_wasm.js";
 
 initSync({ module: await readFile(new URL("./pkg/ritsuryo_wasm_bg.wasm", import.meta.url)) });
 
@@ -41,14 +56,48 @@ assert.notEqual(dateValidityMessage("20261-11-23"), "");
 assert.notEqual(dateValidityMessage("2026-1-3"), "");
 
 assert.deepEqual(
-  parseInvokeError('{"Code":252,"Message":"bad input"}'),
+  invokeFailure(Object.assign(new Error("bad input"), { code: 252 })),
   { code: 252, message: "bad input" },
 );
-assert.deepEqual(parseInvokeError("plain failure"), { code: 255, message: "plain failure" });
-assert.deepEqual(parseInvokeError("[1,2,3]"), { code: 255, message: "[1,2,3]" });
+assert.deepEqual(invokeFailure(new Error("trap")), { code: 255, message: "trap" });
+assert.deepEqual(invokeFailure("plain failure"), { code: 255, message: "plain failure" });
+
+assert.equal(boundsText({ Kind: "nat" }), "");
+assert.equal(boundsText({ Kind: "nat", Minimum: 2015 }), "2015 以上");
+assert.equal(boundsText({ Kind: "nat", Maximum: 1000 }), "1000 以下");
+assert.equal(boundsText({ Kind: "nat", Minimum: 1955, Maximum: 2027 }), "1955 から 2027 まで");
+const yearType = { Kind: "nat", Minimum: 1955, Maximum: 2027 };
+for (const value of ["", "abc", "1955", "2027"]) assert.equal(natValidityMessage(value, yearType), "");
+for (const value of ["1954", "2028", "9".repeat(40)]) assert.notEqual(natValidityMessage(value, yearType), "");
+assert.equal(natValidityMessage("9".repeat(40), { Kind: "nat" }), "");
 
 const commands = JSON.parse(describe());
 assert.ok(commands.some((c) => c.Name === "income-tax"));
+assert.match(holidayRangeText(commands), /^祝日表の対応範囲: 1955年から\d{4}年$/);
+assert.equal(holidayRangeText([]), "");
+
+// The URL query names the command, the subcommand and the output format.
+const firstSelection = { command: commands[0].Name, subcommand: commands[0].Subcommands[0].Name, output: "table" };
+assert.equal(OUTPUT_FORMATS[0], "table");
+assert.deepEqual(selectionFromQuery("", commands), firstSelection);
+assert.deepEqual(selectionFromQuery("?command=x&subcommand=compute-tax&output=xml", commands), firstSelection);
+assert.deepEqual(selectionFromQuery("?command=holiday&subcommand=x", commands), {
+  command: "holiday",
+  subcommand: "list-holidays",
+  output: "table",
+});
+for (const command of commands) {
+  for (const subcommand of command.Subcommands) {
+    for (const output of OUTPUT_FORMATS) {
+      const selection = { command: command.Name, subcommand: subcommand.Name, output };
+      assert.deepEqual(selectionFromQuery(selectionToQuery("", selection), commands), selection);
+    }
+  }
+}
+assert.equal(
+  selectionToQuery("?lang=ja&output=json", { command: "age", subcommand: "compute-age", output: "text" }),
+  "?lang=ja&output=text&command=age&subcommand=compute-age",
+);
 
 // Verify flag (--flag / --no-flag) and struct-list formatting.
 const checkHolidaySub = commands
@@ -192,27 +241,24 @@ assert.equal(isHoliday(2026, 11, 24), false);
 
 assert.throws(
   () => invoke("income-tax", "compute-tax", "{}", "json"),
-  (e) => JSON.parse(e).Code === 252,
+  { name: "RitsuryoError", code: 252 },
 );
 assert.throws(
   () => invoke("holiday", "check-holiday", JSON.stringify({ Date: "2026-02-30" }), "json"),
-  (e) => JSON.parse(e).Code === 254,
+  { name: "RitsuryoError", code: 254 },
 );
 
 assert.throws(
   () => invoke("income-tax", "compute-tax", '{"TaxYear":2025,"TaxableIncome":01}', "json"),
-  (e) => JSON.parse(e).Code === 252,
+  { name: "RitsuryoError", code: 252 },
 );
 assert.throws(
   () => invoke("income-tax", "compute-tax", '{"TaxYear":2025,"TaxableIncome":-1}', "json"),
-  (e) => JSON.parse(e).Message.includes("TaxableIncome"),
+  { code: 252, message: /TaxableIncome/ },
 );
 assert.throws(
   () => invoke("income-tax", "compute-tax", "{}", "xml"),
-  (e) => {
-    const failure = JSON.parse(e);
-    return failure.Code === 252 && failure.Message.includes("xml");
-  },
+  (e) => e instanceof Error && e.code === 252 && e.message.includes("xml"),
 );
 
 const invoice = invoke(
@@ -238,6 +284,80 @@ for (const [year, month, day] of [
   assert.equal(isHoliday(year, month, day), false, [year, month, day].join("-"));
 }
 assert.equal(isHoliday(2019, 5, 1), true);
+
+assert.equal(tryIsHoliday(2026, 11, 23), true);
+assert.equal(tryIsHoliday(2026, 11, 24), false);
+for (const [year, month, day] of [
+  [1954, 1, 1],
+  [2028, 1, 1],
+  [2023, 2, 29],
+  [2026.5, 11, 23],
+  [2026, 11 + 2 ** 32, 23],
+  [NaN, 11, 23],
+]) {
+  assert.throws(() => tryIsHoliday(year, month, day), { name: "RitsuryoError", code: 254 });
+}
+
+assert.equal(yearInRange(1955), true);
+for (const year of [1954, 2028, 2026.5, 2026 + 2 ** 32, NaN, Infinity]) {
+  assert.equal(yearInRange(year), false, String(year));
+  assert.deepEqual(holidays(year), [], String(year));
+}
+assert.deepEqual(
+  holidays(2026).find((h) => h.month === 11 && h.day === 23),
+  { month: 11, day: 23, name: "勤労感謝の日", kind: "national" },
+);
+
+assert.deepEqual(incomeTax(2025, 5000000n, 0n, 0n), {
+  ordinaryBase: 5000000n,
+  retirementBase: 0n,
+  timberBase: 0n,
+  ordinaryTax: 572500n,
+  retirementTax: 0n,
+  timberTax: 0n,
+  incomeTax: 572500n,
+  reconstructionTax: 12022n,
+  defenseTax: 0n,
+  total: 584522n,
+  payable: 584500n,
+});
+const u64Max = 2n ** 64n - 1n;
+for (const [year, ...amounts] of [
+  [2014, 1n, 0n, 0n],
+  [2025.5, 1n, 0n, 0n],
+  [2025 + 2 ** 32, 1n, 0n, 0n],
+  [2025, -1n, 0n, 0n],
+  [2025, 0n, u64Max + 1n, 0n],
+  [2025, u64Max, u64Max, u64Max],
+]) {
+  assert.throws(() => incomeTax(year, ...amounts), { name: "RitsuryoError", code: 254 });
+}
+assert.throws(() => incomeTax(2025, 5000000, 0n, 0n), { name: "RitsuryoError", code: 252 });
+
+// Inputs at the size limit fit in the stack of the WebAssembly module.
+const manyItems = Array(8000).fill({ Price: 1, Rate: "standard" });
+const manyItemsTax = JSON.parse(
+  invoke("consumption-tax", "compute-invoice-tax", JSON.stringify({ Items: manyItems }), "json"),
+);
+assert.equal(manyItemsTax.Steps.ItemCount, manyItems.length);
+assert.throws(
+  () => invoke("income-tax", "compute-tax", " ".repeat(2 ** 18 + 1), "json"),
+  { name: "RitsuryoError", code: 252 },
+);
+
+const declarations = await readFile(new URL("./pkg/ritsuryo_wasm.d.ts", import.meta.url), "utf8");
+for (const signature of [
+  "export function describe(): string;",
+  "export function holidays(year: number): Holiday[];",
+  "export function incomeTax(year: number, ordinary: bigint, retirement: bigint, timber: bigint): IncomeTax;",
+  "export function invoke(command: string, subcommand: string, params_json: string, output: string): string;",
+  "export function isHoliday(year: number, month: number, day: number): boolean;",
+  "export function tryIsHoliday(year: number, month: number, day: number): boolean;",
+  "export function yearInRange(year: number): boolean;",
+  "export interface RitsuryoError extends Error {",
+]) {
+  assert.ok(declarations.includes(signature), signature);
+}
 
 const cli = process.env.RITSURYO_CLI;
 if (process.env.REQUIRE_CLI === "1") {
@@ -310,7 +430,7 @@ if (cli) {
       ["--date", "2024-01-02", "--no-new-year-general-holiday"]],
   ];
   for (const [command, subcommand, format, params, options] of cases) {
-    const result = spawnSync(cli, ["--output", format, command, subcommand, ...options], { encoding: "utf8" });
+    const result = spawnSync(cli, [command, subcommand, "--output", format, ...options], { encoding: "utf8" });
     assert.ifError(result.error);
     assert.equal(result.status, 0, result.stderr);
     assert.equal(invoke(command, subcommand, JSON.stringify(params), format), result.stdout);
@@ -322,8 +442,7 @@ if (cli) {
   assert.throws(
     () => invoke("holiday", "check-holiday", JSON.stringify({ Date: invalidDate }), "json"),
     (e) => {
-      const failure = JSON.parse(e);
-      return failure.Code === result.status && result.stderr.trimEnd() === "ritsuryo: error: " + failure.Message;
+      return e.code === result.status && result.stderr.trimEnd() === "ritsuryo: error: " + e.message;
     },
   );
 }

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"
     />
     <title>ritsuryo</title>
     <meta
@@ -25,6 +25,7 @@
         日本の法令の期間と税額を、条文どおりに計算すると証明された Lean 4 のコードで計算します。Lean のコードを
         Rust に変換して WebAssembly にしたものが、このブラウザの中だけで動きます。入力はどこにも送りません。
       </p>
+      <p id="holiday-range" class="lead"></p>
       <p class="links">
         <a href="https://github.com/conao3/lean-ritsuryo">lean-ritsuryo</a>
         <a href="https://github.com/conao3/lean-leanfran">leanfran</a>
@@ -73,7 +74,10 @@
               結果をコピー
             </button>
           </div>
-          <code id="cli" class="cli"></code>
+          <div class="cli-row">
+            <code id="cli" class="cli"></code>
+            <button type="button" id="copy-cli" class="ghost" disabled>コマンドをコピー</button>
+          </div>
         </div>
         <p id="status" class="status" role="status">WebAssembly を読み込んでいます…</p>
         <pre id="result" class="result" tabindex="0" aria-labelledby="result-title" hidden></pre>
