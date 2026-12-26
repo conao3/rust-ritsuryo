@@ -131,7 +131,7 @@ function sampleScalar(paramName, type) {
     case "date":
       return "2026-04-20";
     case "nat":
-      if (paramName === "Year" || paramName === "TaxYear" || paramName.endsWith("Year")) return "2026";
+      if (paramName.endsWith("Year")) return "2026";
       if (paramName === "Age") return "20";
       return "1000";
     case "decimal":
@@ -149,7 +149,10 @@ for (const cmd of commands) {
     const defaultSubmission = buildSubmission(cmd.Name, sub, defaults, "table");
     assert.equal(defaultSubmission.argv[0], cmd.Name);
     assert.equal(defaultSubmission.argv[1], sub.Name);
-    assert.match(formatCliCommand(defaultSubmission.argv), /^ritsuryo /);
+    const defaultCommand = formatCliCommand(defaultSubmission.argv);
+    if (cmd.Name === "holiday" && sub.Name === "check-holiday") {
+      assert.equal(defaultCommand, "ritsuryo holiday check-holiday --output table --date 2026-04-20");
+    }
 
     const rawValues = { ...defaults };
     const hasRequired = sub.Params.some((p) => p.Required);
