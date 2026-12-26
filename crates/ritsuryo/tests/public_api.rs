@@ -1,7 +1,10 @@
 use std::collections::HashSet;
 use std::str::FromStr;
 
-use ritsuryo::{Error, Output, describe, holiday, income_tax, invoke, invoke_rendered};
+use ritsuryo::{
+    Error, MAX_PARAMS_JSON_BYTES, MAX_PARAMS_SCALAR_BYTES, Output, describe, holiday, income_tax,
+    invoke, invoke_rendered,
+};
 use serde_json::{Value, json};
 
 #[test]
@@ -44,6 +47,11 @@ fn usage_errors_do_not_run_the_calculation() {
         (r#"{"TaxYear":2025,"TaxableIncome":"1.0"}"#, "TaxableIncome"),
         (r#"{"tax-year":2025}"#, "tax-year"),
         ("{}", "TaxYear"),
+        ("null", "パラメータには JSON のオブジェクトを渡す"),
+        (
+            r#"{"TaxYear":2025,"TaxableIncome":1,"TaxableIncome":2}"#,
+            "TaxableIncome が重複している",
+        ),
     ] {
         let error = invoke_rendered("income-tax", "compute-tax", params, Output::Json).unwrap_err();
         assert_eq!(error.code, 252, "{params}: {error}");
@@ -68,6 +76,158 @@ fn usage_errors_do_not_run_the_calculation() {
         assert_eq!(error.code, 252);
         assert!(error.message.contains(message), "{error}");
     }
+}
+
+#[test]
+fn invoke_rejects_parameters_that_are_not_objects() {
+    for params in [json!(null), json!([]), json!(1), json!("{}"), json!(true)] {
+        let error = invoke("income-tax", "compute-tax", &params).unwrap_err();
+        assert_eq!(error.code, Error::CODE_USAGE, "{params}: {error}");
+    }
+}
+
+#[test]
+fn parameter_size_scalars_and_nesting_are_limited() {
+    let padded = |length: usize| {
+        let params = r#"{"TaxYear":2025}"#;
+        format!("{params}{}", " ".repeat(length - params.len()))
+    };
+    let run = |params: &str| invoke_rendered("income-tax", "compute-tax", params, Output::Json);
+    assert!(run(&padded(MAX_PARAMS_JSON_BYTES)).is_ok());
+    let error = run(&padded(MAX_PARAMS_JSON_BYTES + 1)).unwrap_err();
+    assert_eq!(error.code, Error::CODE_USAGE);
+    let error = invoke(
+        "income-tax",
+        "compute-tax",
+        &json!({"k": vec![0; MAX_PARAMS_JSON_BYTES]}),
+    )
+    .unwrap_err();
+    assert!(error.message.contains("262144"), "{error}");
+
+    let digits = "9".repeat(MAX_PARAMS_SCALAR_BYTES);
+    assert!(run(&format!(r#"{{"TaxYear":2025,"TaxableIncome":{digits}}}"#)).is_ok());
+    assert!(run(&format!(r#"{{"TaxYear":2025,"TaxableIncome":"{digits}"}}"#)).is_ok());
+    for params in [
+        format!(r#"{{"TaxYear":2025,"TaxableIncome":{digits}9}}"#),
+        format!(r#"{{"TaxYear":2025,"TaxableIncome":"{digits}9"}}"#),
+        format!(r#"{{"TaxYear":2025,"TaxableIncome":"{digits}\u0039"}}"#),
+        format!(r#"{{"TaxYear":2025,"TaxYear":[{digits}9],"TaxYear":2025}}"#),
+    ] {
+        let error = run(&params).unwrap_err();
+        assert_eq!(error.code, Error::CODE_USAGE);
+        assert!(error.message.contains("数と文字列"), "{error}");
+    }
+
+    let nested = |depth: usize| (0..depth).fold(json!(1), |inner, _| json!([inner]));
+    for (depth, message) in [
+        (126, "TaxYear"),
+        (127, "recursion limit"),
+        (1_000, "recursion limit"),
+    ] {
+        let params = json!({"TaxYear": nested(depth)});
+        let error = invoke("income-tax", "compute-tax", &params).unwrap_err();
+        assert_eq!(error.code, Error::CODE_USAGE, "{depth}: {error}");
+        assert!(error.message.contains(message), "{depth}: {error}");
+        let error = run(&params.to_string()).unwrap_err();
+        assert_eq!(error.code, Error::CODE_USAGE, "{depth}: {error}");
+    }
+}
+
+#[test]
+fn parameters_at_the_size_limit_do_not_exhaust_the_stack() {
+    let item = r#"{"Price":1,"Rate":"standard"}"#;
+    let count = (MAX_PARAMS_JSON_BYTES - 100) / (item.len() + 1);
+    let params = format!(r#"{{"Items":[{}]}}"#, vec![item; count].join(","));
+    let out = invoke_rendered(
+        "consumption-tax",
+        "compute-invoice-tax",
+        &params,
+        Output::Json,
+    )
+    .unwrap();
+    let out: Value = serde_json::from_str(&out).unwrap();
+    assert_eq!(out["Steps"]["ItemCount"], count);
+
+    let keys: Vec<_> = (0..20_000).map(|i| format!(r#""k{i}":0"#)).collect();
+    let error = invoke_rendered(
+        "income-tax",
+        "compute-tax",
+        &format!("{{{}}}", keys.join(",")),
+        Output::Json,
+    )
+    .unwrap_err();
+    assert_eq!(error.code, Error::CODE_USAGE);
+}
+
+#[test]
+fn heir_counts_are_limited_to_1000_of_each_kind() {
+    for key in [
+        "BiologicalChildren",
+        "AdoptedChildren",
+        "Ascendants",
+        "FullSiblings",
+        "HalfSiblings",
+    ] {
+        for (subcommand, mut params) in [
+            ("compute-statutory-shares", json!({})),
+            (
+                "compute-total-tax",
+                json!({"TaxableValueTotal": 100_000_000}),
+            ),
+        ] {
+            params[key] = json!(1000);
+            invoke("inheritance-tax", subcommand, &params).unwrap();
+            for count in [json!(1001), json!("9".repeat(100))] {
+                params[key] = count;
+                let error = invoke("inheritance-tax", subcommand, &params).unwrap_err();
+                assert_eq!(error.code, Error::CODE_OUT_OF_RANGE, "{key}: {error}");
+                assert!(error.message.contains(key), "{key}: {error}");
+            }
+        }
+    }
+}
+
+#[test]
+fn described_bounds_are_the_bounds_of_the_commands() {
+    let commands: Vec<Value> = serde_json::from_str(&describe()).unwrap();
+    let mut bounded = 0;
+    for command in &commands {
+        for subcommand in command["Subcommands"].as_array().unwrap() {
+            for param in subcommand["Params"].as_array().unwrap() {
+                let kind = &param["Type"];
+                let bounds = [("Minimum", -1, "1954-12-31"), ("Maximum", 1, "2028-01-01")];
+                for (name, step, date_outside) in bounds {
+                    let bound = &kind[name];
+                    if bound.is_null() {
+                        continue;
+                    }
+                    bounded += 1;
+                    let outside = match bound.as_i64() {
+                        Some(n) => json!(n + step),
+                        None => json!(date_outside),
+                    };
+                    let run = |value: &Value| {
+                        let mut params = json!({param["Key"].as_str().unwrap(): value});
+                        if subcommand["Name"] == "compute-total-tax" {
+                            params["TaxableValueTotal"] = json!(1);
+                        }
+                        invoke(
+                            command["Name"].as_str().unwrap(),
+                            subcommand["Name"].as_str().unwrap(),
+                            &params,
+                        )
+                    };
+                    assert!(run(bound).is_ok(), "{param}");
+                    assert_eq!(
+                        run(&outside).unwrap_err().code,
+                        Error::CODE_OUT_OF_RANGE,
+                        "{param}"
+                    );
+                }
+            }
+        }
+    }
+    assert_eq!(bounded, 15);
 }
 
 #[test]
@@ -332,39 +492,49 @@ fn income_tax_has_an_overflow_checked_entry_point() {
 }
 
 #[test]
+fn income_tax_rejects_years_before_the_rate_table() {
+    let first = income_tax::MIN_SUPPORTED_YEAR;
+    assert!(income_tax::try_compute(first, 5_000_000, 0, 0).is_ok());
+    for year in [0, 2012, first - 1] {
+        let error = income_tax::try_compute(year, 5_000_000, 0, 0).unwrap_err();
+        let from_invoke =
+            invoke("income-tax", "compute-tax", &json!({"TaxYear": year})).unwrap_err();
+        assert_eq!(error.code, Error::CODE_OUT_OF_RANGE, "{year}");
+        assert_eq!(from_invoke.code, error.code, "{year}");
+    }
+    assert!(std::panic::catch_unwind(|| income_tax::compute(first - 1, 0, 0, 0)).is_err());
+}
+
+#[test]
 fn income_tax_matches_expected_amounts_and_invoke_at_surtax_boundaries() {
     for (year, reconstruction_tax, defense_tax, total, payable) in [
-        (2012, 0, 0, 1_287_500, 1_287_500),
-        (2013, 27_037, 0, 1_314_537, 1_314_500),
         (2015, 27_037, 0, 1_314_537, 1_314_500),
         (2026, 27_037, 0, 1_314_537, 1_314_500),
         (2027, 14_162, 12_875, 1_314_537, 1_314_500),
         (2047, 14_162, 12_875, 1_314_537, 1_314_500),
         (2048, 0, 12_875, 1_300_375, 1_300_300),
     ] {
-        let expected = income_tax::IncomeTax {
-            ordinary_base: 5_000_000,
-            retirement_base: 3_000_000,
-            timber_base: 10_000_000,
-            ordinary_tax: 572_500,
-            retirement_tax: 202_500,
-            timber_tax: 512_500,
-            income_tax: 1_287_500,
-            reconstruction_tax,
-            defense_tax,
-            total,
-            payable,
-        };
-        assert_eq!(
-            income_tax::compute(year, 5_000_999, 3_000_500, 10_000_999),
-            expected,
-            "year {year}"
-        );
-
-        // The command supports tax years from 2015.
-        if year < 2015 {
-            continue;
+        let tax = income_tax::compute(year, 5_000_999, 3_000_500, 10_000_999);
+        for (field, actual, expected) in [
+            ("ordinary_base", tax.ordinary_base, 5_000_000),
+            ("retirement_base", tax.retirement_base, 3_000_000),
+            ("timber_base", tax.timber_base, 10_000_000),
+            ("ordinary_tax", tax.ordinary_tax, 572_500),
+            ("retirement_tax", tax.retirement_tax, 202_500),
+            ("timber_tax", tax.timber_tax, 512_500),
+            ("income_tax", tax.income_tax, 1_287_500),
+            (
+                "reconstruction_tax",
+                tax.reconstruction_tax,
+                reconstruction_tax,
+            ),
+            ("defense_tax", tax.defense_tax, defense_tax),
+            ("total", tax.total, total),
+            ("payable", tax.payable, payable),
+        ] {
+            assert_eq!(actual, expected, "{year} {field}");
         }
+
         let out = invoke(
             "income-tax",
             "compute-tax",
@@ -428,12 +598,11 @@ fn holidays_decode_every_row_and_kind_in_the_table_range() {
         ])
     );
 
-    assert!(holiday::holidays(2026).contains(&holiday::Holiday {
-        month: 11,
-        day: 23,
-        name: "勤労感謝の日".to_string(),
-        kind: holiday::Kind::National,
-    }));
+    let rows = holiday::holidays(2026);
+    let labor_day = rows.iter().find(|row| (row.month, row.day) == (11, 23));
+    let labor_day = labor_day.unwrap();
+    assert_eq!(labor_day.name, "勤労感謝の日");
+    assert_eq!(labor_day.kind, holiday::Kind::National);
 }
 
 #[test]
@@ -461,6 +630,11 @@ fn leap_days_and_the_reiwa_transition_use_the_same_calendar() {
             "{date}"
         );
         assert_eq!(holiday::is_holiday(year, month, day), is_holiday, "{date}");
+        assert_eq!(
+            holiday::try_is_holiday(year, month, day),
+            Ok(is_holiday),
+            "{date}"
+        );
     }
 }
 
@@ -470,6 +644,8 @@ fn holiday_integer_boundaries_and_wrapper_traits() {
         assert!(!holiday::year_in_range(year), "year {year}");
         assert!(holiday::holidays(year).is_empty(), "year {year}");
         assert!(!holiday::is_holiday(year, 1, 1), "year {year}");
+        let error = holiday::try_is_holiday(year, 1, 1).unwrap_err();
+        assert_eq!(error.code, Error::CODE_OUT_OF_RANGE, "year {year}");
     }
     for (month, day) in [
         (0, 1),
@@ -478,8 +654,11 @@ fn holiday_integer_boundaries_and_wrapper_traits() {
         (1, 0),
         (1, 32),
         (1, u32::MAX),
+        (2, 29),
     ] {
         assert!(!holiday::is_holiday(2026, month, day), "{month}-{day}");
+        let error = holiday::try_is_holiday(2026, month, day).unwrap_err();
+        assert_eq!(error.code, Error::CODE_OUT_OF_RANGE, "{month}-{day}");
     }
 
     let mut set = HashSet::new();
@@ -504,15 +683,31 @@ fn holiday_integer_boundaries_and_wrapper_traits() {
         format!("{} (exit code 252)", bad_output.message)
     );
 
-    let err = Error {
-        code: 254,
-        message: "out of range".to_string(),
-    };
+    let err = holiday::try_is_holiday(2028, 1, 1).unwrap_err();
     let mut err_set = HashSet::new();
     err_set.insert(err.clone());
     assert!(err_set.contains(&err));
     let dyn_err: &dyn std::error::Error = &err;
-    assert_eq!(dyn_err.to_string(), "out of range (exit code 254)");
+    assert_eq!(
+        dyn_err.to_string(),
+        format!("{} (exit code 254)", err.message)
+    );
+}
+
+/// Fails when the holiday table stops before the year after `CURRENT_YEAR`; run by
+/// `make check-holiday-range`.
+#[test]
+#[ignore = "depends on the current year"]
+fn holiday_table_covers_next_year() {
+    let current: i64 = std::env::var("CURRENT_YEAR")
+        .expect("CURRENT_YEAR is set")
+        .parse()
+        .expect("CURRENT_YEAR is a year");
+    assert!(
+        holiday::year_in_range(current + 1),
+        "the holiday table does not cover {}; update lean-ritsuryo",
+        current + 1
+    );
 }
 
 #[test]

@@ -3,10 +3,15 @@ import {
   DATE_MAX,
   DATE_MIN,
   LAST_ROW_DISABLED_REASON,
+  boundsText,
   buildSubmission,
   dateValidityMessage,
   formatCliCommand,
-  parseInvokeError,
+  holidayRangeText,
+  invokeFailure,
+  natValidityMessage,
+  selectionFromQuery,
+  selectionToQuery,
 } from "./form-logic.js";
 
 const $ = (id) => document.getElementById(id);
@@ -20,13 +25,18 @@ const runButton = $("run");
 const statusText = $("status");
 const resultBox = $("result");
 const copyButton = $("copy-result");
+const copyCliButton = $("copy-cli");
+const holidayRange = $("holiday-range");
 const cliText = $("cli");
 const readyMessage = "パラメータを入れて「計算する」を押してください";
 
 const invalidMessage = "入力内容を確認してください。";
 
 let commands = [];
-let invoke;
+let worker;
+let ready = false;
+let runId = 0;
+let running = false;
 
 function el(tag, attrs = {}, children = []) {
   const e = document.createElement(tag);
@@ -66,8 +76,8 @@ function scalarInput(type, field, required) {
       const input = el("input", {
         type: "date",
         "data-field": field,
-        min: DATE_MIN,
-        max: DATE_MAX,
+        min: type.Minimum ?? DATE_MIN,
+        max: type.Maximum ?? DATE_MAX,
         required,
         value: required ? today() : undefined,
       });
@@ -78,8 +88,8 @@ function scalarInput(type, field, required) {
       input.addEventListener("change", syncDateValidity);
       return input;
     }
-    case "nat":
-      return el("input", {
+    case "nat": {
+      const input = el("input", {
         type: "text",
         "data-field": field,
         inputmode: "numeric",
@@ -87,6 +97,11 @@ function scalarInput(type, field, required) {
         title: "0以上の整数を半角数字で入力してください。",
         required,
       });
+      input.addEventListener("input", () => {
+        input.setCustomValidity(natValidityMessage(input.value, type));
+      });
+      return input;
+    }
     case "decimal":
       return el("input", {
         type: "text",
@@ -108,7 +123,7 @@ function scalarInput(type, field, required) {
 }
 
 function structRow(fields, onRemove) {
-  const row = el("div", { class: "struct-row" });
+  const row = el("div", { class: "struct-row", role: "group" });
   for (const f of fields) {
     row.append(
       el("label", {}, [
@@ -121,7 +136,6 @@ function structRow(fields, onRemove) {
     type: "button",
     class: "ghost",
     text: "削除",
-    "aria-label": "この行を削除",
   });
   remove.addEventListener("click", () => onRemove(row));
   row.append(remove);
@@ -135,7 +149,12 @@ function paramField(p) {
     el("code", { text: `--${p.Name}` }),
     p.Required ? el("span", { class: "required", text: "必須" }) : "",
   ]);
-  const help = el("small", { id: helpId, class: "param-help", text: p.Help });
+  const bounds = boundsText(p.Type);
+  const help = el("small", {
+    id: helpId,
+    class: "param-help",
+    text: bounds ? `${p.Help}。${bounds}` : p.Help,
+  });
   const grouped = ["enum-list", "struct-list"].includes(p.Type.Kind);
   const wrap = el(grouped ? "fieldset" : "div", { class: "param" });
 
@@ -176,8 +195,12 @@ function paramField(p) {
     case "struct-list": {
       const rows = el("div", { class: "struct-rows" });
       const add = el("button", { type: "button", class: "ghost", text: "行を足す" });
-      function updateRemoveButtons() {
+      function updateRows() {
         const locked = p.Required && rows.children.length === 1;
+        for (const [i, row] of [...rows.children].entries()) {
+          row.setAttribute("aria-label", `--${p.Name} の${i + 1}行目`);
+          row.querySelector("button").setAttribute("aria-label", `${i + 1}行目を削除`);
+        }
         for (const button of rows.querySelectorAll("button")) {
           button.disabled = locked;
           if (locked) button.title = LAST_ROW_DISABLED_REASON;
@@ -187,19 +210,19 @@ function paramField(p) {
       function removeRow(row) {
         const next = row.nextElementSibling ?? row.previousElementSibling;
         row.remove();
-        updateRemoveButtons();
+        updateRows();
         (next?.querySelector("input, select") ?? add).focus();
         update();
       }
       add.addEventListener("click", () => {
         const row = structRow(p.Type.Fields, removeRow);
         rows.append(row);
-        updateRemoveButtons();
+        updateRows();
         row.querySelector("input, select")?.focus();
         update();
       });
       if (p.Required) rows.append(structRow(p.Type.Fields, removeRow));
-      updateRemoveButtons();
+      updateRows();
       wrap.setAttribute("aria-describedby", helpId);
       wrap.append(el("legend", {}, [label]), rows, add, help);
       return wrap;
@@ -251,17 +274,29 @@ function collect() {
   );
 }
 
+function hideResult() {
+  resultBox.hidden = true;
+  resultBox.textContent = "";
+  resultBox.classList.remove("error");
+  setCopyEnabled(false);
+}
+
+function setRunning(value) {
+  running = value;
+  runButton.disabled = !ready || running;
+}
+
 function update() {
   if (!currentSubcommand()) return;
-  if (!resultBox.hidden || statusText.textContent === invalidMessage) {
-    resultBox.hidden = true;
-    resultBox.textContent = "";
-    resultBox.classList.remove("error");
-    setCopyEnabled(false);
-    statusText.textContent = readyMessage;
+  if (running) {
+    // A calculation cannot be interrupted from outside, so a new worker replaces the busy one.
+    worker.terminate();
+    startWorker();
+    setRunning(false);
   }
-  const { argv } = collect();
-  cliText.textContent = formatCliCommand(argv);
+  hideResult();
+  statusText.textContent = readyMessage;
+  cliText.textContent = formatCliCommand(collect().argv);
 }
 
 function renderParams() {
@@ -274,13 +309,34 @@ function renderParams() {
 function renderSubcommands() {
   const cmd = currentCommand();
   subcommandSelect.replaceChildren(
-    ...cmd.Subcommands.map((s) => el("option", { value: s.Name, text: s.Name })),
+    ...cmd.Subcommands.map((s) => el("option", { value: s.Name, text: `${s.Name} - ${s.Help}` })),
   );
+}
+
+function showSelection({ command, subcommand, output }) {
+  const sameForm = commandSelect.value === command && subcommandSelect.value === subcommand;
+  form.elements.output.value = output;
+  if (sameForm && paramsBox.children.length > 0) {
+    update();
+    return;
+  }
+  commandSelect.value = command;
+  renderSubcommands();
+  subcommandSelect.value = subcommand;
   renderParams();
 }
 
+function pushSelection() {
+  const query = selectionToQuery(location.search, {
+    command: commandSelect.value,
+    subcommand: subcommandSelect.value,
+    output: form.elements.output.value,
+  });
+  if (query !== location.search) history.pushState(null, "", query + location.hash);
+}
+
 function run() {
-  if (!invoke) return;
+  if (!ready || running) return;
   for (const [i, p] of currentSubcommand().Params.entries()) {
     if (p.Type.Kind === "enum-list" && p.Required) {
       const wrap = paramsBox.children[i];
@@ -294,26 +350,70 @@ function run() {
     return;
   }
   const { params, output } = collect();
+  hideResult();
+  setRunning(true);
+  statusText.textContent = "計算しています…";
+  runId += 1;
+  worker.postMessage({
+    id: runId,
+    command: commandSelect.value,
+    subcommand: subcommandSelect.value,
+    params: JSON.stringify(params),
+    output,
+  });
+}
+
+function showResult({ text, elapsed }) {
+  resultBox.textContent = text;
   resultBox.hidden = false;
-  try {
-    const started = performance.now();
-    resultBox.textContent = invoke(
-      commandSelect.value,
-      subcommandSelect.value,
-      JSON.stringify(params),
-      output,
-    );
-    const ms = (performance.now() - started).toFixed(1);
-    resultBox.classList.remove("error");
-    setCopyEnabled(true);
-    statusText.textContent = `計算しました（${ms} ms）`;
-  } catch (e) {
-    const failure = parseInvokeError(e);
-    resultBox.textContent = failure.message;
-    resultBox.classList.add("error");
-    setCopyEnabled(false);
-    statusText.textContent = `計算できませんでした（終了コード ${failure.code}）`;
-  }
+  setCopyEnabled(true);
+  statusText.textContent = `計算しました（${elapsed.toFixed(1)} ms）`;
+}
+
+function showFailure(error) {
+  const failure = invokeFailure(error);
+  resultBox.textContent = failure.message;
+  resultBox.classList.add("error");
+  resultBox.hidden = false;
+  statusText.textContent = `計算できませんでした（終了コード ${failure.code}）`;
+}
+
+function showLoadFailure(message) {
+  ready = false;
+  setRunning(false);
+  statusText.textContent = `WebAssembly を読み込めませんでした: ${message}`;
+}
+
+function enableForm(described) {
+  // A replacement worker is ready again, but the form already shows the command table.
+  if (ready) return;
+  commands = described;
+  commandSelect.replaceChildren(
+    ...commands.map((c) => el("option", { value: c.Name, text: `${c.Name} - ${c.Help}` })),
+  );
+  holidayRange.textContent = holidayRangeText(commands);
+  showSelection(selectionFromQuery(location.search, commands));
+  ready = true;
+  commandSelect.disabled = false;
+  subcommandSelect.disabled = false;
+  copyCliButton.disabled = false;
+  setRunning(false);
+}
+
+function startWorker() {
+  worker = new Worker("worker.js", { type: "module" });
+  worker.addEventListener("message", ({ data }) => {
+    if (data.type === "ready") enableForm(data.commands);
+    else if (data.type === "load-error") showLoadFailure(data.message);
+    else if (data.id === runId) {
+      setRunning(false);
+      if (data.type === "result") showResult(data);
+      else showFailure(data.error);
+    }
+  });
+  worker.addEventListener("error", (event) => {
+    showLoadFailure(event.message ?? "worker.js を開始できない");
+  });
 }
 
 copyButton.addEventListener("click", async () => {
@@ -328,8 +428,30 @@ copyButton.addEventListener("click", async () => {
   }
   if (!copyButton.disabled && resultBox.textContent === result) statusText.textContent = message;
 });
-commandSelect.addEventListener("change", renderSubcommands);
-subcommandSelect.addEventListener("change", renderParams);
+copyCliButton.addEventListener("click", async () => {
+  const command = cliText.textContent;
+  let message;
+  try {
+    await navigator.clipboard.writeText(command);
+    message = "コマンドをコピーしました。";
+  } catch {
+    message = "コピーできませんでした。コマンドを選択して手動でコピーしてください。";
+  }
+  if (!running && cliText.textContent === command) statusText.textContent = message;
+});
+commandSelect.addEventListener("change", () => {
+  renderSubcommands();
+  renderParams();
+  pushSelection();
+});
+subcommandSelect.addEventListener("change", () => {
+  renderParams();
+  pushSelection();
+});
+for (const radio of form.elements.output) radio.addEventListener("change", pushSelection);
+window.addEventListener("popstate", () => {
+  if (ready) showSelection(selectionFromQuery(location.search, commands));
+});
 form.addEventListener("input", update);
 form.addEventListener("change", update);
 form.addEventListener("submit", (ev) => {
@@ -337,19 +459,4 @@ form.addEventListener("submit", (ev) => {
   run();
 });
 
-try {
-  const wasm = await import("./pkg/ritsuryo_wasm.js");
-  await wasm.default();
-  commands = JSON.parse(wasm.describe());
-  commandSelect.replaceChildren(
-    ...commands.map((c) => el("option", { value: c.Name, text: `${c.Name} - ${c.Help}` })),
-  );
-  renderSubcommands();
-  invoke = wasm.invoke;
-  commandSelect.disabled = false;
-  subcommandSelect.disabled = false;
-  runButton.disabled = false;
-  statusText.textContent = readyMessage;
-} catch (e) {
-  statusText.textContent = `WebAssembly を読み込めませんでした: ${e}`;
-}
+startWorker();

@@ -1,7 +1,7 @@
 LEANFRAN ?= leanfran
 WASM_TARGET ?= target/wasm32-unknown-unknown/release/ritsuryo_wasm.wasm
 WASM_BINDGEN_DIR := target/wasm-bindgen
-WASM_PKG := web/pkg/ritsuryo_wasm.js web/pkg/ritsuryo_wasm_bg.wasm
+WASM_PKG := web/pkg/ritsuryo_wasm.js web/pkg/ritsuryo_wasm.d.ts web/pkg/ritsuryo_wasm_bg.wasm
 WEB_DIST ?= dist
 LEANKEEL_CHECK := leankeel --output text source check-source --config leankeel.toml --paths
 AUDIT_KEEL := $(patsubst audit/Audit/%.lean,audit-keel/%,$(wildcard audit/Audit/*.lean))
@@ -63,15 +63,21 @@ prove: lean-build
 test:
 	cargo test --workspace
 
+# Fails when the holiday table ends before next year.
+.PHONY: check-holiday-range
+check-holiday-range: export CURRENT_YEAR ?= $(shell TZ=Asia/Tokyo date +%Y)
+check-holiday-range:
+	cargo test -p ritsuryo --test public_api -- --ignored holiday_table_covers_next_year
+
 # Cargo decides whether the module is up to date and keeps its modification time if it is.
 $(WASM_TARGET): FORCE
 	cargo build -p ritsuryo-wasm --target wasm32-unknown-unknown --release
 
 $(WASM_PKG) &: $(WASM_TARGET) $(firstword $(MAKEFILE_LIST)) $(wildcard flake.lock)
-	wasm-bindgen --target web --out-dir $(WASM_BINDGEN_DIR) --out-name ritsuryo_wasm --no-typescript $(WASM_TARGET)
+	wasm-bindgen --target web --out-dir $(WASM_BINDGEN_DIR) --out-name ritsuryo_wasm $(WASM_TARGET)
 	mkdir -p web/pkg
 	wasm-opt -Oz --enable-bulk-memory --enable-nontrapping-float-to-int -o $(WASM_BINDGEN_DIR)/optimized.wasm $(WASM_BINDGEN_DIR)/ritsuryo_wasm_bg.wasm
-	cp $(WASM_BINDGEN_DIR)/ritsuryo_wasm.js web/pkg/ritsuryo_wasm.js
+	cp $(WASM_BINDGEN_DIR)/ritsuryo_wasm.js $(WASM_BINDGEN_DIR)/ritsuryo_wasm.d.ts web/pkg/
 	cp $(WASM_BINDGEN_DIR)/optimized.wasm web/pkg/ritsuryo_wasm_bg.wasm
 
 .PHONY: wasm
@@ -89,7 +95,7 @@ test-cli-parity: prove wasm
 .PHONY: web-dist
 web-dist: wasm
 	mkdir -p $(WEB_DIST)/pkg
-	cp web/index.html web/app.js web/form-logic.js web/style.css $(WEB_DIST)/
+	cp web/index.html web/app.js web/form-logic.js web/worker.js web/style.css $(WEB_DIST)/
 	cp $(WASM_PKG) $(WEB_DIST)/pkg/
 
 # The audit shares lean/.lake/packages, so it builds after the Lean package.

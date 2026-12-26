@@ -9,9 +9,19 @@ use std::str::FromStr;
 
 use generated::ritsuryo_rs_api as api;
 use leanfran::{Int, Nat};
+use serde_core::de::{self, Deserialize, Deserializer, IgnoredAny, MapAccess, SeqAccess, Visitor};
+use serde_json::Value;
+
+/// The largest parameter JSON text, in bytes, that [`invoke`] and [`invoke_rendered`] accept.
+pub const MAX_PARAMS_JSON_BYTES: usize = 256 * 1024;
+
+/// The longest number or string, in bytes, in the parameters of [`invoke`] and
+/// [`invoke_rendered`].
+pub const MAX_PARAMS_SCALAR_BYTES: usize = 1000;
 
 /// The format of the output of [`invoke_rendered`], as the CLI's `--output` takes it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum Output {
     Json,
     Text,
@@ -43,21 +53,46 @@ impl FromStr for Output {
             "json" => Ok(Output::Json),
             "text" => Ok(Output::Text),
             "table" => Ok(Output::Table),
-            _ => Err(Error {
-                code: 252,
-                message: format!("--output には json | text | table を渡す（{s} は使えない）"),
-            }),
+            _ => Err(Error::usage(format!(
+                "--output には json | text | table を渡す（{s} は使えない）"
+            ))),
         }
     }
 }
 
-/// A failed computation, with the exit code the `ritsuryo` CLI gives it: 252 for a wrong
-/// command or parameter, 254 for an input outside the range the computation handles (a date that
-/// does not exist, a year outside the holiday table), 255 for other failures.
+/// A failed computation, with the exit code the `ritsuryo` CLI gives it ([`Error::CODE_USAGE`],
+/// [`Error::CODE_OUT_OF_RANGE`] or [`Error::CODE_INTERNAL`]) and a message in Japanese.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub struct Error {
     pub code: u32,
     pub message: String,
+}
+
+impl Error {
+    /// A wrong command or parameter.
+    pub const CODE_USAGE: u32 = 252;
+    /// An input outside the range the computation handles, such as a date that does not exist or
+    /// a year outside the holiday table.
+    pub const CODE_OUT_OF_RANGE: u32 = 254;
+    /// Any other failure.
+    pub const CODE_INTERNAL: u32 = 255;
+
+    fn usage(message: impl Into<String>) -> Self {
+        Self {
+            code: Self::CODE_USAGE,
+            message: message.into(),
+        }
+    }
+}
+
+impl From<api::Failure> for Error {
+    fn from(failure: api::Failure) -> Self {
+        Self {
+            code: failure.code,
+            message: failure.message,
+        }
+    }
 }
 
 impl fmt::Display for Error {
@@ -72,6 +107,9 @@ impl std::error::Error for Error {}
 /// a JSON object with the CLI's parameter names in PascalCase, and returns the JSON the CLI
 /// prints, preserving integers even when they exceed the range of a Rust `u64`.
 ///
+/// Parameters that are not a JSON object, that nest deeper than 127 levels, or that exceed
+/// [`MAX_PARAMS_JSON_BYTES`] or [`MAX_PARAMS_SCALAR_BYTES`] fail with [`Error::CODE_USAGE`].
+///
 /// ```
 /// let out = ritsuryo::invoke(
 ///     "income-tax",
@@ -81,49 +119,100 @@ impl std::error::Error for Error {}
 /// .unwrap();
 /// assert_eq!(out["Result"]["IncomeTax"], 572_500);
 /// ```
-pub fn invoke(
-    command: &str,
-    subcommand: &str,
-    params: &serde_json::Value,
-) -> Result<serde_json::Value, Error> {
-    let out = invoke_json_text(command, subcommand, &params.to_string(), Output::Json)?;
+pub fn invoke(command: &str, subcommand: &str, params: &Value) -> Result<Value, Error> {
+    if !params.is_object() {
+        return Err(Error::usage("パラメータには JSON のオブジェクトを渡す"));
+    }
+    let out = invoke_rendered(command, subcommand, &params.to_string(), Output::Json)?;
     serde_json::from_str(&out).map_err(|error| Error {
-        code: 255,
-        message: format!("Could not decode the CLI's JSON output: {error}"),
+        code: Error::CODE_INTERNAL,
+        message: format!("CLI の JSON 出力を解析できない: {error}"),
     })
 }
 
-/// Like [`invoke`], with the parameters as JSON text and the result rendered as `output`.
+/// Like [`invoke`], with the parameters as JSON text and the result rendered as `output`. An
+/// object that repeats a key fails with [`Error::CODE_USAGE`].
 pub fn invoke_rendered(
     command: &str,
     subcommand: &str,
     params_json: &str,
     output: Output,
 ) -> Result<String, Error> {
-    // Check JSON syntax without reserializing. Lean validates the values and keeps their
-    // original precision, order and integer-only syntax.
-    serde_json::from_str::<serde_json::Value>(params_json).map_err(|error| Error {
-        code: 252,
-        message: format!("パラメータの JSON を解析できない: {error}"),
-    })?;
-    invoke_json_text(command, subcommand, params_json, output)
+    check_params(params_json)?;
+    api::invoke(command, subcommand, params_json, output.as_str()).map_err(Error::from)
 }
 
-fn invoke_json_text(
-    command: &str,
-    subcommand: &str,
-    params_json: &str,
-    output: Output,
-) -> Result<String, Error> {
-    api::invoke(command, subcommand, params_json, output.as_str()).map_err(|f| Error {
-        code: f.code,
-        message: f.message,
-    })
+/// Checks the size, the syntax and the nesting of the parameter JSON without reserializing it.
+/// Lean validates the values and keeps their original precision, order and integer-only syntax.
+fn check_params(params_json: &str) -> Result<(), Error> {
+    if params_json.len() > MAX_PARAMS_JSON_BYTES {
+        return Err(Error::usage(format!(
+            "パラメータの JSON は {MAX_PARAMS_JSON_BYTES} バイトまで"
+        )));
+    }
+    serde_json::from_str::<ShortScalars>(params_json)
+        .map(|_| ())
+        .map_err(|error| Error::usage(format!("パラメータの JSON を解析できない: {error}")))
+}
+
+/// JSON whose numbers and strings all have at most [`MAX_PARAMS_SCALAR_BYTES`] bytes. Converting
+/// digits to an integer takes quadratic time. This visits the values of repeated keys as well.
+struct ShortScalars;
+
+impl<'de> Deserialize<'de> for ShortScalars {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        deserializer.deserialize_any(ShortScalars)
+    }
+}
+
+impl<'de> Visitor<'de> for ShortScalars {
+    type Value = Self;
+
+    fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("JSON")
+    }
+
+    fn visit_unit<E>(self) -> Result<Self, E> {
+        Ok(self)
+    }
+
+    fn visit_bool<E>(self, _: bool) -> Result<Self, E> {
+        Ok(self)
+    }
+
+    fn visit_u64<E>(self, _: u64) -> Result<Self, E> {
+        Ok(self)
+    }
+
+    fn visit_i64<E>(self, _: i64) -> Result<Self, E> {
+        Ok(self)
+    }
+
+    fn visit_str<E: de::Error>(self, text: &str) -> Result<Self, E> {
+        if text.len() > MAX_PARAMS_SCALAR_BYTES {
+            return Err(E::custom(format_args!(
+                "数と文字列は {MAX_PARAMS_SCALAR_BYTES} バイトまで"
+            )));
+        }
+        Ok(self)
+    }
+
+    fn visit_seq<A: SeqAccess<'de>>(self, mut items: A) -> Result<Self, A::Error> {
+        while items.next_element::<Self>()?.is_some() {}
+        Ok(self)
+    }
+
+    // `arbitrary_precision` also passes a number that is not a 64-bit integer here, as a map from a
+    // private key to its text.
+    fn visit_map<A: MapAccess<'de>>(self, mut fields: A) -> Result<Self, A::Error> {
+        while fields.next_entry::<IgnoredAny, Self>()?.is_some() {}
+        Ok(self)
+    }
 }
 
 /// The command table of the CLI as JSON text: for each command its `Name`, `Help` and
 /// `Subcommands`, and for each subcommand its `Params` (`Name`, `Key`, `Help`, `Required`,
-/// `Type`).
+/// `Type`). A `Type` of the kind `nat` carries the `Minimum` and `Maximum` it accepts, if any.
 pub fn describe() -> String {
     api::describe()
 }
@@ -138,6 +227,7 @@ pub mod holiday {
 
     /// The kind of a row of the holiday table.
     #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+    #[non_exhaustive]
     pub enum Kind {
         /// 国民の祝日 of 第2条.
         National,
@@ -151,6 +241,7 @@ pub mod holiday {
 
     /// A row of the holiday table.
     #[derive(Clone, Debug, PartialEq, Eq, Hash)]
+    #[non_exhaustive]
     pub struct Holiday {
         pub month: u32,
         pub day: u32,
@@ -159,9 +250,17 @@ pub mod holiday {
     }
 
     /// Whether the day is a holiday (a row of the holiday table). Outside the range of the table
-    /// ([`year_in_range`]) no day is.
+    /// ([`year_in_range`]) no day is; use [`try_is_holiday`] to tell such a day from a day that
+    /// is not a holiday.
     pub fn is_holiday(year: i64, month: u32, day: u32) -> bool {
         api::is_holiday(Int::from(year), Nat::from(month), Nat::from(day))
+    }
+
+    /// Like [`is_holiday`], returning [`Error::CODE_OUT_OF_RANGE`] for a date that does not exist
+    /// or a year outside the range of the table.
+    pub fn try_is_holiday(year: i64, month: u32, day: u32) -> Result<bool, Error> {
+        api::is_holiday_checked(Int::from(year), Nat::from(month), Nat::from(day))
+            .map_err(Error::from)
     }
 
     /// Whether the holiday table covers the year.
@@ -192,8 +291,13 @@ pub mod holiday {
 pub mod income_tax {
     use super::*;
 
+    /// The first tax year [`compute`] and [`try_compute`] support. They apply the rate table of
+    /// 第89条 in force for the tax years from 2015.
+    pub const MIN_SUPPORTED_YEAR: u32 = 2015;
+
     /// The income tax on taxable incomes, in yen.
     #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+    #[non_exhaustive]
     pub struct IncomeTax {
         /// The taxable ordinary income, rounded down to 1,000 yen.
         pub ordinary_base: u64,
@@ -220,31 +324,32 @@ pub mod income_tax {
     ///
     /// # Panics
     ///
-    /// Panics if a calculated amount is greater than `u64::MAX`. Use [`try_compute`]
-    /// with untrusted amounts.
+    /// Panics if `year` is before [`MIN_SUPPORTED_YEAR`] or a calculated amount is greater than
+    /// `u64::MAX`. Use [`try_compute`] with untrusted input.
     pub fn compute(year: u32, ordinary: u64, retirement: u64, timber: u64) -> IncomeTax {
-        try_compute(year, ordinary, retirement, timber).expect("income tax amounts fit in u64")
+        try_compute(year, ordinary, retirement, timber)
+            .expect("the tax year is supported and the income tax amounts fit in u64")
     }
 
-    /// Like [`compute`], returning code 254 if a calculated amount cannot be represented in
-    /// `u64`. To obtain an exact result even then, use [`invoke`] with the
-    /// `income-tax compute-tax` command and a supported tax year.
+    /// Like [`compute`], returning [`Error::CODE_OUT_OF_RANGE`] if `year` is before
+    /// [`MIN_SUPPORTED_YEAR`] or a calculated amount cannot be represented in `u64`. To obtain an
+    /// exact result for a larger amount, use [`invoke`] with the `income-tax compute-tax` command.
     pub fn try_compute(
         year: u32,
         ordinary: u64,
         retirement: u64,
         timber: u64,
     ) -> Result<IncomeTax, Error> {
-        let r = api::income_tax(
+        let r = api::income_tax_checked(
             Nat::from(year),
             Nat::from(ordinary),
             Nat::from(retirement),
             Nat::from(timber),
-        );
+        )?;
         let amount = |n: Nat| {
             u64::try_from(n).map_err(|_| Error {
-                code: 254,
-                message: "A calculated income tax amount exceeds u64::MAX".into(),
+                code: Error::CODE_OUT_OF_RANGE,
+                message: "計算した所得税の額が u64::MAX を超える".into(),
             })
         };
         Ok(IncomeTax {
