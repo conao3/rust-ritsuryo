@@ -1,0 +1,59 @@
+ritsuryo 0.1.2 at a28bd6e59099edffc5c1b35c35fbaac8644ee48e
+Rust (std::fmt and std::str::FromStr in scope)
+pub enum Output { Json, Text, Table, } [Clone, Copy, Debug, PartialEq, Eq, Hash]
+impl Output
+    pub const fn as_str(self-> &'static str
+impl fmt::Display for Output
+impl FromStr for Output (Err = Error)
+pub struct Error { pub code: u32, pub message: String, } [Clone, Debug, PartialEq, Eq, Hash]
+impl fmt::Display for Error
+impl std::error::Error for Error
+pub fn invoke( command: &str, subcommand: &str, params: &serde_json::Value, -> Result<serde_json::Value, Error>
+pub fn invoke_rendered( command: &str, subcommand: &str, params_json: &str, output: Output, -> Result<String, Error>
+pub fn describe(-> String
+pub mod holiday
+    pub enum Kind { National, TreatedAsNational, SpecialLaw, Rest, } [Clone, Copy, Debug, PartialEq, Eq, Hash]
+    pub struct Holiday { pub month: u32, pub day: u32, pub name: String, pub kind: Kind, } [Clone, Debug, PartialEq, Eq, Hash]
+    pub fn is_holiday(year: i64, month: u32, day: u32-> bool
+    pub fn year_in_range(year: i64-> bool
+    pub fn holidays(year: i64-> Vec<Holiday>
+pub mod income_tax
+    pub struct IncomeTax { pub ordinary_base: u64, pub retirement_base: u64, pub timber_base: u64, pub ordinary_tax: u64, pub retirement_tax: u64, pub timber_tax: u64, pub income_tax: u64, pub reconstruction_tax: u64, pub defense_tax: u64, pub total: u64, pub payable: u64, } [Clone, Copy, Debug, PartialEq, Eq, Hash]
+    pub fn compute(year: u32, ordinary: u64, retirement: u64, timber: u64-> IncomeTax
+    pub fn try_compute( year: u32, ordinary: u64, retirement: u64, timber: u64, -> Result<IncomeTax, Error>
+
+ritsuryo-wasm (wasm_bindgen, is_holiday exported as isHoliday)
+pub fn invoke( command: &str, subcommand: &str, params_json: &str, output: &str, -> Result<String, JsValue>
+pub fn describe(-> String
+pub fn is_holiday(year: f64, month: f64, day: f64-> bool
+
+web/form-logic.js
+export const DATE_MIN = "0001-01-01";
+export const DATE_MAX = "9999-12-31";
+export const COPY_DISABLED_REASON = "計算が成功するとコピーできます";
+export const LAST_ROW_DISABLED_REASON = "必須項目のため最後の1行は削除できません";
+export function shellArgument(value)
+export function formatCliCommand(argv)
+export function dateValidityMessage(value)
+export function parseInvokeError(error)
+export function defaultParamValues(subcommand, todayValue = "2026-01-01")
+export function buildSubmission(commandName, subcommand, rawValues, output = "table")
+
+describe(command schema (required marked with *, exact JSON in crates/ritsuryo/tests/snapshots/describe.json)
+period compute-expiry EventDate*={"Kind":"date"} Days={"Kind":"nat"} Weeks={"Kind":"nat"} Months={"Kind":"nat"} Years={"Kind":"nat"} Rule={"Kind":"enum","Values":["civil","national-tax-general"]} StartAtMidnight={"Kind":"flag"} RolloverRule={"Kind":"enum","Values":["none","civil-142","civil-procedure-95","national-tax-10"]} HolidayClasses={"Kind":"enum-list","Values":["sunday","saturday","national-holiday","new-year","year-end"]} AssumeNoTradeCustom={"Kind":"flag"} NewYearGeneralHoliday={"Kind":"flag"}
+period compute-rollover Date*={"Kind":"date"} RolloverRule*={"Kind":"enum","Values":["civil-142","civil-procedure-95","national-tax-10"]} HolidayClasses={"Kind":"enum-list","Values":["sunday","saturday","national-holiday","new-year","year-end"]} AssumeNoTradeCustom={"Kind":"flag"} NewYearGeneralHoliday={"Kind":"flag"}
+age get-attainment-date BirthDate*={"Kind":"date"} Age*={"Kind":"nat"}
+age compute-age BirthDate*={"Kind":"date"} AsOf*={"Kind":"date"}
+holiday list-holidays Year*={"Kind":"nat"}
+holiday check-holiday Date*={"Kind":"date"} HolidayClasses={"Kind":"enum-list","Values":["sunday","saturday","national-holiday","new-year","year-end"]} NewYearGeneralHoliday={"Kind":"flag"}
+deadline compute-appeal-deadline ServedDate*={"Kind":"date"}
+deadline compute-final-appeal-deadline ServedDate*={"Kind":"date"}
+deadline compute-immediate-appeal-deadline NotifiedDate*={"Kind":"date"}
+deadline get-income-tax-return-deadline TaxYear*={"Kind":"nat"} NewYearGeneralHoliday={"Kind":"flag"}
+income-tax compute-tax TaxYear*={"Kind":"nat"} TaxableIncome={"Kind":"nat"} TaxableRetirementIncome={"Kind":"nat"} TaxableTimberIncome={"Kind":"nat"}
+inheritance-tax compute-total-tax TaxableValueTotal*={"Kind":"nat"} Spouse={"Kind":"flag"} BiologicalChildren={"Kind":"nat"} AdoptedChildren={"Kind":"nat"} Ascendants={"Kind":"nat"} FullSiblings={"Kind":"nat"} HalfSiblings={"Kind":"nat"}
+inheritance-tax compute-statutory-shares Spouse={"Kind":"flag"} BiologicalChildren={"Kind":"nat"} AdoptedChildren={"Kind":"nat"} Ascendants={"Kind":"nat"} FullSiblings={"Kind":"nat"} HalfSiblings={"Kind":"nat"}
+consumption-tax compute-invoice-tax Items*={"Kind":"struct-list","Fields":[{"Name":"Price","Type":{"Kind":"nat"}},{"Name":"Rate","Type":{"Kind":"enum","Values":["standard","reduced"]}}]} PriceBasis={"Kind":"enum","Values":["exclusive","inclusive"]} Rounding={"Kind":"enum","Values":["floor","ceil","half-up"]}
+delinquency-tax compute-tax Tax*={"Kind":"nat"} LegalDueDate*={"Kind":"date"} DueDate={"Kind":"date"} PaymentDate*={"Kind":"date"} SpecialBaseRates={"Kind":"struct-list","Fields":[{"Name":"Year","Type":{"Kind":"nat"}},{"Name":"Rate","Type":{"Kind":"decimal"}}]}
+interest-tax compute-tax Tax*={"Kind":"nat"} FromDate*={"Kind":"date"} ToDate*={"Kind":"date"} SpecialBaseRates={"Kind":"struct-list","Fields":[{"Name":"Year","Type":{"Kind":"nat"}},{"Name":"Rate","Type":{"Kind":"decimal"}}]}
+penalty-tax compute-tax Kind*={"Kind":"enum","Values":["underpayment","no-return","non-withholding"]} Timing={"Kind":"enum","Values":["before-notice","after-notice","after-prediction"]} Tax*={"Kind":"nat"} PriorTax={"Kind":"nat"} TimelyTax={"Kind":"nat"} Fraud={"Kind":"flag"} Repeated={"Kind":"flag"}

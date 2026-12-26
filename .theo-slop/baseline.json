@@ -1,0 +1,45 @@
+{
+  "base": "a28bd6e59099edffc5c1b35c35fbaac8644ee48e",
+  "environment": "Codex Cloud VM",
+  "platform": "Linux x86_64",
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "cargo": "cargo 1.101.0 (6b5fa4792 2026-12-16)",
+  "command": "cargo test --workspace --locked",
+  "clock": "Python time.perf_counter around subprocess.run with captured output, registry prefetched, initial target empty",
+  "wall_seconds": [
+    16.124147,
+    1.113732,
+    1.530521,
+    1.334631,
+    1.214095,
+    1.351421,
+    1.498648,
+    1.194499,
+    1.513434,
+    1.63215
+  ],
+  "warm_median_seconds": 1.351421,
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "per_run": {
+    "integration_passed": 13,
+    "doctests_passed": 2,
+    "failed": 0,
+    "ignored": 0
+  },
+  "observed_flakes": [],
+  "excluded": [
+    "Lean proofs and mutation audit (Lake unavailable)",
+    "WebAssembly and native CLI parity (no built bundle or Lean CLI)"
+  ]
+}

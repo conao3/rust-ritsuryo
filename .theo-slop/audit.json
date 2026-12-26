@@ -1,0 +1,87 @@
+{
+  "base": "a28bd6e59099edffc5c1b35c35fbaac8644ee48e",
+  "stage": 1,
+  "status": "pending independent review",
+  "findings": [
+    {
+      "id": "S1",
+      "category": "validation",
+      "location": "lean/RitsuryoRs/Api.lean:56-60",
+      "title": "JSON null bypasses the object check",
+      "evidence": "For inheritance-tax compute-statutory-shares, null and {} both yield 252 for missing heirs. [] yields 252 for the wrong JSON type. The API documents an object. The null case in public_api.rs checks only the code.",
+      "verify": "Check whether null is an intentional alias before changing diagnostics. See the Rust probe in 10wh.md."
+    },
+    {
+      "id": "S2",
+      "category": "unused proof",
+      "location": "lean/RitsuryoRs/Api.lean:135-136",
+      "title": "No source reference to kindOf_injective",
+      "evidence": "The private theorem proves injectivity by cases. Its declaration is the only token match. holidays_entries uses rfl.",
+      "verify": "Check Lean and mutation coverage before deciding whether to retain this independent guarantee."
+    },
+    {
+      "id": "S3",
+      "category": "duplicate logic",
+      "location": "lean/RitsuryoRs/Api.lean:92-107",
+      "title": "Repeated scalar metadata encoding",
+      "evidence": "The outer and nested matches each serialize nat, decimal, date and enum values.",
+      "verify": "Compare all nested fields against the snapshot. Preserve the nested string fallback."
+    },
+    {
+      "id": "S4",
+      "category": "duplicate logic",
+      "location": "crates/ritsuryo/src/lib.rs:38-51",
+      "title": "Output formats and error text have two owners",
+      "evidence": "The Rust parser repeats the accepted strings and Japanese diagnostic from lean/RitsuryoRs/Api.lean:42-46. Wasm parses in Rust first.",
+      "verify": "Compare all three formats and the full invalid-format message across boundaries. Keep the typed Rust interface."
+    },
+    {
+      "id": "S5",
+      "category": "duplicate fixture",
+      "location": "crates/ritsuryo/tests/public_api.rs:88-118",
+      "title": "Duplicate rate rows are specified twice",
+      "evidence": "The delinquency test uses duplicate_rates. The interest test repeats the 2025 rows with rates 1.4 and 1.8.",
+      "verify": "Share only the fixture if both distinct command checks still reject duplicate years."
+    },
+    {
+      "id": "S6",
+      "category": "repetitive comments",
+      "location": "crates/ritsuryo/tests/public_api.rs:167,184,192",
+      "title": "Section labels repeat command literals",
+      "evidence": "The age, holiday list-holidays and deadline labels name the immediately following calls.",
+      "verify": "Check whether grouping helps navigation in this long test. Keep comments explaining boundaries."
+    },
+    {
+      "id": "S7",
+      "category": "redundant condition",
+      "location": "web/test.mjs:134",
+      "title": "The suffix check covers both explicit year names",
+      "evidence": "Both Year and TaxYear end with Year. The preceding equality checks cannot alter the sample value.",
+      "verify": "Compare generated inputs for every natural-number parameter."
+    },
+    {
+      "id": "S8",
+      "category": "weak assertion",
+      "location": "web/test.mjs:149-152",
+      "title": "The prefix check ignores every argument",
+      "evidence": "formatCliCommand always prepends the same prefix. Any successfully formatted argv, even an empty one, matches. The full command assertion earlier covers that prefix.",
+      "verify": "Mutate a default option and check the precise rendered arguments. Retain the subsequent Wasm calls."
+    },
+    {
+      "id": "S9",
+      "category": "duplicate logic",
+      "location": "web/form-logic.js:43-81",
+      "title": "The default-value model runs only in tests",
+      "evidence": "web/test.mjs:148 is the sole caller. web/app.js constructs defaults independently in scalarInput and paramField. A UI default change can leave the model green.",
+      "verify": "Compare actual collected defaults to the fixture with a fixed date for all 17 subcommands."
+    },
+    {
+      "id": "S10",
+      "category": "duplicate work",
+      "location": "web/app.js:231-240,254-264",
+      "title": "The preview copies form rows twice",
+      "evidence": "collect creates string records. web/form-logic.js:108-130 rebuilds them and prepares params even when update consumes only argv.",
+      "verify": "Check blank, partial and complete rows separately. Preserve partial rows in submitted params. See 10wh.md."
+    }
+  ]
+}
