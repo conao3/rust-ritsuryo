@@ -184,7 +184,7 @@ states and interactions:
   creates the GitHub Release. Don't push release tags by hand.
 - `gh workflow run deploy-pages.yml --ref master` builds `nix build .#web` and deploys it to
   GitHub Pages (https://conao3.github.io/rust-ritsuryo/) in the `github-pages` environment,
-  which only `master` can deploy to. The workflow also runs after every successful `Release` run.
+  which only `master` can deploy to.
 
 ## Conventions
 
