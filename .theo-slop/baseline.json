@@ -1,0 +1,44 @@
+{
+  "base": "a28bd6e59099edffc5c1b35c35fbaac8644ee48e",
+  "environment": "Codex Cloud Linux x86_64",
+  "rustc": "1.101.0",
+  "cargo": "1.101.0",
+  "command": "cargo test --workspace --locked --offline",
+  "measurement": "Python perf_counter_ns around subprocess.run with captured output after cargo fetch --locked. Empty target on run 1.",
+  "wall_seconds": [
+    27.037323795,
+    1.741136225,
+    1.693019234,
+    1.636324556,
+    1.4132084,
+    1.419793961,
+    1.867869382,
+    1.589417624,
+    1.719331001,
+    1.438194934
+  ],
+  "warm_median_seconds": 1.636324556,
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "per_run": {
+    "integration_passed": 13,
+    "doctests_passed": 2,
+    "failed": 0,
+    "ignored": 0
+  },
+  "observed_flakes": 0,
+  "excluded": [
+    "Lean proofs and mutation audit (Lake unavailable)",
+    "WebAssembly and native CLI parity (Nix development shell unavailable)"
+  ]
+}

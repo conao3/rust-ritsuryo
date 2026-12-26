@@ -1,0 +1,42 @@
+{
+  "base": "a28bd6e59099edffc5c1b35c35fbaac8644ee48e",
+  "stage": 1,
+  "findings": [
+    {
+      "id": 1,
+      "category": "bug",
+      "location": "web/form-logic.js:124",
+      "detail": "Spreading complete rows into argv.push exceeds the engine argument limit. Node 24.22.3 throws RangeError (Maximum call stack size exceeded) with the snapshot invoice subcommand and Items = Array(150000).fill({Price:'10', Rate:'standard'}). Append each formatted row separately. This reproduces at the helper boundary only."
+    },
+    {
+      "id": 2,
+      "category": "duplicate",
+      "location": "web/test.mjs:134",
+      "detail": "Both Year and TaxYear satisfy endsWith('Year'). The two equality checks add no cases. Check Year, TaxYear and Age with the suffix condition alone."
+    },
+    {
+      "id": 3,
+      "category": "duplicate",
+      "location": "web/form-logic.js:47-49,75-77",
+      "detail": "The flag branch in defaultParamValues sets the same empty string as the default arm. Check that unset flags still emit no arguments. Keep the distinct flag handling in buildSubmission."
+    },
+    {
+      "id": 4,
+      "category": "duplicate",
+      "location": "crates/ritsuryo/tests/public_api.rs:89-116",
+      "detail": "The interest tax case repeats the duplicate_rates array from the delinquency tax case. Share that fixture and keep both invocations and code 252 checks."
+    },
+    {
+      "id": 5,
+      "category": "comment",
+      "location": "crates/ritsuryo/tests/public_api.rs:167,184,192",
+      "detail": "The age, holiday list-holidays and deadline labels repeat the adjacent command literals. The parameter and boundary comments elsewhere explain coverage."
+    },
+    {
+      "id": 6,
+      "category": "unused proof",
+      "location": "lean/RitsuryoRs/Api.lean:135-136",
+      "detail": "The private kindOf_injective theorem has no named use. holidays_entries proves the mapping by reflexivity. Check whether injectivity is an intentional independent guarantee before considering removal."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+Base a28bd6e59099edffc5c1b35c35fbaac8644ee48e
+ritsuryo 0.1.2
+Value = serde_json::Value
+Output { Json, Text, Table } derives Clone Copy Debug PartialEq Eq Hash
+Output::as_str(self) -> &'static str (const)
+Output implements Display, FromStr<Err = Error>
+Error { code: u32, message: String } derives Clone Debug PartialEq Eq Hash
+Error implements Display, std::error::Error
+invoke(&str, &str, &Value) -> Result<Value, Error>
+invoke_rendered(&str, &str, &str, Output) -> Result<String, Error>
+describe() -> String
+holiday::Kind { National, TreatedAsNational, SpecialLaw, Rest } derives Clone Copy Debug PartialEq Eq Hash
+holiday::Holiday { month: u32, day: u32, name: String, kind: Kind } derives Clone Debug PartialEq Eq Hash
+holiday::is_holiday(i64, u32, u32) -> bool
+holiday::year_in_range(i64) -> bool
+holiday::holidays(i64) -> Vec<Holiday>
+income_tax::IncomeTax derives Clone Copy Debug PartialEq Eq Hash
+  u64 fields ordinary_base retirement_base timber_base ordinary_tax retirement_tax timber_tax income_tax reconstruction_tax defense_tax total payable
+income_tax::compute(u32, u64, u64, u64) -> IncomeTax
+income_tax::try_compute(u32, u64, u64, u64) -> Result<IncomeTax, Error>
+
+ritsuryo-wasm 0.1.2 (JavaScript)
+invoke(string, string, string, string) -> string (throws JSON string)
+describe() -> string
+isHoliday(number, number, number) -> boolean
+
+RitsuryoRs.Api
+Failure (code : UInt32) (message : String)
+HolidayKind national treatedAsNational specialLaw rest
+HolidayEntry (month day : Nat) (name : String) (kind : HolidayKind)
+invoke : String -> String -> String -> String -> Except Failure String
+describe : String
+isHoliday : Int -> Nat -> Nat -> Bool
+holidayYearInRange : Int -> Bool
+holidays : Int -> List HolidayEntry
+incomeTax : Nat -> Nat -> Nat -> Nat -> Tax.Income.Result
+Theorems invoke_invalid_output invoke_unknown_command invoke_unknown_subcommand
+  isHoliday_iff_mem_holidays holidayYearInRange_iff holidays_length holidays_entries
+  incomeTax_bases incomeTax_ordinary_spec incomeTax_retirement_spec incomeTax_timber_spec
+  incomeTax_surtax_and_totals
+
+Command schema including keys, types and required flags
+crates/ritsuryo/tests/snapshots/describe.json
+period compute-expiry compute-rollover
+age get-attainment-date compute-age
+holiday list-holidays check-holiday
+deadline compute-appeal-deadline compute-final-appeal-deadline compute-immediate-appeal-deadline get-income-tax-return-deadline
+income-tax compute-tax
+inheritance-tax compute-total-tax compute-statutory-shares
+consumption-tax compute-invoice-tax
+delinquency-tax compute-tax
+interest-tax compute-tax
+penalty-tax compute-tax
+
+web/form-logic.js
+export const DATE_MIN = "0001-01-01";
+export const DATE_MAX = "9999-12-31";
+export const COPY_DISABLED_REASON
+export const LAST_ROW_DISABLED_REASON
+export function shellArgument(value)
+export function formatCliCommand(argv)
+export function dateValidityMessage(value)
+export function parseInvokeError(error)
+export function defaultParamValues(subcommand, todayValue = "2026-01-01")
+export function buildSubmission(commandName, subcommand, rawValues, output = "table")
