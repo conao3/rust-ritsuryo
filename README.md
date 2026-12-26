@@ -182,7 +182,9 @@ the command table changed), and verify with `make audit` and `make check`.
 gh workflow run release.yml --ref master -f version_bump=patch
 ```
 
-The `Release` workflow bumps the version with `scripts/bump-version.sh`, verifies version sync, crate tests and `cargo publish --dry-run`, pushes the version commit and the `v<version>` tag, publishes `ritsuryo` to crates.io with trusted publishing, and creates the GitHub Release. A successful release then runs the `Deploy Pages` workflow, which publishes the web page. Choose `minor` or `major` for a larger bump.
+The `Release` workflow bumps the version with `scripts/bump-version.sh`, verifies version sync, crate tests and `cargo publish --dry-run`, pushes the version commit and the `v<version>` tag, publishes `ritsuryo` to crates.io with trusted publishing, and creates the GitHub Release. Choose `minor` or `major` for a larger bump.
+
+To publish the web page, manually run the `Deploy Pages` workflow from the default branch.
 
 ## License
 
