@@ -32,6 +32,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: cachix/install-nix-action@v32.1.1
+      - uses: nix-community/cache-nix-action@v7.0.2
+        with:
+          primary-key: nix-deploy-pages-build-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock', 'Cargo.lock') }}
+          restore-prefixes-first-match: nix-web-${{ runner.os }}-
       - run: nix build .#web && cp -rL result _site && chmod -R u+w _site
       - uses: actions/upload-pages-artifact@v5.0.1
         with:
