@@ -26,12 +26,13 @@ fi
 old_re="${old//./\\.}"
 sed -i "/^\[workspace.package\]/,/^\[/s/^version = \"$old_re\"/version = \"$new\"/" Cargo.toml
 sed -i "s/version = \"$old_re\";/version = \"$new\";/" flake.nix
-sed -i "s/^ritsuryo = \"$old_re\"/ritsuryo = \"$new\"/" crates/ritsuryo/README.md README.md
+sed -i "s/^ritsuryo = \"$old_re\"/ritsuryo = \"$new\"/" crates/ritsuryo/README.md
+sed -i "s/^Add the Rust library from crates\.io (\`$old_re\`):/Add the Rust library from crates.io (\`$new\`):/" README.md
 
 for entry in \
   "Cargo.toml:version = \"$new\"" \
   "flake.nix:version = \"$new\";" \
-  "README.md:ritsuryo = \"$new\"" \
+  "README.md:crates.io (\`$new\`)" \
   "crates/ritsuryo/README.md:ritsuryo = \"$new\""; do
   file="${entry%%:*}"
   needle="${entry#*:}"

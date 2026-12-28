@@ -27,7 +27,7 @@ assert_eq() {
 # 1. Workspace / Nix / README package version sync.
 cargo_pkg_ver=$(sed -n '/^\[workspace.package\]/,/^\[/s/^version = "\([^"]*\)".*/\1/p' Cargo.toml)
 flake_pkg_ver=$(sed -n 's/^[[:space:]]*version = "\([^"]*\)";.*/\1/p' flake.nix)
-readme_pkg_ver=$(sed -n 's/^ritsuryo = "\([^"]*\)".*/\1/p' README.md)
+readme_pkg_ver=$(sed -n 's/^Add the Rust library from crates\.io (`\([^`]*\)`):$/\1/p' README.md)
 crate_readme_ver=$(sed -n 's/^ritsuryo = "\([^"]*\)".*/\1/p' crates/ritsuryo/README.md)
 assert_eq "package version" "Cargo.toml" "$cargo_pkg_ver" "flake.nix" "$flake_pkg_ver"
 assert_eq "package version" "Cargo.toml" "$cargo_pkg_ver" "README.md" "$readme_pkg_ver"
