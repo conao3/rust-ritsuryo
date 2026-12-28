@@ -26,13 +26,16 @@ jobs:
           primary-key: nix-check-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock') }}
           restore-prefixes-first-match: nix-check-${{ runner.os }}-
       # Lake rebuilds a module when the hash of its sources, imports, options or toolchain changes.
+      # Scope the cache to the Lean toolchain and Lake manifests so a cache from an older
+      # toolchain is never restored and read as incompatible .olean headers.
       - uses: actions/cache@v6.1.0
         with:
           path: |
             lean/.lake
             audit/.lake
-          key: lake-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean/**', 'audit/**') }}
-          restore-keys: lake-${{ runner.os }}-
+          key: lake-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean/lean-toolchain', 'lean/lakefile.toml', 'lean/lake-manifest.json', 'audit/lean-toolchain', 'audit/lakefile.toml', 'audit/lake-manifest.json') }}-${{ hashFiles('lean/**', 'audit/**') }}
+          restore-keys: |
+            lake-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean/lean-toolchain', 'lean/lakefile.toml', 'lean/lake-manifest.json', 'audit/lean-toolchain', 'audit/lakefile.toml', 'audit/lake-manifest.json') }}-
       # The web job runs web/test.mjs on the WebAssembly module. check-generated rewrites the
       # generated Rust, so it runs after the targets that compile it.
       - name: Check and audit
